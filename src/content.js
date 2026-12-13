@@ -70,6 +70,61 @@ export const VALUE_BENEFITS = [
 ];
 
 
+export const SHOWCASE_ITEMS = [
+  {
+    id: 'eliziani',
+    kind: 'real',
+    kindLabel: 'Projeto Real',
+    packageLabel: 'Site Profissional Local + Agendamento',
+    title: 'Dra. Eliziani Andrade — Nutricionista',
+    domain: 'nutrilizi.com.br',
+    url: 'https://nutrilizi.com.br/',
+    image: './previews/preview-eliziani.jpg',
+    alt: 'Captura real do site publicado da nutricionista Dra. Eliziani Andrade em nutrilizi.com.br.',
+    summary: 'Site institucional completo com serviços, modalidades presencial e online, modal interativo de agendamento, SEO local e botão direto pro WhatsApp.',
+    cta: 'Abrir nutrilizi.com.br ↗',
+  },
+  {
+    id: 'eduardo',
+    kind: 'real',
+    kindLabel: 'Projeto Real',
+    packageLabel: 'Profissional Premium · Sob Medida',
+    title: 'Seibel Engenharia — Eng. Eduardo Seibel',
+    domain: 'site-eduardo-seibel',
+    url: 'https://alexandredesa1991.github.io/site-eduardo-seibel/',
+    image: './previews/preview-eduardo.jpg',
+    alt: 'Captura real do site publicado da Seibel Engenharia do engenheiro civil Eduardo Seibel.',
+    summary: 'Experiência visual em camadas (do terreno à obra pronta) para engenharia civil, com direção de arte sob medida, portfólio técnico e orçamento rápido.',
+    cta: 'Abrir site ao vivo ↗',
+  },
+  {
+    id: 'demo-express',
+    kind: 'demo',
+    kindLabel: 'Demo Navegável',
+    packageLabel: 'Presença Express · R$ 690 – R$ 990',
+    title: 'Brasa & Malte — Cardápio & Pedido WhatsApp',
+    domain: 'aspixel-demo-express',
+    url: 'https://alexandredesa1991.github.io/aspixel-demo-express/',
+    image: './previews/preview-express.jpg',
+    alt: 'Captura real da demonstração navegável do pacote Presença Express com cardápio interativo e pedido no WhatsApp.',
+    summary: 'Teste no seu celular o que entregamos no pacote de entrada: página única rápida com cardápio interativo, sacola de pedido pro WhatsApp, horários e mapa.',
+    cta: 'Testar demo ao vivo ↗',
+  },
+  {
+    id: 'demo-loja',
+    kind: 'demo',
+    kindLabel: 'Demo Navegável',
+    packageLabel: 'Loja Virtual · R$ 2.190 – R$ 2.990',
+    title: 'Ateliê Linho & Couro — Loja & Checkouts',
+    domain: 'aspixel-demo-loja',
+    url: 'https://alexandredesa1991.github.io/aspixel-demo-loja/',
+    image: './previews/preview-loja.jpg',
+    alt: 'Captura real da demonstração navegável do pacote Loja Virtual com carrinho, cupom e checkouts variados.',
+    summary: 'Navegue por uma loja completa: filtros, seleção de cor/tamanho, cupom PRIMEIRACOMPRA, frete/retirada e simulador de checkouts (Pix -5%, Cartão 3x e WhatsApp).',
+    cta: 'Testar loja ao vivo ↗',
+  },
+];
+
 export const PACKAGES = [
   {
     id: 'express',
@@ -81,6 +136,8 @@ export const PACKAGES = [
     priceLabel: 'R$ 690 – R$ 990',
     delivery: '3 a 5 dias',
     featured: false,
+    demoUrl: 'https://alexandredesa1991.github.io/aspixel-demo-express/',
+    demoLabel: 'Testar exemplo ao vivo deste pacote ↗',
     idealFor: 'Ideal para autônomos, restaurantes, delivery, barbearias e prestadores de serviço que precisam sair do improviso rápido.',
     summary: 'Uma página única sob medida para apresentar o que você faz com clareza e levar o visitante do celular direto para o seu WhatsApp.',
     features: [
@@ -103,6 +160,8 @@ export const PACKAGES = [
     priceLabel: 'R$ 1.290 – R$ 1.790',
     delivery: '5 a 7 dias',
     featured: true,
+    demoUrl: 'https://nutrilizi.com.br/',
+    demoLabel: 'Ver projeto real no ar: nutrilizi.com.br ↗',
     idealFor: 'Ideal para clínicas, escritórios, oficinas, estética, academias e negócios locais que querem autoridade e liderança nas buscas do bairro.',
     summary: 'Estrutura completa de empresa consolidada: site aprofundado + Google Maps otimizado para captar clientes todos os dias.',
     features: [
@@ -126,6 +185,8 @@ export const PACKAGES = [
     priceLabel: 'R$ 2.190 – R$ 2.990',
     delivery: '7 a 12 dias',
     featured: false,
+    demoUrl: 'https://alexandredesa1991.github.io/aspixel-demo-loja/',
+    demoLabel: 'Testar loja virtual e carrinho ao vivo ↗',
     idealFor: 'Ideal para lojas de roupas, presentes, docerias, suplementos, cosméticos, pet shops e negócios que vendem produtos físicos ou sob encomenda.',
     summary: 'Sua loja própria aberta 24h com catálogo organizado, cálculo de frete/retirada e o meio de pagamento que cabe na sua margem.',
     features: [

@@ -9,6 +9,7 @@ import {
   MONTHLY_PLANS,
   PACKAGE_COMPARISON,
   PACKAGES,
+  SHOWCASE_ITEMS,
   VALUE_BENEFITS,
 } from './content.js';
 import { fitText, scrollToTarget, startScroll, watchReveals } from './scroll-engine.js';
@@ -137,6 +138,58 @@ function initPaybackCalculator() {
 }
 
 /* --------------------------------------------------------------------------
+   1B. Vitrine Real (Projetos Publicados + Demos Navegáveis)
+   -------------------------------------------------------------------------- */
+function initShowcase() {
+  const grid = document.getElementById('showcase-grid');
+  const filters = document.getElementById('showcase-filters');
+  let active = 'all';
+
+  const draw = () => {
+    const list = active === 'all' ? SHOWCASE_ITEMS : SHOWCASE_ITEMS.filter((x) => x.kind === active);
+    grid.innerHTML = list
+      .map(
+        (item) => `
+        <article class="showcase-card">
+          <a href="${item.url}" target="_blank" rel="noopener" class="showcase-browser" aria-label="${item.cta} — ${item.title}">
+            <div class="showcase-chrome" aria-hidden="true">
+              <span class="chrome-dots"><i></i><i></i><i></i></span>
+              <span class="chrome-url">${item.domain}</span>
+              <span class="chrome-open">↗</span>
+            </div>
+            <div class="showcase-frame">
+              <img src="${item.image}" alt="${item.alt}" width="1120" height="700" loading="lazy" decoding="async" />
+            </div>
+          </a>
+          <div class="showcase-body">
+            <div class="showcase-meta">
+              <span class="showcase-badge showcase-badge--${item.kind}">${item.kindLabel}</span>
+              <span class="showcase-pkg">${item.packageLabel}</span>
+            </div>
+            <h3 class="showcase-title">${item.title}</h3>
+            <p class="showcase-desc">${item.summary}</p>
+            <div class="showcase-actions">
+              <a href="${item.url}" target="_blank" rel="noopener" class="pill pill--accent pill--sm">${item.cta}</a>
+            </div>
+          </div>
+        </article>
+      `,
+      )
+      .join('');
+  };
+
+  filters.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-sf]');
+    if (!btn) return;
+    active = btn.dataset.sf;
+    filters.querySelectorAll('[data-sf]').forEach((b) => b.classList.toggle('is-active', b === btn));
+    draw();
+  });
+
+  draw();
+}
+
+/* --------------------------------------------------------------------------
    2. Render 4-Step Process, Pricing & FAQ
    -------------------------------------------------------------------------- */
 function renderProcess() {
@@ -172,13 +225,18 @@ function renderPricing() {
             ${pkg.features.map((f) => `<li>${f}</li>`).join('')}
           </ul>
         </div>
-        <button
-          type="button"
-          class="pill ${pkg.featured ? 'pill--accent' : 'pill--dark'}"
-          data-pick-package="${pkg.id}"
-        >
-          Simular ${pkg.name}
-        </button>
+        <div class="price-card__cta-stack">
+          <a href="${pkg.demoUrl}" target="_blank" rel="noopener" class="price-card__demo-link">
+            ${pkg.demoLabel}
+          </a>
+          <button
+            type="button"
+            class="pill ${pkg.featured ? 'pill--accent' : 'pill--dark'}"
+            data-pick-package="${pkg.id}"
+          >
+            Simular ${pkg.name}
+          </button>
+        </div>
       </article>
     `,
   ).join('');
@@ -407,6 +465,7 @@ function initChrome() {
    -------------------------------------------------------------------------- */
 renderValueSection();
 initPaybackCalculator();
+initShowcase();
 renderProcess();
 renderPricing();
 renderFaq();
