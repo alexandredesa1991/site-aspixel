@@ -7,6 +7,7 @@ import {
   EXTRAS,
   FAQ_ITEMS,
   MONTHLY_PLANS,
+  PACKAGE_COMPARISON,
   PACKAGES,
   VALUE_BENEFITS,
 } from './content.js';
@@ -165,6 +166,8 @@ function renderPricing() {
           <p class="price-card__sub">${pkg.subtitle}</p>
           <p class="price-card__value">${pkg.priceLabel}</p>
           <p class="price-card__ideal">${pkg.idealFor}</p>
+          <p class="price-card__summary">${pkg.summary}</p>
+          <p class="price-card__deliver-label">O que você recebe pronto:</p>
           <ul class="price-card__list">
             ${pkg.features.map((f) => `<li>${f}</li>`).join('')}
           </ul>
@@ -177,6 +180,23 @@ function renderPricing() {
           Simular ${pkg.name}
         </button>
       </article>
+    `,
+  ).join('');
+
+  const formatCell = (val) => {
+    if (val === 'Incluso') return '<span class="pkg-cell-yes">Incluso</span>';
+    if (val === '—') return '<span class="pkg-cell-no">—</span>';
+    return `<span class="pkg-cell-opt">${val}</span>`;
+  };
+
+  document.getElementById('pkg-compare-body').innerHTML = PACKAGE_COMPARISON.map(
+    (row) => `
+      <tr>
+        <td>${row.item}</td>
+        <td>${formatCell(row.express)}</td>
+        <td class="is-featured-col">${formatCell(row.profissional)}</td>
+        <td>${formatCell(row.ecommerce)}</td>
+      </tr>
     `,
   ).join('');
 
