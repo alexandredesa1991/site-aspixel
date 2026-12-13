@@ -11,80 +11,64 @@ export const BRAND = {
   cityLabel: 'Brasil · Atendimento 100% Online',
 };
 
-export const ROUTE_STEPS = [
+export const COMPARISON = {
+  without: {
+    tag: 'HOJE · SÓ INSTAGRAM OU WHATSAPP',
+    title: 'Como a maioria perde vendas sem perceber',
+    points: [
+      'Quem busca seu serviço no Google encontra o concorrente primeiro.',
+      'Cliente desiste de perguntar preço no direct e fecha com quem mostra tudo claro.',
+      'Perfil sem site parece improvisado e dificulta cobrar o valor justo pelo seu trabalho.',
+      'Você depende do algoritmo entregar seus posts — ou paga taxas altas em aplicativos.',
+      'As vendas travam sempre que você não consegue responder cada mensagem na hora.',
+    ],
+  },
+  withAsPixel: {
+    tag: 'COM A ESTRUTURA AS PIXEL',
+    title: 'O que muda quando você tem casa própria na internet',
+    points: [
+      'Encontrado na hora certa: seu negócio aparece no Google e no Google Maps para quem já quer comprar.',
+      'Atende e vende 24h por dia: serviços, cardápio, catálogo ou checkout (Pix, cartão ou WhatsApp) sempre abertos.',
+      'Autoridade imediata: visual de empresa grande que passa confiança antes mesmo do primeiro contato.',
+      'Mais margem no bolso: canal próprio no seu domínio .com.br, sem comissão de aplicativo por venda.',
+      'Cliente chega pronto: quem clica no seu WhatsApp vindo do site já sabe o que você faz e como fechar.',
+    ],
+  },
+};
+
+export const VALUE_BENEFITS = [
   {
-    index: '01',
-    label: 'Google Maps',
-    title: 'Encontrado na primeira busca',
-    body: 'Seu negócio aparece bem posicionado no Google Perfil da Empresa com horários, fotos, avaliações e link direto.',
-    metric: '01 / 04 · Descoberta local',
+    num: '01 · RETORNO RÁPIDO',
+    title: 'Se paga nos primeiros clientes',
+    body: 'Em vez de gastar todo mês com agência cara, você faz um investimento único acessível (a partir de R$ 690) que continua trazendo orçamentos o ano inteiro.',
   },
   {
-    index: '02',
-    label: 'Site AS Pixel',
-    title: 'Abre rápido e passa autoridade',
-    body: 'Código moderno e leve que carrega em menos de 1 segundo no 4G, com visual de estúdio pensado primeiro para o celular.',
-    metric: '02 / 04 · Primeira impressão',
+    num: '02 · FEITO PARA O 4G',
+    title: 'Abre rápido na tela do celular',
+    body: 'A maior parte das buscas locais acontece no celular. Criamos páginas leves que carregam em segundos com o botão do WhatsApp sempre ao alcance do polegar.',
   },
   {
-    index: '03',
-    label: 'Vitrine & Checkout',
-    title: 'Serviços, cardápio ou loja online',
-    body: 'Catálogo claro para escolher sem dúvida — e, para quem vende online, checkouts flexíveis via Pix, cartão ou WhatsApp.',
-    metric: '03 / 04 · Decisão sem atrito',
+    num: '03 · MENOS CURIOSO',
+    title: 'Filtra e qualifica quem chama',
+    body: 'Endereço, horários, serviços e diferenciais explicados com clareza — você para de perder tempo respondendo as mesmas perguntas básicas todo dia.',
   },
   {
-    index: '04',
-    label: 'WhatsApp',
-    title: 'Cliente pronto no seu celular',
-    body: 'Botões estratégicos levam o pedido ou orçamento direto para o seu WhatsApp, trabalhando pelo seu negócio 24 horas por dia.',
-    metric: '04 / 04 · Conversão ativa',
+    num: '04 · GOOGLE MAPS',
+    title: 'Visibilidade no seu bairro e cidade',
+    body: 'Google Perfil da Empresa otimizado e conectado ao site para transformar pesquisas locais em rotas no mapa, ligações e mensagens reais.',
+  },
+  {
+    num: '05 · SEM BUROCRACIA',
+    title: 'No ar em poucos dias',
+    body: 'Briefing direto de 10 minutos e entrega média de 3 a 7 dias. Você continua tocando seu negócio enquanto a gente coloca tudo no ar.',
+  },
+  {
+    num: '06 · TERRA PRÓPRIA',
+    title: 'Sem prisão nem letra miúda',
+    body: 'O domínio fica no seu nome, a mensalidade de suporte é 100% opcional e você só paga os 50% finais depois de aprovar o site pronto.',
   },
 ];
 
-// Projetos demonstrativos ilustrativos dos formatos que a AS Pixel entrega
-export const REEL_PROJECTS = [
-  {
-    num: '01',
-    segment: 'Gastronomia & Delivery',
-    title: 'Brasa & Brioche',
-    tag: 'Presença Express · 4 dias',
-    summary: 'Cardápio digital rápido no celular, mapa interativo e pedido direto no WhatsApp sem taxa de aplicativo.',
-    image: './media/restaurante.jpg',
-    alt: 'Hambúrguer artesanal servido em pedra escura representando projeto modelo de site para restaurante local.',
-    isDemo: true,
-  },
-  {
-    num: '02',
-    segment: 'Saúde & Estética',
-    title: 'Clínica Lume Odonto',
-    tag: 'Site Profissional · 6 dias',
-    summary: 'Estrutura de alta confiança, especialidades organizadas, Google Perfil da Empresa otimizado e agenda online.',
-    image: './media/clinica.jpg',
-    alt: 'Recepção minimalista de clínica odontológica moderna com madeira clara e pedra travertino.',
-    isDemo: true,
-  },
-  {
-    num: '03',
-    segment: 'Varejo & Moda Local',
-    title: 'Casa Linho & Couro',
-    tag: 'Loja Virtual · 10 dias',
-    summary: 'E-commerce completo com vitrine limpa, cálculo de frete e checkout via Pix, Mercado Pago ou cartão.',
-    image: './media/loja.jpg',
-    alt: 'Bolsa de couro, tênis minimalista e peça de linho em bloco de pedra representando loja virtual local.',
-    isDemo: true,
-  },
-  {
-    num: '04',
-    segment: 'Serviços Automotivos',
-    title: 'Veloce Estética Auto',
-    tag: 'Site + Google Maps · 5 dias',
-    summary: 'Galeria de serviços, pacotes de polimento e orçamento em 1 clique direto no WhatsApp da oficina.',
-    image: './media/oficina.jpg',
-    alt: 'Estúdio automotivo moderno com sedã escuro sob iluminação LED linear representando site de serviços locais.',
-    isDemo: true,
-  },
-];
 
 export const PACKAGES = [
   {

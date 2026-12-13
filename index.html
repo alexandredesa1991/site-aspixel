@@ -39,7 +39,7 @@
       </a>
 
       <nav class="nav__links" aria-label="Navegação principal">
-        <a href="#projetos" data-scroll-link>Modelos</a>
+        <a href="#vantagens" data-scroll-link>Vantagens</a>
         <a href="#processo" data-scroll-link>Como funciona</a>
         <a href="#planos" data-scroll-link>Preços</a>
         <a href="#faq" data-scroll-link>Dúvidas</a>
@@ -70,7 +70,7 @@
 
         <div class="hero__actions">
           <a href="#orcamento" class="pill pill--accent" data-scroll-link>Simular orçamento em 30s</a>
-          <a href="#projetos" class="pill pill--ghost" data-scroll-link>Ver projetos-modelo</a>
+          <a href="#vantagens" class="pill pill--ghost" data-scroll-link>Por que vale a pena</a>
         </div>
       </div>
 
@@ -90,39 +90,84 @@
           </div>
         </dl>
 
-        <a href="#projetos" class="scroll-cue" data-scroll-link aria-label="Ver projetos demonstrativos">
-          <span>Ver projetos-modelo</span>
+        <a href="#vantagens" class="scroll-cue" data-scroll-link aria-label="Ver por que vale a pena investir">
+          <span>Por que vale a pena</span>
           <span class="scroll-cue__line" aria-hidden="true"></span>
         </a>
       </div>
     </section>
 
-    <!-- 2. GALERIA AUTOMÁTICA COM ARRASTE (SCROLL VERTICAL LIVRE) -->
-    <section class="section section--paper gallery-section" id="projetos" aria-labelledby="gallery-title">
+    <!-- 2. POR QUE VALE A PENA INVESTIR (COMPARATIVO + 6 GANHOS + CALCULADORA DE RETORNO) -->
+    <section class="section section--paper value-section" id="vantagens" aria-labelledby="vantagens-title">
       <div class="container">
-        <div class="gallery-head" data-reveal>
+        <div class="section-head" data-reveal>
           <div>
-            <p class="eyebrow">01 · Projetos demonstrativos</p>
-            <h2 class="section-title section-title--light" id="gallery-title">
-              Quatro formatos pensados para o <em class="serif-word">comércio</em> local
+            <p class="eyebrow">01 · Por que vale a pena investir</p>
+            <h2 class="section-title section-title--light" id="vantagens-title">
+              Onde o seu negócio sai <em class="serif-word">ganhando</em> na prática
             </h2>
           </div>
+          <p class="section-sub">
+            Um site bem estruturado não é gasto de vaidade — é uma vitrine própria que aparece no Google, passa confiança imediata e traz cliente pronto para o seu WhatsApp 24 horas por dia.
+          </p>
+        </div>
 
-          <div class="gallery-controls-wrap">
-            <p class="gallery-hint">
-              A galeria rola automaticamente — passe o mouse para pausar, arraste para o lado ou use as setas.
+        <!-- Comparativo direto: Só redes sociais vs. Estrutura AS Pixel -->
+        <div class="compare-grid" id="compare-grid"></div>
+
+        <!-- 6 ganhos concretos -->
+        <ol class="benefits-grid" id="benefits-grid"></ol>
+
+        <!-- Calculadora rápida de payback -->
+        <div class="payback-band" data-reveal>
+          <div class="payback-band__controls">
+            <p class="eyebrow">Faça a conta do seu negócio</p>
+            <h3>Em quantos clientes o site já se paga?</h3>
+            <p class="payback-band__lead">
+              Escolha um pacote e informe o valor médio de uma venda ou atendimento seu para ver o retorno na prática.
             </p>
-            <div class="gallery-controls" aria-label="Controles da galeria">
-              <button type="button" class="icon-btn" id="gal-prev" aria-label="Projeto anterior">←</button>
-              <button type="button" class="icon-btn" id="gal-next" aria-label="Próximo projeto">→</button>
-              <button type="button" class="icon-btn icon-btn--text" id="gal-toggle" aria-pressed="false">Pausar</button>
+
+            <div class="payback-group">
+              <span class="payback-label">1. Projeto escolhido</span>
+              <div class="payback-chips" id="payback-packages" role="group" aria-label="Escolher pacote para cálculo de retorno">
+                <button type="button" class="payback-chip is-active" data-payback-pkg="690" data-payback-name="Presença Express">
+                  Presença Express · R$ 690
+                </button>
+                <button type="button" class="payback-chip" data-payback-pkg="1290" data-payback-name="Site Profissional">
+                  Site Profissional · R$ 1.290
+                </button>
+                <button type="button" class="payback-chip" data-payback-pkg="2190" data-payback-name="Loja Virtual">
+                  Loja Virtual · R$ 2.190
+                </button>
+              </div>
+            </div>
+
+            <div class="payback-group">
+              <label class="payback-label" for="ticket-input">2. Valor médio de 1 cliente ou pedido (R$)</label>
+              <div class="payback-ticket-row">
+                <div class="payback-input-wrap">
+                  <span>R$</span>
+                  <input type="number" id="ticket-input" min="20" max="50000" step="10" value="180" inputmode="numeric" />
+                </div>
+                <div class="payback-presets" aria-label="Valores rápidos de ticket médio">
+                  <button type="button" class="payback-preset" data-ticket="80">R$ 80</button>
+                  <button type="button" class="payback-preset is-active" data-ticket="180">R$ 180</button>
+                  <button type="button" class="payback-preset" data-ticket="350">R$ 350</button>
+                  <button type="button" class="payback-preset" data-ticket="700">R$ 700</button>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
 
-      <div class="gallery-viewport" id="gallery-viewport" tabindex="0" role="region" aria-label="Galeria de projetos demonstrativos arrastável">
-        <ul class="gallery-track" id="gallery-track"></ul>
+          <div class="payback-band__result" aria-live="polite">
+            <span class="payback-result__kicker">Retorno estimado</span>
+            <p class="payback-result__big" id="payback-count">4 clientes</p>
+            <p class="payback-result__copy" id="payback-copy">
+              Com apenas <strong>4 novos clientes</strong> vindos do Google ou do seu site (ticket médio de R$ 180), o investimento do <strong>Presença Express</strong> já se paga. Todo cliente depois disso entra direto no seu caixa.
+            </p>
+            <a href="#orcamento" class="pill pill--accent" data-scroll-link>Quero simular meu orçamento</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -285,7 +330,7 @@
 
       <div class="closing__bottom">
         <span>© <span id="year-now">2026</span> AS Pixel · Estúdio Web para Negócios Locais</span>
-        <span>Imagens demonstrativas geradas para exibição de portfólio</span>
+        <span>Atendimento 100% online para todo o Brasil</span>
       </div>
     </div>
   </footer>

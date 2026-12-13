@@ -3,15 +3,14 @@ import './styles.css';
 import {
   BRAND,
   CHECKOUT_PARTNERS,
+  COMPARISON,
   EXTRAS,
   FAQ_ITEMS,
   MONTHLY_PLANS,
   PACKAGES,
-  REEL_PROJECTS,
+  VALUE_BENEFITS,
 } from './content.js';
-import { fitText, onFrame, scrollToTarget, startScroll, watchReveals } from './scroll-engine.js';
-
-const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { fitText, scrollToTarget, startScroll, watchReveals } from './scroll-engine.js';
 
 const PROCESS_STEPS = [
   {
@@ -37,132 +36,103 @@ const PROCESS_STEPS = [
 ];
 
 /* --------------------------------------------------------------------------
-   1. Auto-Scrolling + Draggable Infinite Gallery (free vertical scroll!)
+   1. Seção "Por que vale a pena" (Comparativo + 6 Ganhos + Payback)
    -------------------------------------------------------------------------- */
-function initAutoDraggableGallery() {
-  const viewport = document.getElementById('gallery-viewport');
-  const track = document.getElementById('gallery-track');
-  const prevBtn = document.getElementById('gal-prev');
-  const nextBtn = document.getElementById('gal-next');
-  const toggleBtn = document.getElementById('gal-toggle');
+function renderValueSection() {
+  const compareGrid = document.getElementById('compare-grid');
+  compareGrid.innerHTML = `
+    <article class="compare-card" data-reveal style="--i: 0">
+      <span class="compare-card__tag">${COMPARISON.without.tag}</span>
+      <h3 class="compare-card__title">${COMPARISON.without.title}</h3>
+      <ul class="compare-list">
+        ${COMPARISON.without.points
+          .map(
+            (text) => `
+          <li>
+            <span class="compare-icon compare-icon--no" aria-hidden="true">×</span>
+            <span>${text}</span>
+          </li>
+        `,
+          )
+          .join('')}
+      </ul>
+    </article>
 
-  const cardMarkup = (item) => `
-    <li class="gallery-card">
-      <figure>
-        <div class="gallery-frame">
-          <img src="${item.image}" alt="${item.alt}" width="960" height="600" draggable="false" loading="eager" decoding="async" />
-        </div>
-        <figcaption class="gallery-body">
-          <div class="gallery-meta">
-            <span>${item.num} · ${item.segment}</span>
-            <span class="gallery-tag">${item.tag}</span>
-          </div>
-          <h3 class="gallery-card-title">${item.title}</h3>
-          <p class="gallery-card-desc">${item.summary}</p>
-        </figcaption>
-      </figure>
-    </li>
+    <article class="compare-card compare-card--featured" data-reveal style="--i: 1">
+      <span class="compare-card__tag">${COMPARISON.withAsPixel.tag}</span>
+      <h3 class="compare-card__title">${COMPARISON.withAsPixel.title}</h3>
+      <ul class="compare-list">
+        ${COMPARISON.withAsPixel.points
+          .map(
+            (text) => `
+          <li>
+            <span class="compare-icon compare-icon--yes" aria-hidden="true">✓</span>
+            <span>${text}</span>
+          </li>
+        `,
+          )
+          .join('')}
+      </ul>
+    </article>
   `;
 
-  // Duplicate list twice for seamless infinite loop
-  const items = [...REEL_PROJECTS, ...REEL_PROJECTS];
-  track.innerHTML = items.map(cardMarkup).join('');
+  const benefitsGrid = document.getElementById('benefits-grid');
+  benefitsGrid.innerHTML = VALUE_BENEFITS.map(
+    (b, i) => `
+      <li class="benefit-card" data-reveal style="--i: ${i}">
+        <span class="benefit-card__num">${b.num}</span>
+        <h3 class="benefit-card__title">${b.title}</h3>
+        <p class="benefit-card__body">${b.body}</p>
+      </li>
+    `,
+  ).join('');
+}
 
-  let offset = 0;
-  let velocity = 0;
-  let isHovering = false;
-  let isPaused = REDUCED;
-  let isDragging = false;
-  let startX = 0;
-  let lastX = 0;
-  let lastTime = performance.now();
+function initPaybackCalculator() {
+  const pkgButtons = [...document.querySelectorAll('[data-payback-pkg]')];
+  const presetButtons = [...document.querySelectorAll('[data-ticket]')];
+  const ticketInput = document.getElementById('ticket-input');
+  const countEl = document.getElementById('payback-count');
+  const copyEl = document.getElementById('payback-copy');
 
-  const getLoopWidth = () => track.scrollWidth / 2;
-  const wrap = (val) => {
-    const half = getLoopWidth();
-    if (half <= 0) return 0;
-    let x = val % half;
-    if (x < 0) x += half;
-    return x;
+  let selectedPrice = 690;
+  let selectedName = 'Presença Express';
+
+  const formatBRL = (val) => `R$ ${Math.round(val).toLocaleString('pt-BR')}`;
+
+  const update = () => {
+    const raw = Number(ticketInput.value);
+    const ticket = Number.isFinite(raw) && raw >= 20 ? raw : 20;
+    const clients = Math.max(1, Math.ceil(selectedPrice / ticket));
+    const plural = clients === 1 ? 'cliente' : 'clientes';
+    const novos = clients === 1 ? 'novo cliente' : 'novos clientes';
+
+    countEl.textContent = `${clients} ${plural}`;
+    copyEl.innerHTML = `Com apenas <strong>${clients} ${novos}</strong> vindos do Google ou do seu site (ticket médio de ${formatBRL(ticket)}), o investimento do <strong>${selectedName}</strong> já se paga. Todo cliente depois disso entra direto no seu caixa.`;
+
+    presetButtons.forEach((btn) => {
+      btn.classList.toggle('is-active', Number(btn.dataset.ticket) === raw);
+    });
   };
 
-  if (REDUCED) {
-    toggleBtn.setAttribute('aria-pressed', 'true');
-    toggleBtn.textContent = 'Retomar';
-  }
-
-  toggleBtn.addEventListener('click', () => {
-    isPaused = !isPaused;
-    toggleBtn.setAttribute('aria-pressed', String(isPaused));
-    toggleBtn.textContent = isPaused ? 'Retomar' : 'Pausar';
+  pkgButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectedPrice = Number(btn.dataset.paybackPkg);
+      selectedName = btn.dataset.paybackName;
+      pkgButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
+      update();
+    });
   });
 
-  const nudge = (dir) => {
-    const firstCard = track.querySelector('.gallery-card');
-    const step = (firstCard ? firstCard.getBoundingClientRect().width : 360) + 24;
-    velocity += dir * (step * 0.14);
-  };
-
-  prevBtn.addEventListener('click', () => nudge(-1));
-  nextBtn.addEventListener('click', () => nudge(1));
-
-  viewport.addEventListener('mouseenter', () => { isHovering = true; });
-  viewport.addEventListener('mouseleave', () => { isHovering = false; });
-
-  viewport.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0 && e.pointerType === 'mouse') return;
-    isDragging = true;
-    startX = e.clientX;
-    lastX = e.clientX;
-    velocity = 0;
-    viewport.classList.add('is-dragging');
-    viewport.setPointerCapture(e.pointerId);
+  presetButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      ticketInput.value = btn.dataset.ticket;
+      update();
+    });
   });
 
-  viewport.addEventListener('pointermove', (e) => {
-    if (!isDragging) return;
-    const dx = e.clientX - lastX;
-    lastX = e.clientX;
-    offset = wrap(offset - dx);
-    velocity = -dx * 0.65;
-  });
-
-  const endDrag = (e) => {
-    if (!isDragging) return;
-    isDragging = false;
-    viewport.classList.remove('is-dragging');
-    if (viewport.hasPointerCapture(e.pointerId)) {
-      viewport.releasePointerCapture(e.pointerId);
-    }
-  };
-  viewport.addEventListener('pointerup', endDrag);
-  viewport.addEventListener('pointercancel', endDrag);
-
-  viewport.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') nudge(1);
-    if (e.key === 'ArrowLeft') nudge(-1);
-  });
-
-  // Drive smoothly inside the single rAF loop
-  onFrame((now) => {
-    const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
-    lastTime = now;
-
-    if (!isDragging) {
-      if (!isPaused && !isHovering) {
-        offset += 42 * dt; // calm continuous auto-scroll (42 px/s)
-      }
-      if (Math.abs(velocity) > 0.1) {
-        offset += velocity;
-        velocity *= 0.91;
-      } else {
-        velocity = 0;
-      }
-      offset = wrap(offset);
-    }
-
-    track.style.transform = `translate3d(${-offset}px, 0, 0)`;
-  });
+  ticketInput.addEventListener('input', update);
+  update();
 }
 
 /* --------------------------------------------------------------------------
@@ -415,11 +385,12 @@ function initChrome() {
 /* --------------------------------------------------------------------------
    Boot
    -------------------------------------------------------------------------- */
+renderValueSection();
+initPaybackCalculator();
 renderProcess();
 renderPricing();
 renderFaq();
 initConfigurator();
 startScroll();
-initAutoDraggableGallery();
 watchReveals();
 initChrome();
