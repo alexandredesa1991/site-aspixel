@@ -1,0 +1,18 @@
+{
+  "name": "as-pixel-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lenis": "^1.3.11"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.52.0",
+    "vite": "^6.3.5"
+  }
+}
