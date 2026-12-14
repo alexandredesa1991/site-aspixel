@@ -122,6 +122,19 @@ export const SHOWCASE_ITEMS = [
     summary: 'Navegue por uma loja completa: filtros, seleção de cor/tamanho, cupom PRIMEIRACOMPRA, frete/retirada e simulador de checkouts (Pix -5%, Cartão 3x e WhatsApp).',
     cta: 'Testar loja ao vivo ↗',
   },
+  {
+    id: 'demo-catalogo',
+    kind: 'demo',
+    kindLabel: 'Demo Navegável',
+    packageLabel: 'Catálogo com Pedido no WhatsApp',
+    title: 'Algodão & Sol — Moda Infantil',
+    domain: 'aspixel.com.br/demos/catalogo-whatsapp',
+    url: 'https://aspixel.com.br/demos/catalogo-whatsapp/',
+    image: './previews/preview-catalogo.jpg',
+    alt: 'Captura real da demonstração navegável de loja de roupas infantis com escolha de tamanho, cor e pedido direto no WhatsApp.',
+    summary: 'Sem checkout no site: a cliente filtra por idade/tamanho, escolhe cor, monta a sacola e envia o pedido pronto no WhatsApp para combinar entrega e pagamento.',
+    cta: 'Testar catálogo ao vivo ↗',
+  },
 ];
 
 export const PACKAGES = [

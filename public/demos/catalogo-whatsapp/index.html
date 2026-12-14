@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Algodão &amp; Sol · Moda Infantil — Catálogo com Pedido no WhatsApp · AS Pixel</title>
+  <meta name="description" content="Modelo demonstrativo de catálogo virtual para loja de roupas infantis com escolha de tamanho, cor e fechamento direto no WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Faixa transparente AS Pixel -->
+  <div class="demo-ribbon">
+    <div class="container demo-ribbon__inner">
+      <span id="demo-label">MODELO DEMONSTRATIVO · CATÁLOGO COM PEDIDO NO WHATSAPP · AS PIXEL</span>
+      <a id="demo-back" href="https://aspixel.com.br/#exemplos">← Voltar para a AS Pixel</a>
+    </div>
+  </div>
+
+  <!-- Cabeçalho -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#topo" class="brand">
+        <span class="brand__dot" aria-hidden="true"></span>
+        <span id="store-name">Algodão &amp; Sol</span>
+      </a>
+
+      <div class="search-wrap">
+        <input type="search" id="search-input" placeholder="Buscar vestido, jardineira, pijama, 4 anos..." aria-label="Buscar roupas infantis" />
+      </div>
+
+      <button type="button" class="bag-trigger" id="btn-open-bag" aria-label="Abrir sacola de pedido">
+        <span>Sacola</span>
+        <strong class="bag-pill" id="header-bag-count">0</strong>
+      </button>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- Hero editorial infantil -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow" id="store-tagline">Roupas confortáveis em algodão e linho · 0 a 10 anos</p>
+          <h1>
+            Escolha as peças com calma e feche direto no <em class="serif">WhatsApp</em>.
+          </h1>
+          <p class="hero__lead">
+            Sem cadastro chato e sem checkout complicado: selecione o tamanho e a cor de cada roupinha na sacola e envie o pedido pronto para confirmarmos estoque, entrega e pagamento com você.
+          </p>
+          <div class="hero__actions">
+            <a href="#catalogo" class="btn btn--accent">Ver coleção infantil</a>
+            <button type="button" class="btn btn--ghost" id="btn-quick-bag">Testar sacola pronta →</button>
+          </div>
+          <div class="hero__trust">
+            <div><strong>0 a 10 anos</strong><span>Bebês, meninos e meninas</span></div>
+            <div><strong>5% OFF no Pix</strong><span>Combinado direto no WhatsApp</span></div>
+            <div><strong>Entrega hoje</strong><span>Motoboy ou retirada na loja</span></div>
+          </div>
+        </div>
+
+        <div class="hero__media">
+          <img src="./media/hero-infantil.jpg" alt="Roupas infantis em algodão e linho dobradas sobre pedra e madeira natural." width="960" height="720" />
+          <div class="hero__badge">Pedido fácil · Zero cadastro no site</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Como funciona para a mãe/cliente -->
+    <section class="steps-strip">
+      <div class="container steps-strip__grid">
+        <div><span>01</span><strong>Escolha peça, tamanho e cor</strong></div>
+        <div><span>02</span><strong>Adicione tudo na sua sacola</strong></div>
+        <div><span>03</span><strong>Envie pronto no WhatsApp</strong></div>
+        <div><span>04</span><strong>Receba em casa ou retire na loja</strong></div>
+      </div>
+    </section>
+
+    <!-- Catálogo -->
+    <section class="section" id="catalogo">
+      <div class="container">
+        <div class="catalog-top">
+          <div class="cat-chips" id="cat-chips" role="tablist" aria-label="Categorias da loja infantil"></div>
+          <div class="size-filter">
+            <span>Tamanho:</span>
+            <select id="size-filter" aria-label="Filtrar por tamanho">
+              <option value="all">Todos os tamanhos</option>
+              <option value="bebe">Bebês (RN a 2 anos)</option>
+              <option value="2">Tam. 2</option>
+              <option value="4">Tam. 4</option>
+              <option value="6">Tam. 6</option>
+              <option value="8">Tam. 8</option>
+              <option value="10">Tam. 10</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <strong>Algodão &amp; Sol · Moda Infantil (Demonstração)</strong>
+        <p>Modelo navegável da <strong>AS Pixel</strong> para lojas que preferem receber o pedido organizado no WhatsApp sem pagar taxa de plataforma de e-commerce.</p>
+      </div>
+      <a href="https://aspixel.com.br/#orcamento" class="btn btn--accent">Quero um catálogo assim na minha loja →</a>
+    </div>
+  </footer>
+
+  <!-- Barra fixa mobile/desktop quando há itens na sacola -->
+  <div class="bag-bar" id="bag-bar" hidden>
+    <div class="container bag-bar__inner">
+      <div>
+        <strong id="bar-count">0 peças na sacola</strong>
+        <span id="bar-total">R$ 0,00</span>
+      </div>
+      <button type="button" class="btn btn--accent" id="btn-bar-open">Fechar pedido no WhatsApp →</button>
+    </div>
+  </div>
+
+  <!-- Sacola lateral (Drawer) -->
+  <div class="drawer-backdrop" id="bag-backdrop" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer__head">
+        <div>
+          <h2 id="drawer-title">Sua sacola de pedido</h2>
+          <small>Sem pagamento no site — fechamos tudo com você no WhatsApp.</small>
+        </div>
+        <button type="button" class="icon-close" id="btn-close-bag" aria-label="Fechar sacola">×</button>
+      </div>
+
+      <div class="drawer__body">
+        <div id="free-ship-bar" class="free-ship-bar"></div>
+        <ul class="bag-items" id="bag-items"></ul>
+
+        <div class="drawer__form" id="bag-form" hidden>
+          <label class="field">
+            <span>Como prefere receber?</span>
+            <select id="opt-delivery">
+              <option value="motoboy">Entrega por Motoboy na cidade (+R$ 10 / grátis R$ 220+)</option>
+              <option value="retirada">Retirar na loja (Grátis)</option>
+              <option value="correios">Envio pelos Correios (combinar CEP no WhatsApp)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Como pretende pagar? (combinamos no WhatsApp)</span>
+            <select id="opt-payment">
+              <option value="Pix (5% de desconto)">Pix (5% de desconto)</option>
+              <option value="Cartão de crédito (link ou maquininha)">Cartão de crédito (link ou maquininha)</option>
+              <option value="Cartão de débito / Dinheiro">Cartão de débito ou Dinheiro</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Seu nome e bairro / dúvida de tamanho (opcional)</span>
+            <input type="text" id="opt-note" placeholder="Ex.: Ana · Centro · Minha filha tem 4 anos" />
+          </label>
+        </div>
+      </div>
+
+      <div class="drawer__foot" id="drawer-foot" hidden>
+        <div class="totals">
+          <div><span>Subtotal das peças</span><strong id="tot-sub">R$ 0,00</strong></div>
+          <div id="tot-disc-row" hidden><span>Desconto Pix (5%)</span><strong class="ok" id="tot-disc">-R$ 0,00</strong></div>
+          <div><span>Entrega</span><strong id="tot-ship">Grátis</strong></div>
+          <div class="totals__final"><span>Total estimado</span><strong id="tot-final">R$ 0,00</strong></div>
+        </div>
+        <a id="btn-send-whatsapp" href="#" target="_blank" rel="noopener" class="btn btn--whatsapp btn--full">
+          Enviar pedido pronto no WhatsApp ↗
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./content.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
