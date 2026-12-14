@@ -428,18 +428,6 @@ function initConfigurator() {
    4. Chrome (Clock, Nav, Anchors, Giant Wordmark)
    -------------------------------------------------------------------------- */
 function initChrome() {
-  const clockEl = document.getElementById('br-clock');
-  const updateClock = () => {
-    const time = new Date().toLocaleTimeString('pt-BR', {
-      hour: '2-digit',
-      minute: '2-digit',
-      timeZone: 'America/Sao_Paulo',
-    });
-    clockEl.textContent = `BRASÍLIA ${time} · AGENDA ABERTA`;
-  };
-  updateClock();
-  setInterval(updateClock, 30_000);
-
   document.getElementById('year-now').textContent = String(new Date().getFullYear());
 
   const nav = document.getElementById('top-nav');
