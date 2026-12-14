@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brasa &amp; Malte — Demo Pacote Presença Express · AS Pixel</title>
+  <meta name="description" content="Modelo demonstrativo navegável do pacote Presença Express da AS Pixel: página única rápida no celular com cardápio interativo, pedido no WhatsApp e mapa." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Faixa transparente de demonstração AS Pixel -->
+  <div class="demo-ribbon">
+    <div class="container demo-ribbon__inner">
+      <span id="demo-label">MODELO DEMONSTRATIVO · PACOTE PRESENÇA EXPRESS (R$ 690 – R$ 990)</span>
+      <a id="demo-back" href="https://aspixel.com.br/#planos">← Voltar para a AS Pixel</a>
+    </div>
+  </div>
+
+  <!-- Navegação limpa -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#topo" class="logo">
+        <span class="logo__dot" aria-hidden="true"></span>
+        <span id="biz-name">Brasa &amp; Malte</span>
+      </a>
+      <nav class="nav" aria-label="Seções">
+        <a href="#cardapio">Cardápio</a>
+        <a href="#diferenciais">Por que pedir direto</a>
+        <a href="#local">Horários &amp; Mapa</a>
+      </nav>
+      <a href="#cardapio" class="btn btn--accent btn--sm">Pedir agora</a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- 1. HERO DIRETO AO PONTO -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <div class="status-pill">
+            <span class="status-pill__dot" aria-hidden="true"></span>
+            <span id="biz-tagline">Hamburgueria Artesanal · Entrega Própria</span>
+          </div>
+          <h1>
+            Burger na brasa de verdade, sem taxa de <em class="serif">aplicativo</em>.
+          </h1>
+          <p class="hero__lead">
+            Monte seu pedido em 30 segundos direto no celular e finalize no nosso WhatsApp com preço de balcão e entrega própria rápida.
+          </p>
+          <div class="hero__actions">
+            <a href="#cardapio" class="btn btn--accent">Ver cardápio e pedir</a>
+            <a href="#local" class="btn btn--ghost">Horários e endereço</a>
+          </div>
+          <div class="hero__proof">
+            <div>
+              <strong id="biz-rating">4,9 ★</strong>
+              <span id="biz-reviews">318 avaliações no Google</span>
+            </div>
+            <div>
+              <strong>~30 min</strong>
+              <span>Entrega própria na região</span>
+            </div>
+            <div>
+              <strong>0% taxa</strong>
+              <span>Preço real do balcão</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__media">
+          <img src="./media/hero-burger.jpg" alt="Hambúrguer artesanal grelhado na brasa com queijo cheddar derretido." width="960" height="640" />
+          <div class="hero__tag">Entrega grátis acima de R$ 90</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CARDÁPIO INTERATIVO + MONTADOR DE PEDIDO PRO WHATSAPP -->
+    <section class="section" id="cardapio">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">01 · Cardápio digital rápido</p>
+            <h2>Escolha seus itens e finalize em 1 clique</h2>
+          </div>
+          <p class="sec-sub">
+            Toque em <strong>+ Adicionar</strong> para montar sua sacola — no final o pedido já vai formatado certinho pro WhatsApp.
+          </p>
+        </div>
+
+        <div class="cat-tabs" id="cat-tabs" role="tablist" aria-label="Categorias do cardápio"></div>
+        <div class="menu-grid" id="menu-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. DIFERENCIAIS + AVALIAÇÕES -->
+    <section class="section section--tinted" id="diferenciais">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">02 · Por que pedir pelo nosso site</p>
+            <h2>Mais rápido, mais quente e sem comissão de app</h2>
+          </div>
+        </div>
+
+        <div class="highlights-grid" id="highlights-grid"></div>
+
+        <div class="reviews-wrap">
+          <p class="eyebrow">Avaliações reais no Google Maps</p>
+          <div class="reviews-grid" id="reviews-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HORÁRIOS, ENDEREÇO E MAPA -->
+    <section class="section" id="local">
+      <div class="container local-grid">
+        <div class="local-card">
+          <p class="eyebrow">03 · Onde estamos</p>
+          <h2>Retire no balcão ou receba em casa</h2>
+          <p class="local-addr" id="biz-address"></p>
+          <div class="local-actions">
+            <a id="btn-maps" href="#" target="_blank" rel="noopener" class="btn btn--dark">Abrir rota no Google Maps ↗</a>
+            <a id="btn-wa-direct" href="#" target="_blank" rel="noopener" class="btn btn--accent">Chamar no WhatsApp</a>
+          </div>
+          <p class="local-social">
+            Instagram: <strong id="biz-insta"></strong> · WhatsApp: <strong id="biz-wa-disp"></strong>
+          </p>
+        </div>
+
+        <div class="local-card local-card--hours">
+          <p class="eyebrow">Horário de funcionamento</p>
+          <dl class="hours-list" id="hours-list"></dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé + chamada AS Pixel -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <strong id="footer-biz">Brasa &amp; Malte</strong>
+        <p>Este site é um <strong>modelo demonstrativo real</strong> do pacote <strong>Presença Express (R$ 690–990)</strong> da AS Pixel.</p>
+      </div>
+      <a href="https://aspixel.com.br/#orcamento" class="btn btn--accent">Quero um site assim pro meu negócio →</a>
+    </div>
+  </footer>
+
+  <!-- Barra fixa do carrinho / pedido -->
+  <div class="order-bar" id="order-bar" hidden>
+    <div class="container order-bar__inner">
+      <div class="order-bar__info">
+        <strong id="bar-count">0 itens</strong>
+        <span id="bar-total">R$ 0,00</span>
+      </div>
+      <button type="button" class="btn btn--accent" id="btn-open-drawer">Revisar e enviar no WhatsApp →</button>
+    </div>
+  </div>
+
+  <!-- Modal de revisão do pedido -->
+  <div class="modal-backdrop" id="order-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal__head">
+        <h3 id="modal-title">Seu pedido</h3>
+        <button type="button" class="icon-close" id="btn-close-modal" aria-label="Fechar">×</button>
+      </div>
+
+      <ul class="cart-list" id="cart-list"></ul>
+
+      <div class="modal__options">
+        <label>
+          <span>Como quer receber?</span>
+          <select id="opt-mode">
+            <option value="entrega">Entrega em casa (+R$ 8,00 / grátis acima de R$ 90)</option>
+            <option value="retirada">Retirar no balcão (Grátis)</option>
+          </select>
+        </label>
+        <label>
+          <span>Forma de pagamento</span>
+          <select id="opt-pay">
+            <option value="Pix">Pix na entrega / envio</option>
+            <option value="Cartão (crédito/débito)">Cartão na maquininha</option>
+            <option value="Dinheiro">Dinheiro</option>
+          </select>
+        </label>
+        <label>
+          <span>Seu nome / bairro (opcional)</span>
+          <input type="text" id="opt-note" placeholder="Ex.: João · Rua das Flores, 120" />
+        </label>
+      </div>
+
+      <div class="modal__summary">
+        <div><span>Subtotal</span><strong id="sum-sub">R$ 0,00</strong></div>
+        <div><span>Entrega</span><strong id="sum-fee">R$ 0,00</strong></div>
+        <div class="modal__total"><span>Total</span><strong id="sum-total">R$ 0,00</strong></div>
+      </div>
+
+      <a id="btn-send-wa" href="#" target="_blank" rel="noopener" class="btn btn--accent btn--full">
+        Enviar pedido pronto no WhatsApp ↗
+      </a>
+    </div>
+  </div>
+
+  <script src="./content.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

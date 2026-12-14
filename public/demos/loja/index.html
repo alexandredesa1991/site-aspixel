@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ateliê Linho &amp; Couro — Demo Loja Virtual · AS Pixel</title>
+  <meta name="description" content="Demonstração navegável do pacote Loja Virtual / E-commerce da AS Pixel: catálogo com filtros, variações, carrinho, cupom, frete e checkouts variados." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Faixa transparente AS Pixel -->
+  <div class="demo-ribbon">
+    <div class="container demo-ribbon__inner">
+      <span id="demo-label">MODELO DEMONSTRATIVO · PACOTE LOJA VIRTUAL / E-COMMERCE (R$ 2.190 – R$ 2.990)</span>
+      <a id="demo-back" href="https://aspixel.com.br/#planos">← Voltar para a AS Pixel</a>
+    </div>
+  </div>
+
+  <!-- Header da loja -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#topo" class="brand" id="store-name">Ateliê Linho &amp; Couro</a>
+
+      <div class="search-wrap">
+        <input type="search" id="search-input" placeholder="Buscar tênis, bolsa, camisa..." aria-label="Buscar produtos" />
+      </div>
+
+      <button type="button" class="cart-trigger" id="btn-open-cart" aria-label="Abrir carrinho">
+        <span>Carrinho</span>
+        <strong class="cart-pill" id="header-cart-count">0</strong>
+      </button>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- Hero editorial da loja -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">Coleção Essencial · Entrega e Retirada Local</p>
+          <h1>Peças atemporais feitas para durar <em class="serif">anos</em>.</h1>
+          <p class="hero__lead">
+            Teste a experiência completa de compra: escolha tamanho/cor, aplique o cupom <code>PRIMEIRACOMPRA</code> (10% OFF), simule frete e veja os checkouts <strong>Pix</strong>, <strong>Cartão</strong> ou <strong>WhatsApp</strong>.
+          </p>
+          <div class="hero__actions">
+            <a href="#vitrine" class="btn btn--dark">Explorar vitrine</a>
+            <button type="button" class="btn btn--ghost" id="btn-demo-quick">Testar carrinho pronto →</button>
+          </div>
+        </div>
+        <div class="hero__media">
+          <img src="./media/hero-loja.jpg" alt="Bolsa de couro caramelo, tênis minimalista e peça de linho em pedestal de pedra." width="960" height="640" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Faixa de confiança e-commerce -->
+    <section class="perks">
+      <div class="container perks__grid">
+        <div><strong>5% OFF no Pix</strong><span>Aprovação imediata</span></div>
+        <div><strong>Até 3x sem juros</strong><span>Mercado Pago · Stripe · Asaas · Yampi</span></div>
+        <div><strong>Frete grátis R$ 290+</strong><span>Ou retirada na loja em 2h</span></div>
+        <div><strong>Cupom ativo</strong><span>Use <code>PRIMEIRACOMPRA</code> (10% OFF)</span></div>
+      </div>
+    </section>
+
+    <!-- Vitrine interativa -->
+    <section class="section" id="vitrine">
+      <div class="container">
+        <div class="catalog-bar">
+          <div class="cat-chips" id="cat-chips" role="tablist" aria-label="Categorias"></div>
+          <label class="sort-wrap">
+            <span>Ordenar:</span>
+            <select id="sort-select">
+              <option value="featured">Destaques</option>
+              <option value="asc">Menor preço</option>
+              <option value="desc">Maior preço</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="product-grid" id="product-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <strong>Ateliê Linho &amp; Couro (Demonstração)</strong>
+        <p>Modelo navegável do pacote <strong>Loja Virtual / E-commerce (R$ 2.190–2.990)</strong> da AS Pixel — compatível com Nuvemshop, Shopify ou loja leve própria.</p>
+      </div>
+      <a href="https://aspixel.com.br/#orcamento" class="btn btn--accent">Quero minha loja assim →</a>
+    </div>
+  </footer>
+
+  <!-- Drawer do Carrinho + Simulador de Frete + Checkouts Variados -->
+  <div class="drawer-backdrop" id="cart-backdrop" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer__head">
+        <h2 id="drawer-title">Seu carrinho</h2>
+        <button type="button" class="icon-close" id="btn-close-cart" aria-label="Fechar carrinho">×</button>
+      </div>
+
+      <div class="drawer__body">
+        <div id="free-ship-bar" class="free-ship-bar"></div>
+        <ul class="cart-items" id="cart-items"></ul>
+
+        <!-- Cupom e Frete -->
+        <div class="drawer__box" id="cart-extras" hidden>
+          <div class="inline-form">
+            <input type="text" id="coupon-input" placeholder="Cupom (tente PRIMEIRACOMPRA)" />
+            <button type="button" class="btn btn--dark btn--sm" id="btn-apply-coupon">Aplicar</button>
+          </div>
+          <p class="form-msg" id="coupon-msg"></p>
+
+          <div class="ship-group">
+            <span class="mini-label">Entrega ou Retirada</span>
+            <label class="radio-row">
+              <input type="radio" name="shipping" value="pickup" checked />
+              <span><strong>Retirada na loja (2h)</strong> — Grátis</span>
+            </label>
+            <label class="radio-row">
+              <input type="radio" name="shipping" value="local" />
+              <span><strong>Motoboy na cidade (hoje)</strong> — <em id="ship-local-price">R$ 12,00</em></span>
+            </label>
+            <label class="radio-row">
+              <input type="radio" name="shipping" value="correios" />
+              <span><strong>Correios / Melhor Envio (3–5 dias)</strong> — <em id="ship-corr-price">R$ 19,90</em></span>
+            </label>
+          </div>
+
+          <!-- Seletor de Checkouts Variados -->
+          <div class="checkout-group">
+            <span class="mini-label">Escolha o Checkout para testar</span>
+            <div class="checkout-tabs" role="tablist">
+              <button type="button" class="ck-tab is-active" data-ck="pix">Pix (-5%)</button>
+              <button type="button" class="ck-tab" data-ck="card">Cartão (3x)</button>
+              <button type="button" class="ck-tab" data-ck="whatsapp">WhatsApp</button>
+            </div>
+            <div class="ck-panel" id="ck-panel"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer__foot" id="drawer-foot" hidden>
+        <div class="totals">
+          <div><span>Subtotal</span><strong id="tot-sub">R$ 0,00</strong></div>
+          <div id="tot-disc-row" hidden><span>Descontos</span><strong class="ok" id="tot-disc">-R$ 0,00</strong></div>
+          <div><span>Frete</span><strong id="tot-ship">Grátis</strong></div>
+          <div class="totals__final"><span>Total final</span><strong id="tot-final">R$ 0,00</strong></div>
+        </div>
+        <button type="button" class="btn btn--accent btn--full" id="btn-finish-order">Finalizar pedido (simulação)</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./content.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
