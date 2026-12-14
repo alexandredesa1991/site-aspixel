@@ -4,9 +4,8 @@ export const BRAND = {
   name: 'AS Pixel',
   domain: 'aspixel.com.br',
   instagram: '@aspixeldigital',
-  // PLACEHOLDER: substitua pelo seu número real de WhatsApp Business (apenas dígitos, com 55 + DDD)
-  whatsappNumber: '5511999999999',
-  whatsappDisplay: '(11) 99999-9999',
+  whatsappNumber: '5527999197322',
+  whatsappDisplay: '(27) 99919-7322',
   email: 'contato@aspixel.com.br',
   cityLabel: 'Brasil · Atendimento 100% Online',
 };
