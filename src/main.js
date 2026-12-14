@@ -218,6 +218,7 @@ function renderPricing() {
           <h3 class="price-card__name">${pkg.name}</h3>
           <p class="price-card__sub">${pkg.subtitle}</p>
           <p class="price-card__value">${pkg.priceLabel}</p>
+          ${pkg.promoDomain ? `<p class="price-card__promo">🎁 ${pkg.promoDomain} <span>(renovações pelo cliente)</span></p>` : ''}
           <p class="price-card__ideal">${pkg.idealFor}</p>
           <p class="price-card__summary">${pkg.summary}</p>
           <p class="price-card__deliver-label">O que você recebe pronto:</p>
