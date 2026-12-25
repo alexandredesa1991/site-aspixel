@@ -81,9 +81,9 @@
       </a>
 
       <nav class="nav__links" aria-label="Navegação principal">
-        <a href="#vantagens" data-scroll-link>Vantagens</a>
+        <a href="#segmentos" data-scroll-link>Segmentos</a>
         <a href="#exemplos" data-scroll-link>Na prática</a>
-        <a href="#processo" data-scroll-link>Como funciona</a>
+        <a href="#raio-x" data-scroll-link>Raio-X grátis</a>
         <a href="#planos" data-scroll-link>Preços</a>
         <a href="#faq" data-scroll-link>Dúvidas</a>
       </nav>
@@ -96,29 +96,34 @@
     <!-- 1. HERO EDITORIAL ESCURO -->
     <section class="hero" id="inicio" aria-labelledby="hero-title">
       <div class="hero__hud" aria-hidden="true">
-        <span class="hud-label">AS PIXEL · ESTÚDIO WEB LOCAL</span>
-        <span class="hud-label">ONLINE EM TODO O BRASIL · AGENDA ABERTA</span>
+        <span class="hud-label">AS PIXEL · ESTÚDIO WEB &amp; GOOGLE MAPS</span>
+        <span class="hud-label">ATENDIMENTO ONLINE EM TODO O BRASIL · AGENDA ABERTA</span>
       </div>
 
       <div class="hero__body">
-        <p class="hero__kicker">SITES · E-COMMERCE · GOOGLE PERFIL DA EMPRESA</p>
+        <p class="hero__kicker">SITES &amp; LOJAS · SISTEMAS WEB SOB MEDIDA · GOOGLE PERFIL DA EMPRESA (MAPS)</p>
         <h1 class="hero__title" id="hero-title">
           Sites de estúdio grande.<br />
           Preço de negócio <em class="serif-word">local</em>.
         </h1>
         <p class="hero__lead">
-          Tiramos sua empresa da invisibilidade no Google com páginas ultrarrápidas no celular,
-          lojas virtuais com checkouts variados e botão direto para o seu WhatsApp.
+          Tiramos sua empresa da invisibilidade no Google com <strong>sites e lojas ultrarrápidas no celular</strong>,
+          <strong>sistemas web sob medida</strong> e <strong>Google Perfil da Empresa (Maps) otimizado</strong> —
+          tudo conectado direto ao seu WhatsApp.
         </p>
 
         <div class="hero__actions">
           <a href="#orcamento" class="pill pill--accent" data-scroll-link>Simular orçamento em 30s</a>
           <a href="#exemplos" class="pill pill--ghost" data-scroll-link>Ver sites ao vivo</a>
+          <a href="#raio-x" class="hero__micro-cta" data-scroll-link>
+            <span class="hero__micro-dot" aria-hidden="true"></span>
+            Ou peça um Raio-X gratuito em 24h →
+          </a>
         </div>
       </div>
 
       <div class="hero__foot">
-        <dl class="hero__metrics">
+        <dl class="hero__metrics" id="hero-metrics">
           <div>
             <dt>Entrega média</dt>
             <dd>3 a 7 dias</dd>
@@ -128,8 +133,12 @@
             <dd>R$ 690</dd>
           </div>
           <div>
-            <dt>Hospedagem &amp; suporte</dt>
-            <dd>R$ 79/mês</dd>
+            <dt>Domínio .com.br</dt>
+            <dd>1º ano grátis</dd>
+          </div>
+          <div>
+            <dt>Pagamento</dt>
+            <dd>50% / 50%</dd>
           </div>
         </dl>
 
@@ -137,6 +146,25 @@
           <span>Ver sites ao vivo</span>
           <span class="scroll-cue__line" aria-hidden="true"></span>
         </a>
+      </div>
+    </section>
+
+    <!-- 1B. FEITO PARA O SEU SEGMENTO (NICHOS ATENDIDOS) -->
+    <section class="section section--ink segments-section" id="segmentos" aria-labelledby="segmentos-title">
+      <div class="container">
+        <div class="segments-head" data-reveal>
+          <div>
+            <p class="eyebrow">Feito para o seu segmento</p>
+            <h2 class="section-title section-title--dark" id="segmentos-title">
+              Estrutura pronta para o <em class="serif-word">ritmo</em> do seu negócio
+            </h2>
+          </div>
+          <p class="segments-sub">
+            Cada área vende de um jeito diferente. Escolha o segmento mais parecido com o seu e veja um projeto real ou demonstração ao vivo agora.
+          </p>
+        </div>
+
+        <div class="segments-grid" id="segments-grid"></div>
       </div>
     </section>
 
@@ -240,7 +268,7 @@
       </div>
     </section>
 
-    <!-- 3. COMO FUNCIONA EM 4 PASSOS DIRETOS (COMPACTO, SEM SCROLL TRAVADO) -->
+    <!-- 3. COMO FUNCIONA EM 4 PASSOS DIRETOS -->
     <section class="section section--paper process-section" id="processo" aria-labelledby="processo-title">
       <div class="container">
         <div class="section-head" data-reveal>
@@ -259,7 +287,65 @@
       </div>
     </section>
 
-    <!-- 4. PACOTES, PREÇOS E CHECKOUTS -->
+    <!-- 3B. RAIO-X GRATUITO EM 24H (MEIO DE FUNIL) -->
+    <section class="section section--ink xray-section" id="raio-x" aria-labelledby="xray-title">
+      <div class="container">
+        <div class="xray-card" data-reveal>
+          <div class="xray-info">
+            <p class="eyebrow">Diagnóstico gratuito · Resposta em até 24h</p>
+            <h2 class="section-title section-title--dark" id="xray-title">
+              Raio-X Gratuito do seu Site e <em class="serif-word">Google Maps</em> em 24h
+            </h2>
+            <p class="xray-lead">
+              Ainda não tem certeza do que está travando seus clientes no Google? A equipe da AS Pixel analisa sua presença atual e envia uma avaliação direta — sem compromisso e sem enrolação.
+            </p>
+
+            <ul class="xray-highlights">
+              <li><strong>Nota de 0 a 100</strong> do seu perfil no Google Maps e/ou desempenho do site no 4G</li>
+              <li><strong>3 gargalos prioritários</strong> que hoje fazem você perder cliques para concorrentes locais</li>
+              <li><strong>Plano prático de correção</strong> para aplicar sozinho ou com a nossa equipe</li>
+            </ul>
+          </div>
+
+          <form class="xray-form" id="xray-form" novalidate>
+            <div class="xray-form__head">
+              <span class="xray-form__badge">SCORE 0 A 100 · GRÁTIS</span>
+              <span class="xray-form__time">Leva 15 segundos</span>
+            </div>
+
+            <label class="q-field">
+              <span>1. Nome do seu negócio</span>
+              <input type="text" id="xray-biz" placeholder="Ex.: Clínica Odonto Vida, Padaria Central" autocomplete="organization" />
+            </label>
+
+            <label class="q-field">
+              <span>2. Cidade</span>
+              <input type="text" id="xray-city" placeholder="Ex.: Nova Venécia - ES" autocomplete="address-level2" />
+            </label>
+
+            <fieldset class="q-group">
+              <legend class="xray-legend">3. O que você quer analisar?</legend>
+              <div class="xray-scopes" id="xray-scopes" role="group" aria-label="Escolher escopo do Raio-X gratuito"></div>
+            </fieldset>
+
+            <a
+              id="xray-whatsapp-cta"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="pill pill--accent pill--full"
+            >
+              Pedir meu Raio-X Gratuito no WhatsApp
+            </a>
+            <p class="xray-form__hint">
+              Abre a mensagem já preenchida no WhatsApp da equipe da AS Pixel · 100% gratuito.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PACOTES, GARANTIA RISCO ZERO, GOOGLE MAPS (FRENTE 2), SISTEMAS SOB MEDIDA & CHECKOUTS -->
     <section class="section section--paper pricing-section" id="planos" aria-labelledby="planos-title">
       <div class="container">
         <div class="section-head" data-reveal>
@@ -270,20 +356,38 @@
             </h2>
           </div>
           <p class="section-sub">
-            Você escolhe o formato ideal para o momento do seu negócio. Pagamento em 50% na entrada e 50% só quando aprovar o site pronto.
+            Escolha o formato ideal para o momento do seu negócio. Tudo com regras claras, domínio no seu nome e pagamento vinculado à sua aprovação.
           </p>
         </div>
 
-        <!-- Faixa promocional de lançamento: 1 ano de domínio .com.br grátis -->
-        <div class="promo-domain-band" data-reveal>
-          <span class="promo-domain-band__badge">CONDIÇÃO PROMOCIONAL</span>
-          <p class="promo-domain-band__text">
-            <strong>1 ano de domínio .com.br grátis em qualquer pacote</strong> — registramos em seu nome e configuramos tudo com SSL.
-            <span>Renovações anuais a partir do 2º ano ficam por conta do cliente (~R$ 40/ano direto no Registro.br).</span>
-          </p>
+        <!-- Selo Visual "Garantia Risco Zero AS Pixel" -->
+        <div class="guarantee-band" data-reveal>
+          <div class="guarantee-band__head">
+            <span class="guarantee-band__badge">GARANTIA RISCO ZERO AS PIXEL</span>
+            <p class="guarantee-band__caption">Regras transparentes em todos os projetos, registradas em contrato simples.</p>
+          </div>
+          <ul class="guarantee-grid" id="guarantee-grid"></ul>
         </div>
 
+        <!-- Frente 1: 3 Pacotes Fechados de Sites e Lojas -->
         <div class="pricing-grid" id="pricing-grid"></div>
+
+        <!-- Bloco Dedicado — Frente 2: Google Perfil da Empresa & SEO Local -->
+        <div class="gbp-band" id="google-maps" data-reveal>
+          <div class="gbp-band__head">
+            <div>
+              <p class="eyebrow">Frente 2 · Google Perfil da Empresa &amp; SEO Local</p>
+              <h3>Domine as buscas no Google Maps da sua cidade</h3>
+            </div>
+            <p class="gbp-band__sub">
+              Serviço dedicado para transformar pesquisas locais em ligações, rotas no mapa e conversas no WhatsApp — separado da hospedagem do site.
+            </p>
+          </div>
+          <div class="gbp-grid" id="gbp-grid"></div>
+        </div>
+
+        <!-- Banner Dedicado — Sistemas Web Sob Medida -->
+        <div class="systems-banner" id="sistemas" data-reveal></div>
 
         <!-- Comparativo detalhado item por item entre os 3 pacotes -->
         <div class="pkg-compare-band" data-reveal>
@@ -341,16 +445,16 @@
               Monte seu projeto e receba a <em class="serif-word">proposta</em> no WhatsApp
             </h2>
             <p class="quote-intro__desc">
-              Selecione abaixo o formato e os opcionais que fazem sentido hoje. O valor estimado aparece na hora e já prepara a mensagem pronta para conversarmos.
+              Selecione abaixo o formato e os opcionais que fazem sentido hoje — incluindo Sites, Lojas, Google Maps ou Sistema Sob Medida. O resumo já prepara a mensagem pronta para conversarmos.
             </p>
 
             <div class="quote-summary" id="quote-summary">
               <div class="quote-summary__row">
-                <span>Criação estimada</span>
+                <span id="sum-setup-label">Criação estimada</span>
                 <strong id="sum-setup" class="tabular">R$ 1.290 – R$ 1.790</strong>
               </div>
               <div class="quote-summary__row">
-                <span>Mensalidade opcional</span>
+                <span id="sum-monthly-label">Mensalidade opcional</span>
                 <strong id="sum-monthly" class="tabular">R$ 79/mês</strong>
               </div>
               <div class="quote-summary__row quote-summary__row--muted">
@@ -367,7 +471,7 @@
                 Enviar resumo no WhatsApp
               </a>
               <p class="quote-summary__hint">
-                Sem compromisso · Resposta rápida em horário comercial · ou envie direto para <a href="mailto:contato@aspixel.com.br" style="color:#FFFFFF;text-decoration:underline;text-underline-offset:3px;">contato@aspixel.com.br</a>.
+                Sem compromisso · Resposta rápida em horário comercial · ou envie direto para <a href="mailto:contato@aspixel.com.br" class="quote-summary__mail">contato@aspixel.com.br</a>.
               </p>
             </div>
           </div>
@@ -375,15 +479,15 @@
           <form class="quote-form" id="quote-form" data-reveal style="--i: 1" novalidate>
             <fieldset class="q-group">
               <legend>1. Qual formato você precisa?</legend>
-              <div class="q-options" id="q-packages"></div>
+              <div class="q-options q-options--formats" id="q-packages"></div>
             </fieldset>
 
-            <fieldset class="q-group">
+            <fieldset class="q-group" id="q-monthly-group">
               <legend>2. Quer incluir hospedagem e manutenção mensal?</legend>
               <div class="q-options" id="q-monthly"></div>
             </fieldset>
 
-            <fieldset class="q-group">
+            <fieldset class="q-group" id="q-extras-group">
               <legend>3. Adicionais opcionais</legend>
               <div class="q-checks" id="q-extras"></div>
             </fieldset>
@@ -423,6 +527,7 @@
         </div>
         <div class="closing__links">
           <a href="#orcamento" data-scroll-link>Simular orçamento</a>
+          <a href="#raio-x" data-scroll-link>Pedir Raio-X gratuito</a>
           <a href="https://wa.me/5527999197322?text=Ol%C3%A1%2C%20equipe%20da%20AS%20Pixel!%20Vim%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer">WhatsApp (27) 99919-7322</a>
           <a href="mailto:contato@aspixel.com.br">contato@aspixel.com.br</a>
           <a href="https://instagram.com/aspixeldigital" target="_blank" rel="noopener noreferrer">@aspixeldigital</a>
@@ -439,6 +544,21 @@
       </div>
     </div>
   </footer>
+
+  <!-- Barra Sticky Discreta no Mobile (aparece após rolar o hero) -->
+  <aside class="mobile-sticky-bar" id="mobile-sticky-bar" aria-label="Atalhos rápidos">
+    <a href="#orcamento" class="mobile-sticky-bar__btn mobile-sticky-bar__btn--ghost" data-scroll-link>
+      Simular preço
+    </a>
+    <a
+      href="https://wa.me/5527999197322?text=Ol%C3%A1%2C%20equipe%20da%20AS%20Pixel!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento."
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mobile-sticky-bar__btn mobile-sticky-bar__btn--accent"
+    >
+      WhatsApp
+    </a>
+  </aside>
 
   <script type="module" src="/src/main.js"></script>
 </body>

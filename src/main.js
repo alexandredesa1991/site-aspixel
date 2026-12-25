@@ -4,38 +4,68 @@ import {
   BRAND,
   CHECKOUT_PARTNERS,
   COMPARISON,
+  CUSTOM_SYSTEM,
   EXTRAS,
   FAQ_ITEMS,
+  GBP_OFFERS,
+  GUARANTEES,
+  HERO_METRICS,
   MONTHLY_PLANS,
   PACKAGE_COMPARISON,
   PACKAGES,
+  PROCESS_STEPS,
+  QUOTE_FORMATS,
+  SEGMENTS,
   SHOWCASE_ITEMS,
   VALUE_BENEFITS,
+  XRAY_SCOPES,
 } from './content.js';
 import { fitText, scrollToTarget, startScroll, watchReveals } from './scroll-engine.js';
 
-const PROCESS_STEPS = [
-  {
-    num: '01 · 10 MINUTOS',
-    title: 'Briefing rápido',
-    body: 'Você envia nome, WhatsApp, fotos e serviços em um formulário curto — sem reuniões demoradas.',
-  },
-  {
-    num: '02 · 3 A 7 DIAS',
-    title: 'Criação sob medida',
-    body: 'Montamos seu site ou loja em código moderno, leve e pensado primeiro para a tela do celular.',
-  },
-  {
-    num: '03 · ATÉ 2 RODADAS',
-    title: 'Aprovação e ajustes',
-    body: 'Você testa tudo no link de prévia e pede os ajustes finais de texto, cores e fotos antes de publicar.',
-  },
-  {
-    num: '04 · NO AR',
-    title: 'Publicação + Google',
-    body: 'Subimos no seu domínio com cadeado SSL, WhatsApp integrado e Google Perfil da Empresa configurado.',
-  },
-];
+const buildWhatsappUrl = (text) =>
+  `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(text)}`;
+
+/* --------------------------------------------------------------------------
+   0. Hero Metrics & Faixa "Feito para o seu segmento"
+   -------------------------------------------------------------------------- */
+function renderHeroMetrics() {
+  const metricsEl = document.getElementById('hero-metrics');
+  if (!metricsEl) return;
+  metricsEl.innerHTML = HERO_METRICS.map(
+    (m) => `
+      <div>
+        <dt>${m.label}</dt>
+        <dd>${m.value}</dd>
+      </div>
+    `,
+  ).join('');
+}
+
+function renderSegments() {
+  const grid = document.getElementById('segments-grid');
+  if (!grid) return;
+
+  grid.innerHTML = SEGMENTS.map(
+    (seg, i) => `
+      <article class="segment-card" data-reveal style="--i: ${i}">
+        <div>
+          <span class="segment-card__tag">${seg.tag}</span>
+          <h3 class="segment-card__title">${seg.title}</h3>
+          <p class="segment-card__body">${seg.body}</p>
+        </div>
+        <div class="segment-card__links">
+          ${seg.links
+            .map((link) =>
+              link.external
+                ? `<a href="${link.url}" target="_blank" rel="noopener noreferrer" class="segment-link">${link.label}</a>`
+                : `<a href="${link.url}" data-scroll-link class="segment-link segment-link--accent">${link.label}</a>`,
+            )
+            .join('')}
+        </div>
+      </article>
+    `,
+  ).join('');
+}
 
 /* --------------------------------------------------------------------------
    1. Seção "Por que vale a pena" (Comparativo + 6 Ganhos + Payback)
@@ -100,7 +130,7 @@ function initPaybackCalculator() {
   let selectedPrice = 690;
   let selectedName = 'Presença Express';
 
-  const formatBRL = (val) => `R$ ${Math.round(val).toLocaleString('pt-BR')}`;
+  const formatMoney = (val) => `R$ ${Math.round(val).toLocaleString('pt-BR')}`;
 
   const update = () => {
     const raw = Number(ticketInput.value);
@@ -110,7 +140,7 @@ function initPaybackCalculator() {
     const novos = clients === 1 ? 'novo cliente' : 'novos clientes';
 
     countEl.textContent = `${clients} ${plural}`;
-    copyEl.innerHTML = `Com apenas <strong>${clients} ${novos}</strong> vindos do Google ou do seu site (ticket médio de ${formatBRL(ticket)}), o investimento do <strong>${selectedName}</strong> já se paga. Todo cliente depois disso entra direto no seu caixa.`;
+    copyEl.innerHTML = `Com apenas <strong>${clients} ${novos}</strong> vindos do Google ou do seu site (ticket médio de ${formatMoney(ticket)}), o investimento do <strong>${selectedName}</strong> já se paga. Todo cliente depois disso entra direto no seu caixa.`;
 
     presetButtons.forEach((btn) => {
       btn.classList.toggle('is-active', Number(btn.dataset.ticket) === raw);
@@ -138,7 +168,7 @@ function initPaybackCalculator() {
 }
 
 /* --------------------------------------------------------------------------
-   1B. Vitrine Real (Projetos Publicados + Demos Navegáveis)
+   1B. Vitrine Real (Projetos Publicados + Demos Navegáveis + Métricas)
    -------------------------------------------------------------------------- */
 function initShowcase() {
   const grid = document.getElementById('showcase-grid');
@@ -168,6 +198,13 @@ function initShowcase() {
             </div>
             <h3 class="showcase-title">${item.title}</h3>
             <p class="showcase-desc">${item.summary}</p>
+            ${
+              item.metrics?.length
+                ? `<ul class="showcase-metrics" aria-label="Destaques técnicos da entrega">${item.metrics
+                    .map((metric) => `<li>${metric}</li>`)
+                    .join('')}</ul>`
+                : ''
+            }
             <div class="showcase-actions">
               <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="pill pill--accent pill--sm">${item.cta}</a>
             </div>
@@ -190,7 +227,7 @@ function initShowcase() {
 }
 
 /* --------------------------------------------------------------------------
-   2. Render 4-Step Process, Pricing & FAQ
+   2. Processo em 4 Passos & Bloco de Raio-X Gratuito em 24h
    -------------------------------------------------------------------------- */
 function renderProcess() {
   const grid = document.getElementById('process-grid');
@@ -205,7 +242,79 @@ function renderProcess() {
   ).join('');
 }
 
+function initXrayForm() {
+  const scopesWrap = document.getElementById('xray-scopes');
+  const bizInput = document.getElementById('xray-biz');
+  const cityInput = document.getElementById('xray-city');
+  const ctaLink = document.getElementById('xray-whatsapp-cta');
+  const form = document.getElementById('xray-form');
+  if (!scopesWrap || !ctaLink) return;
+
+  let selectedScope = XRAY_SCOPES[0].id;
+
+  const drawScopes = () => {
+    scopesWrap.innerHTML = XRAY_SCOPES.map(
+      (s) => `
+        <button
+          type="button"
+          class="xray-scope-btn ${selectedScope === s.id ? 'is-active' : ''}"
+          data-xray-scope="${s.id}"
+          aria-pressed="${selectedScope === s.id ? 'true' : 'false'}"
+        >
+          ${s.label}
+        </button>
+      `,
+    ).join('');
+  };
+
+  const updateLink = () => {
+    const biz = bizInput.value.trim();
+    const city = cityInput.value.trim();
+    const lines = [
+      'Olá, equipe da AS Pixel! Quero solicitar o Raio-X Gratuito (nota 0 a 100) em até 24h:',
+      `• O que analisar: ${selectedScope}`,
+    ];
+    if (biz) lines.push(`• Negócio: ${biz}`);
+    if (city) lines.push(`• Cidade: ${city}`);
+    ctaLink.href = buildWhatsappUrl(lines.join('\n'));
+  };
+
+  scopesWrap.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-xray-scope]');
+    if (!btn) return;
+    selectedScope = btn.dataset.xrayScope;
+    drawScopes();
+    updateLink();
+  });
+
+  bizInput.addEventListener('input', updateLink);
+  cityInput.addEventListener('input', updateLink);
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    window.open(ctaLink.href, '_blank', 'noopener,noreferrer');
+  });
+
+  drawScopes();
+  updateLink();
+}
+
+/* --------------------------------------------------------------------------
+   3. Garantia Risco Zero, Pacotes, Frente 2 GBP, Sistemas Sob Medida & FAQ
+   -------------------------------------------------------------------------- */
 function renderPricing() {
+  const guaranteeGrid = document.getElementById('guarantee-grid');
+  if (guaranteeGrid) {
+    guaranteeGrid.innerHTML = GUARANTEES.map(
+      (g) => `
+        <li class="guarantee-item">
+          <span class="guarantee-item__code">${g.code}</span>
+          <strong>${g.title}</strong>
+          <p>${g.desc}</p>
+        </li>
+      `,
+    ).join('');
+  }
+
   const grid = document.getElementById('pricing-grid');
   grid.innerHTML = PACKAGES.map(
     (pkg, i) => `
@@ -241,6 +350,76 @@ function renderPricing() {
       </article>
     `,
   ).join('');
+
+  // Bloco Dedicado — Frente 2: Google Perfil da Empresa & SEO Local
+  const gbpGrid = document.getElementById('gbp-grid');
+  if (gbpGrid) {
+    gbpGrid.innerHTML = GBP_OFFERS.map(
+      (offer) => `
+        <article class="gbp-card ${offer.featured ? 'gbp-card--featured' : ''}">
+          <div>
+            <span class="gbp-card__tag">${offer.tag}</span>
+            <h4 class="gbp-card__name">${offer.name}</h4>
+            <p class="gbp-card__price">${offer.priceLabel}</p>
+            <p class="gbp-card__summary">${offer.summary}</p>
+            <ul class="gbp-card__list">
+              ${offer.features.map((f) => `<li>${f}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="gbp-card__actions">
+            <a
+              href="${buildWhatsappUrl(offer.whatsappText)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="pill ${offer.featured ? 'pill--accent' : 'pill--dark'}"
+            >
+              ${offer.ctaLabel}
+            </a>
+            <button type="button" class="gbp-card__sim-btn" data-pick-package="gbp">
+              Ou incluir no simulador ↓
+            </button>
+          </div>
+        </article>
+      `,
+    ).join('');
+  }
+
+  // Banner Dedicado — Sistemas Web Sob Medida
+  const systemsBand = document.getElementById('sistemas');
+  if (systemsBand) {
+    systemsBand.innerHTML = `
+      <div class="systems-banner__copy">
+        <p class="eyebrow eyebrow--blue">${CUSTOM_SYSTEM.eyebrow}</p>
+        <h3>${CUSTOM_SYSTEM.title}</h3>
+        <p class="systems-banner__lead">${CUSTOM_SYSTEM.body}</p>
+        <ul class="systems-banner__cases">
+          ${CUSTOM_SYSTEM.useCases.map((c) => `<li>${c}</li>`).join('')}
+        </ul>
+      </div>
+      <div class="systems-banner__side">
+        <div class="systems-stack-box">
+          <span class="systems-stack-box__label">STACK MODERNA DE PRODUÇÃO</span>
+          <ul class="systems-stack-list">
+            ${CUSTOM_SYSTEM.stack.map((tech) => `<li>${tech}</li>`).join('')}
+          </ul>
+          <p class="systems-stack-box__note">Escopo fechado em etapas, banco de dados seguro (RLS) e publicação em infraestrutura rápida.</p>
+        </div>
+        <div class="systems-banner__cta">
+          <a
+            href="${buildWhatsappUrl(CUSTOM_SYSTEM.whatsappText)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="pill pill--accent pill--full"
+          >
+            ${CUSTOM_SYSTEM.ctaLabel}
+          </a>
+          <button type="button" class="systems-banner__sim" data-pick-package="sistema">
+            Selecionar no simulador de orçamento ↓
+          </button>
+        </div>
+      </div>
+    `;
+  }
 
   const formatCell = (val) => {
     if (val === 'Incluso') return '<span class="pkg-cell-yes">Incluso</span>';
@@ -311,7 +490,7 @@ function renderFaq() {
 }
 
 /* --------------------------------------------------------------------------
-   3. Interactive Quote Configurator → WhatsApp
+   4. Interactive Quote Configurator → WhatsApp (Sites, Lojas, GBP & Sistemas)
    -------------------------------------------------------------------------- */
 const state = {
   packageId: 'profissional',
@@ -326,11 +505,18 @@ function initConfigurator() {
   const pkgWrap = document.getElementById('q-packages');
   const monWrap = document.getElementById('q-monthly');
   const extWrap = document.getElementById('q-extras');
+  const monGroup = document.getElementById('q-monthly-group');
+  const extGroup = document.getElementById('q-extras-group');
   const bizName = document.getElementById('biz-name');
   const bizCity = document.getElementById('biz-city');
+  const setupLabelEl = document.getElementById('sum-setup-label');
+  const setupValEl = document.getElementById('sum-setup');
+  const monthlyLabelEl = document.getElementById('sum-monthly-label');
+  const monthlyValEl = document.getElementById('sum-monthly');
+  const deliveryEl = document.getElementById('sum-delivery');
 
   const drawControls = () => {
-    pkgWrap.innerHTML = PACKAGES.map(
+    pkgWrap.innerHTML = QUOTE_FORMATS.map(
       (p) => `
         <button type="button" class="q-opt ${state.packageId === p.id ? 'is-selected' : ''}" data-pkg="${p.id}">
           <span class="q-opt__title">${p.name}</span>
@@ -362,29 +548,57 @@ function initConfigurator() {
   ).join('');
 
   const updateSummary = () => {
-    const pkg = PACKAGES.find((p) => p.id === state.packageId) ?? PACKAGES[1];
+    const fmt = QUOTE_FORMATS.find((p) => p.id === state.packageId) ?? QUOTE_FORMATS[1];
     const mon = MONTHLY_PLANS.find((m) => m.id === state.monthlyId) ?? MONTHLY_PLANS[1];
     const extrasList = EXTRAS.filter((ex) => state.extras.has(ex.id));
     const extrasTotal = extrasList.reduce((acc, ex) => acc + ex.price, 0);
 
-    const minTotal = pkg.priceMin + extrasTotal;
-    const maxTotal = pkg.priceMax + extrasTotal;
+    const isFixed = fmt.mode === 'fixed';
+    const isGbp = fmt.mode === 'gbp';
+    const isCustom = fmt.mode === 'custom';
 
-    document.getElementById('sum-setup').textContent = `${formatBRL(minTotal)} – ${formatBRL(maxTotal)}`;
-    document.getElementById('sum-monthly').textContent = mon.price > 0 ? mon.priceLabel : 'Sem mensalidade';
-    document.getElementById('sum-delivery').textContent = pkg.delivery;
+    // Mantém os opcionais de site ativos para pacotes fechados; suaviza visualmente em GBP/Sistema
+    monGroup?.classList.toggle('is-dimmed', !isFixed);
+    extGroup?.classList.toggle('is-dimmed', !isFixed);
 
-    const lines = [
-      `Olá, AS Pixel! Quero um orçamento para o meu negócio:`,
-      `• Projeto: ${pkg.name} (${pkg.priceLabel})`,
-      `• Plano mensal: ${mon.name} (${mon.priceLabel})`,
-    ];
-    if (extrasList.length) lines.push(`• Adicionais: ${extrasList.map((e) => e.name).join(', ')}`);
+    const lines = ['Olá, equipe da AS Pixel! Quero um orçamento para o meu negócio:'];
+
+    if (isFixed) {
+      const minTotal = fmt.priceMin + extrasTotal;
+      const maxTotal = fmt.priceMax + extrasTotal;
+
+      setupLabelEl.textContent = 'Criação estimada';
+      setupValEl.textContent = `${formatBRL(minTotal)} – ${formatBRL(maxTotal)}`;
+      monthlyLabelEl.textContent = 'Mensalidade opcional';
+      monthlyValEl.textContent = mon.price > 0 ? mon.priceLabel : 'Sem mensalidade';
+      deliveryEl.textContent = fmt.delivery;
+
+      lines.push(`• Projeto: ${fmt.name} (${fmt.priceLabel})`);
+      lines.push(`• Plano mensal: ${mon.name} (${mon.priceLabel})`);
+      if (extrasList.length) lines.push(`• Adicionais: ${extrasList.map((e) => e.name).join(', ')}`);
+      lines.push(`• Estimativa no site: ${formatBRL(minTotal)} a ${formatBRL(maxTotal)}`);
+    } else if (isGbp) {
+      setupLabelEl.textContent = 'Setup avulso';
+      setupValEl.textContent = `${formatBRL(fmt.priceMin)} – ${formatBRL(fmt.priceMax)}`;
+      monthlyLabelEl.textContent = 'Gestão mensal GBP';
+      monthlyValEl.textContent = 'Sob diagnóstico';
+      deliveryEl.textContent = fmt.delivery;
+
+      lines.push(`• Projeto: ${fmt.name} (Setup R$ 290 – R$ 390 / Gestão mensal sob diagnóstico)`);
+    } else if (isCustom) {
+      setupLabelEl.textContent = 'Investimento';
+      setupValEl.textContent = 'Sob escopo';
+      monthlyLabelEl.textContent = 'Infraestrutura / suporte';
+      monthlyValEl.textContent = 'Definido no escopo';
+      deliveryEl.textContent = fmt.delivery;
+
+      lines.push(`• Projeto: ${fmt.name} (Sob escopo técnico — React/TypeScript/Supabase)`);
+    }
+
     if (bizName.value.trim()) lines.push(`• Negócio: ${bizName.value.trim()}`);
     if (bizCity.value.trim()) lines.push(`• Cidade: ${bizCity.value.trim()}`);
-    lines.push(`• Estimativa no site: ${formatBRL(minTotal)} a ${formatBRL(maxTotal)}`);
 
-    document.getElementById('whatsapp-cta').href = `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+    document.getElementById('whatsapp-cta').href = buildWhatsappUrl(lines.join('\n'));
   };
 
   pkgWrap.addEventListener('click', (e) => {
@@ -426,7 +640,25 @@ function initConfigurator() {
 }
 
 /* --------------------------------------------------------------------------
-   4. Chrome (Clock, Nav, Anchors, Giant Wordmark)
+   5. Barra Sticky Discreta no Mobile (aparece após rolar o hero)
+   -------------------------------------------------------------------------- */
+function initMobileStickyBar() {
+  const bar = document.getElementById('mobile-sticky-bar');
+  const hero = document.getElementById('inicio');
+  if (!bar || !hero) return;
+
+  const updateBar = () => {
+    const heroBottom = hero.getBoundingClientRect().bottom;
+    bar.classList.toggle('is-visible', heroBottom < 80);
+  };
+
+  updateBar();
+  window.addEventListener('scroll', updateBar, { passive: true });
+  window.addEventListener('resize', updateBar, { passive: true });
+}
+
+/* --------------------------------------------------------------------------
+   6. Chrome (Year, Nav, Anchors, Giant Wordmark)
    -------------------------------------------------------------------------- */
 function initChrome() {
   document.getElementById('year-now').textContent = String(new Date().getFullYear());
@@ -452,13 +684,17 @@ function initChrome() {
 /* --------------------------------------------------------------------------
    Boot
    -------------------------------------------------------------------------- */
+renderHeroMetrics();
+renderSegments();
 renderValueSection();
 initPaybackCalculator();
 initShowcase();
 renderProcess();
+initXrayForm();
 renderPricing();
 renderFaq();
 initConfigurator();
 startScroll();
 watchReveals();
+initMobileStickyBar();
 initChrome();
