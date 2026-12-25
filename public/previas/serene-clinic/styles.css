@@ -1,0 +1,1888 @@
+/* ==========================================================================
+   Serene Clinic — Estética Responsável & Harmonização
+   Direção Visual: Minimalista Boutique Botânico / Spa Clínico
+   Paleta Oficial: Verde-Sálvia Sereno (#5D6E60) + Linho Quente (#F4F1EA)
+   ========================================================================== */
+
+:root {
+  /* Paleta Oficial Extraída da Marca */
+  --sage: #5D6E60;
+  --sage-dark: #3E4D41;
+  --sage-soft: #E8EDE8;
+  --sage-mist: #EFF3EF;
+  --linen: #F4F1EA;
+  --linen-deep: #EAE5DA;
+  --white: #FFFFFF;
+  --ink: #242925;
+  --ink-muted: #556157;
+  --ink-subtle: #667368;
+  --hairline: rgba(62, 77, 65, 0.14);
+  --hairline-strong: rgba(62, 77, 65, 0.24);
+
+  /* Tipografia */
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Espaçamento & Layout */
+  --container: 1180px;
+  --gutter: clamp(18px, 4vw, 32px);
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* Sombras Sutis de Spa Clínico */
+  --shadow-soft: 0 18px 46px rgba(36, 41, 37, 0.06);
+  --shadow-card: 0 10px 30px rgba(36, 41, 37, 0.05);
+
+  /* Curvas */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Reset Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--linen);
+  color: var(--ink);
+  font-size: 16px;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--linen);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sage-dark);
+  outline-offset: 3px;
+}
+
+/* Skip Link */
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: 16px;
+  z-index: 1200;
+  padding: 12px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--sage-dark);
+  color: var(--white);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Container */
+.container {
+  width: min(100% - (var(--gutter) * 2), var(--container));
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   Ribbon de Prévia Exclusiva
+   ========================================================================== */
+.preview-ribbon {
+  background-color: var(--sage-dark);
+  color: var(--linen);
+  border-bottom: 1px solid rgba(244, 241, 234, 0.14);
+}
+
+.preview-ribbon__inner {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 6px;
+}
+
+.preview-ribbon__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: clamp(0.58rem, 1.9vw, 0.68rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.35;
+  color: var(--linen);
+  opacity: 0.94;
+  transition: opacity 0.2s ease;
+}
+
+.preview-ribbon__link:hover {
+  opacity: 1;
+}
+
+.preview-ribbon__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #BFD2C2;
+  flex-shrink: 0;
+}
+
+.preview-ribbon__arrow {
+  opacity: 0.8;
+}
+
+/* ==========================================================================
+   Header Minimalista Boutique
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(244, 241, 234, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--hairline);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.site-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 8px 26px rgba(36, 41, 37, 0.05);
+}
+
+.site-header__inner {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: var(--sage-dark);
+}
+
+.brand__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sage);
+  flex-shrink: 0;
+}
+
+.brand__wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.brand__name {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  color: var(--ink);
+}
+
+.brand__sub {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-top: 3px;
+}
+
+.site-nav {
+  display: none;
+  align-items: center;
+  gap: 26px;
+}
+
+.site-nav a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  padding-block: 8px;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 1px;
+  background: var(--sage);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.site-nav a:hover {
+  color: var(--ink);
+}
+
+.site-nav a:hover::after {
+  transform: scaleX(1);
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.site-header__actions .btn {
+  display: none;
+}
+
+.menu-toggle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--hairline-strong);
+  background: var(--white);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.menu-toggle__line {
+  width: 18px;
+  height: 1.5px;
+  background: var(--sage-dark);
+  border-radius: 2px;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__line:first-child {
+  transform: translateY(3.75px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__line:last-child {
+  transform: translateY(-3.75px) rotate(-45deg);
+}
+
+/* Mobile Drawer */
+.mobile-drawer {
+  border-top: 1px solid var(--hairline);
+  background: var(--white);
+}
+
+.mobile-drawer__inner {
+  padding-block: 18px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mobile-drawer__nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-drawer__nav a {
+  padding-block: 12px;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.mobile-drawer__nav a:last-child {
+  border-bottom: none;
+}
+
+/* ==========================================================================
+   Botões
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-size: 0.94rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-align: center;
+  transition: transform 0.25s var(--ease-out), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn--sm {
+  min-height: 44px;
+  padding: 10px 18px;
+  font-size: 0.875rem;
+}
+
+.btn--full {
+  width: 100%;
+}
+
+.btn--primary {
+  background: var(--sage-dark);
+  color: var(--white);
+  box-shadow: 0 10px 24px rgba(62, 77, 65, 0.18);
+}
+
+.btn--primary:hover {
+  background: var(--sage);
+  box-shadow: 0 14px 28px rgba(62, 77, 65, 0.22);
+}
+
+.btn--secondary {
+  background: var(--sage-soft);
+  color: var(--sage-dark);
+  border-color: rgba(62, 77, 65, 0.16);
+}
+
+.btn--secondary:hover {
+  background: #DCE5DC;
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--sage-dark);
+  border-color: var(--hairline-strong);
+}
+
+.btn--ghost:hover {
+  background: var(--white);
+  border-color: var(--sage);
+}
+
+.btn--text {
+  min-height: 44px;
+  padding: 8px 4px;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--sage-dark);
+  border-bottom: 1px solid rgba(62, 77, 65, 0.35);
+  border-radius: 0;
+}
+
+.btn--text:hover {
+  transform: none;
+  color: var(--sage);
+  border-bottom-color: var(--sage);
+}
+
+.btn__arrow {
+  transition: transform 0.25s var(--ease-out);
+}
+
+.btn:hover .btn__arrow {
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   Hero Editorial Botânico
+   ========================================================================== */
+.hero {
+  padding-block: clamp(36px, 5vw, 76px) clamp(52px, 7vw, 96px);
+  background:
+    radial-gradient(circle at 85% 15%, rgba(232, 237, 232, 0.9), transparent 44%),
+    radial-gradient(circle at 12% 85%, rgba(232, 237, 232, 0.65), transparent 46%),
+    var(--linen);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(36px, 5vw, 64px);
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  border: 1px solid var(--hairline);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sage-dark);
+  max-width: 100%;
+}
+
+.eyebrow__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sage);
+  flex-shrink: 0;
+}
+
+.hero__title {
+  margin-top: 22px;
+  font-family: var(--font-serif);
+  font-size: clamp(2.55rem, 6.2vw, 4.55rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.hero__title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--sage-dark);
+}
+
+.hero__lead {
+  margin-top: 20px;
+  max-width: 56ch;
+  font-size: clamp(1rem, 1.3vw, 1.1rem);
+  color: var(--ink-muted);
+}
+
+.hero__actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero__highlights {
+  margin-top: 34px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.hero__highlight dt {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+
+.hero__highlight dd {
+  margin-top: 4px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* Composição Botânica em Arco */
+.hero__visual {
+  display: flex;
+  justify-content: center;
+}
+
+.botanical-arch {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  padding-block: 14px;
+}
+
+.botanical-arch__halo {
+  position: absolute;
+  inset: 28px 18px 0;
+  border-radius: 240px 240px 28px 28px;
+  border: 1px solid rgba(93, 110, 96, 0.24);
+  transform: translate(10px, 10px);
+  pointer-events: none;
+}
+
+.botanical-arch__frame {
+  position: relative;
+  border-radius: 240px 240px 26px 26px;
+  background: var(--white);
+  border: 1px solid var(--hairline);
+  padding: 12px;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.botanical-arch__art {
+  width: 100%;
+  height: auto;
+  border-radius: 228px 228px 18px 18px;
+}
+
+.arch-note {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.arch-note__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+
+.arch-note__title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+/* ==========================================================================
+   Faixa Editorial de Assinatura
+   ========================================================================== */
+.signature-strip {
+  background: var(--white);
+  border-block: 1px solid var(--hairline);
+  overflow: hidden;
+  padding-block: 16px;
+}
+
+.signature-strip__track {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: max-content;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sage-dark);
+  animation: marquee 34s linear infinite;
+}
+
+.signature-strip:hover .signature-strip__track {
+  animation-play-state: paused;
+}
+
+.signature-strip__sep {
+  color: var(--sage);
+  opacity: 0.65;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ==========================================================================
+   Seções & Tipografia Editorial
+   ========================================================================== */
+.section {
+  padding-block: clamp(64px, 8vw, 112px);
+}
+
+.section--white {
+  background: var(--white);
+}
+
+.section--linen {
+  background: var(--linen);
+}
+
+.section--sage-soft {
+  background: var(--sage-mist);
+  border-block: 1px solid var(--hairline);
+}
+
+.section-head {
+  max-width: 720px;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+.section-head--split {
+  max-width: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: end;
+}
+
+.section-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.4vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.section-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--sage-dark);
+}
+
+.section-subtitle {
+  margin-top: 14px;
+  font-size: 1rem;
+  color: var(--ink-muted);
+  max-width: 56ch;
+}
+
+/* ==========================================================================
+   Interação Assinatura — Jornada de Experiência Serene
+   ========================================================================== */
+.journey-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.journey-tab {
+  min-height: 58px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline);
+  background: var(--linen);
+  color: var(--ink-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  text-align: left;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-out);
+}
+
+.journey-tab:hover {
+  border-color: var(--sage);
+  color: var(--ink);
+}
+
+.journey-tab__num {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--sage);
+}
+
+.journey-tab__label {
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.journey-tab.is-active {
+  background: var(--sage-dark);
+  border-color: var(--sage-dark);
+  color: var(--white);
+  box-shadow: 0 12px 28px rgba(62, 77, 65, 0.16);
+}
+
+.journey-tab.is-active .journey-tab__num {
+  color: #C7D7C9;
+}
+
+.journey-stage {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--hairline);
+  background: var(--linen);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr;
+  box-shadow: var(--shadow-soft);
+  transition: opacity 0.22s ease;
+}
+
+.journey-stage.is-switching {
+  opacity: 0.55;
+}
+
+.journey-stage__visual {
+  padding: clamp(24px, 4vw, 40px);
+  background: linear-gradient(160deg, var(--sage-soft) 0%, #DFEAE0 100%);
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+.journey-emblem {
+  width: 100%;
+  max-width: 260px;
+  margin-inline: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(62, 77, 65, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.journey-emblem svg {
+  width: 100%;
+  height: 100%;
+}
+
+.journey-stage__caption {
+  border-top: 1px solid rgba(62, 77, 65, 0.16);
+  padding-top: 16px;
+}
+
+.journey-stage__tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sage-dark);
+}
+
+.journey-stage__quote {
+  margin-top: 8px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.journey-stage__body {
+  padding: clamp(24px, 4vw, 44px);
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.journey-pill {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--sage-soft);
+  color: var(--sage-dark);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+}
+
+.journey-stage__title {
+  margin-top: 12px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.journey-stage__desc {
+  margin-top: 10px;
+  color: var(--ink-muted);
+}
+
+.journey-list-title {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 12px;
+}
+
+.journey-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.journey-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--linen);
+  border: 1px solid var(--hairline);
+  font-size: 0.94rem;
+  color: var(--ink);
+}
+
+.journey-list li::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sage);
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+
+.journey-metrics {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+}
+
+.journey-metric dt {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+}
+
+.journey-metric dd {
+  margin-top: 4px;
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.journey-stage__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  padding-top: 4px;
+}
+
+/* ==========================================================================
+   Filosofia — 3 Pilares + Traço Botânico no Scroll
+   ========================================================================== */
+.scroll-botanical {
+  margin-bottom: 28px;
+  height: 36px;
+}
+
+.scroll-botanical svg {
+  width: 100%;
+  height: 100%;
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.pillar-card {
+  background: var(--white);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  padding: clamp(24px, 3.2vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.3s var(--ease-out), border-color 0.25s ease, box-shadow 0.3s ease;
+}
+
+.pillar-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(93, 110, 96, 0.36);
+  box-shadow: var(--shadow-card);
+}
+
+.pillar-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pillar-card__num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  color: var(--sage);
+}
+
+.pillar-card__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--sage-soft);
+  color: var(--sage-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pillar-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.pillar-card p {
+  color: var(--ink-muted);
+  font-size: 0.96rem;
+}
+
+.pillar-card__foot {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sage-dark);
+}
+
+/* ==========================================================================
+   Ritual de Atendimento (Coluna Sticky + 4 Etapas)
+   ========================================================================== */
+.ritual-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: start;
+}
+
+.ritual-card-mini {
+  margin-top: 26px;
+  padding: 22px;
+  border-radius: var(--radius-md);
+  background: var(--linen);
+  border: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.ritual-card-mini__label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--sage);
+}
+
+.ritual-card-mini p {
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+}
+
+.ritual-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ritual-step {
+  padding: clamp(22px, 3vw, 30px);
+  border-radius: var(--radius-md);
+  background: var(--linen);
+  border: 1px solid var(--hairline);
+  position: relative;
+}
+
+.ritual-step__badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--sage-dark);
+  background: var(--white);
+  border: 1px solid var(--hairline);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.ritual-step h3 {
+  margin-top: 12px;
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.18;
+}
+
+.ritual-step p {
+  margin-top: 8px;
+  color: var(--ink-muted);
+  font-size: 0.96rem;
+}
+
+/* ==========================================================================
+   Localização Vila Velha + Clínica em Expansão
+   ========================================================================== */
+.local-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(28px, 4.5vw, 56px);
+  align-items: center;
+}
+
+.local-details {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-top: 1px solid var(--hairline);
+  padding-top: 20px;
+}
+
+.local-detail dt {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+
+.local-detail dd {
+  margin-top: 3px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.expansion-card {
+  margin-top: 26px;
+  padding: 22px;
+  border-radius: var(--radius-md);
+  background: var(--white);
+  border: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.expansion-card__tag {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.11em;
+  color: var(--sage-dark);
+  background: var(--sage-soft);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.expansion-card h3 {
+  margin-top: 10px;
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.expansion-card p {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.editorial-map {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  background: var(--white);
+  box-shadow: var(--shadow-soft);
+}
+
+.editorial-map__bar {
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--hairline);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--sage-dark);
+}
+
+.editorial-map__svg {
+  width: 100%;
+  height: auto;
+}
+
+.editorial-map__footer {
+  padding: 18px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.editorial-map__footer > div strong {
+  display: block;
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+
+.editorial-map__footer > div span {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Concierge de Agendamento Pré-Preenchido
+   ========================================================================== */
+.booking-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(28px, 4.5vw, 56px);
+  align-items: start;
+}
+
+.booking-notice {
+  margin-top: 24px;
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: var(--white);
+  border: 1px solid var(--hairline);
+}
+
+.booking-notice__badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  color: var(--sage-dark);
+  background: var(--sage-soft);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 8px;
+}
+
+.booking-notice p {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.booking-card {
+  background: var(--white);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  padding: clamp(22px, 3.5vw, 34px);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.form-group label,
+.form-group legend {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sage-dark);
+}
+
+.form-group input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hairline-strong);
+  background: var(--linen);
+  color: var(--ink);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.form-group input:focus {
+  border-color: var(--sage-dark);
+  background: var(--white);
+  outline: none;
+}
+
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  min-height: 44px;
+  padding: 9px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--hairline-strong);
+  background: var(--white);
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.chip:hover {
+  border-color: var(--sage);
+  color: var(--ink);
+}
+
+.chip.is-selected {
+  background: var(--sage-dark);
+  border-color: var(--sage-dark);
+  color: var(--white);
+}
+
+.message-preview {
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  background: var(--sage-mist);
+  border: 1px dashed rgba(62, 77, 65, 0.34);
+}
+
+.message-preview__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--sage-dark);
+  margin-bottom: 6px;
+}
+
+.message-preview__text {
+  font-size: 0.92rem;
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+.booking-card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Perguntas Frequentes (Accordion)
+   ========================================================================== */
+.faq-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(28px, 4.5vw, 56px);
+  align-items: start;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--hairline);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.faq-item summary {
+  list-style: none;
+  min-height: 60px;
+  padding-block: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  cursor: pointer;
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item__icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--hairline-strong);
+  position: relative;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.faq-item__icon::before,
+.faq-item__icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 1.4px;
+  background: var(--sage-dark);
+  transform: translate(-50%, -50%);
+  transition: transform 0.22s ease;
+}
+
+.faq-item__icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.faq-item[open] .faq-item__icon {
+  background: var(--sage-dark);
+  border-color: var(--sage-dark);
+}
+
+.faq-item[open] .faq-item__icon::before {
+  background: var(--white);
+}
+
+.faq-item[open] .faq-item__icon::after {
+  background: var(--white);
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.faq-item__content {
+  padding-bottom: 20px;
+  color: var(--ink-muted);
+  font-size: 0.96rem;
+  max-width: 62ch;
+}
+
+/* ==========================================================================
+   Rodapé Minimalista Boutique
+   ========================================================================== */
+.site-footer {
+  background: var(--sage-dark);
+  color: var(--linen);
+  padding-top: clamp(52px, 6vw, 76px);
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+}
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid rgba(244, 241, 234, 0.16);
+}
+
+.brand--footer {
+  color: var(--linen);
+}
+
+.brand--footer .brand__mark {
+  color: #C7D7C9;
+}
+
+.brand--footer .brand__name {
+  color: var(--white);
+}
+
+.brand--footer .brand__sub {
+  color: rgba(244, 241, 234, 0.72);
+}
+
+.site-footer__manifesto {
+  margin-top: 14px;
+  max-width: 38ch;
+  color: rgba(244, 241, 234, 0.8);
+  font-size: 0.95rem;
+}
+
+.site-footer__col h3 {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #C7D7C9;
+  margin-bottom: 14px;
+}
+
+.site-footer__col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.site-footer__col a,
+.site-footer__col p {
+  font-size: 0.94rem;
+  color: rgba(244, 241, 234, 0.84);
+}
+
+.site-footer__col a:hover {
+  color: var(--white);
+}
+
+.footer-link-btn {
+  margin-top: 12px;
+  padding: 8px 0;
+  min-height: 44px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(244, 241, 234, 0.45);
+  color: var(--white);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.site-footer__bottom {
+  padding-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  font-size: 0.82rem;
+  color: rgba(244, 241, 234, 0.74);
+}
+
+.site-footer__bottom a {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   Barra Sticky Mobile
+   ========================================================================== */
+.mobile-sticky-bar {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index: 90;
+  padding: 10px 12px 10px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: 0 14px 36px rgba(36, 41, 37, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transform: translateY(130%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.32s var(--ease-out), opacity 0.28s ease;
+}
+
+.mobile-sticky-bar.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-sticky-bar__info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.mobile-sticky-bar__title {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.mobile-sticky-bar__sub {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   Modal Concierge WhatsApp
+   ========================================================================== */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(36, 41, 37, 0.54);
+  backdrop-filter: blur(6px);
+}
+
+.modal__dialog {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 520px);
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  border: 1px solid var(--hairline);
+  padding: clamp(24px, 4vw, 34px);
+  box-shadow: 0 28px 64px rgba(36, 41, 37, 0.24);
+}
+
+.modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--hairline);
+  background: var(--linen);
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal__title {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 500;
+  line-height: 1.12;
+  padding-right: 40px;
+}
+
+.modal__desc {
+  margin-top: 10px;
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+}
+
+.modal__box {
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  background: var(--linen);
+  border: 1px solid var(--hairline);
+}
+
+.modal__box-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--sage);
+  margin-bottom: 6px;
+}
+
+.modal__message {
+  font-size: 0.94rem;
+  color: var(--ink);
+}
+
+.modal__config-note {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--sage-soft);
+  color: var(--sage-dark);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.modal__config-note code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 2px 5px;
+  border-radius: 4px;
+  word-break: break-word;
+}
+
+.modal__actions {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%);
+  z-index: 400;
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--white);
+  font-size: 0.88rem;
+  box-shadow: 0 12px 32px rgba(36, 41, 37, 0.24);
+  max-width: calc(100vw - 32px);
+  text-align: center;
+}
+
+/* ==========================================================================
+   Anti-FOUC Reveal (.js [data-reveal])
+   ========================================================================== */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.65s var(--ease-out) calc(var(--i, 0) * 65ms),
+    transform 0.65s var(--ease-out) calc(var(--i, 0) * 65ms);
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Breakpoints Responsivos (Mobile-First -> Tablet -> Desktop 1440px)
+   ========================================================================== */
+@media (min-width: 700px) {
+  .hero__highlights {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .journey-tabs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .journey-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .journey-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pillars-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .site-footer__grid {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+
+  .site-footer {
+    padding-bottom: 44px;
+  }
+
+  .mobile-sticky-bar {
+    display: none;
+  }
+
+  .toast {
+    bottom: 28px;
+  }
+}
+
+@media (min-width: 960px) {
+  .site-nav {
+    display: flex;
+  }
+
+  .site-header__actions .btn {
+    display: inline-flex;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .hero__grid {
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 56px;
+  }
+
+  .botanical-arch {
+    max-width: 450px;
+    padding-block: 0;
+  }
+
+  .arch-note {
+    position: absolute;
+    margin-top: 0;
+    max-width: 224px;
+  }
+
+  .arch-note--top {
+    top: 34px;
+    left: -26px;
+  }
+
+  .arch-note--bottom {
+    right: -18px;
+    bottom: 46px;
+  }
+
+  .section-head--split {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 40px;
+  }
+
+  .journey-stage {
+    grid-template-columns: 0.86fr 1.14fr;
+  }
+
+  .journey-stage__visual {
+    border-bottom: 0;
+    border-right: 1px solid var(--hairline);
+  }
+
+  .ritual-layout {
+    grid-template-columns: 0.92fr 1.08fr;
+  }
+
+  .ritual-sticky {
+    position: sticky;
+    top: 108px;
+  }
+
+  .local-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .booking-grid {
+    grid-template-columns: 0.92fr 1.08fr;
+  }
+
+  .faq-layout {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+}
+
+/* ==========================================================================
+   Acessibilidade: Prefers Reduced Motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .signature-strip__track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+  }
+
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
