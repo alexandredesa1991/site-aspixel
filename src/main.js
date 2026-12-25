@@ -151,7 +151,7 @@ function initShowcase() {
       .map(
         (item) => `
         <article class="showcase-card">
-          <a href="${item.url}" target="_blank" rel="noopener" class="showcase-browser" aria-label="${item.cta} — ${item.title}">
+          <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="showcase-browser" aria-label="${item.cta} — ${item.title}">
             <div class="showcase-chrome" aria-hidden="true">
               <span class="chrome-dots"><i></i><i></i><i></i></span>
               <span class="chrome-url">${item.domain}</span>
@@ -169,7 +169,7 @@ function initShowcase() {
             <h3 class="showcase-title">${item.title}</h3>
             <p class="showcase-desc">${item.summary}</p>
             <div class="showcase-actions">
-              <a href="${item.url}" target="_blank" rel="noopener" class="pill pill--accent pill--sm">${item.cta}</a>
+              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="pill pill--accent pill--sm">${item.cta}</a>
             </div>
           </div>
         </article>
@@ -227,7 +227,7 @@ function renderPricing() {
           </ul>
         </div>
         <div class="price-card__cta-stack">
-          <a href="${pkg.demoUrl}" target="_blank" rel="noopener" class="price-card__demo-link">
+          <a href="${pkg.demoUrl}" target="_blank" rel="noopener noreferrer" class="price-card__demo-link">
             ${pkg.demoLabel}
           </a>
           <button

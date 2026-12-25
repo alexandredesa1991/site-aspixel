@@ -6,7 +6,7 @@ Site oficial da **AS Pixel** — estúdio de criação de sites modernos, lojas 
 
 Após cada push na branch `main`, o workflow `.github/workflows/deploy.yml` publica automaticamente em:
 
-- **URL:** https://alexandredesa1991.github.io/site-aspixel/
+- **URL:** https://aspixel.com.br/
 
 ## Estrutura do projeto
 
