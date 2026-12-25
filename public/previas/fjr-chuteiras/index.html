@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>FJr Chuteiras — Catálogo Oficial Profissional · Prévia AS Pixel</title>
+  <meta
+    name="description"
+    content="Chuteiras importadas e profissionais para Campo, Trava Mista, Society e Futsal. Desde 2017 em Nova Venécia - ES com envios para todo o Brasil."
+  />
+  <link rel="icon" type="image/png" href="./media/logo-fjr.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Faixa de apresentação AS Pixel (removida quando publicar o site oficial) -->
+  <div class="preview-ribbon">
+    <div class="container preview-ribbon__inner">
+      <span>PRÉVIA INTERATIVA TEMPORÁRIA · PROJETO FJR CHUTEIRAS (AS PIXEL)</span>
+      <a href="https://aspixel.com.br/" target="_blank" rel="noopener noreferrer">Feito pela AS Pixel ↗</a>
+    </div>
+  </div>
+
+  <!-- Header Esportivo -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#topo" class="brand" aria-label="FJr Chuteiras — Início">
+        <img src="./media/logo-fjr.png" alt="Logo oficial FJr Chuteiras" class="brand__logo" width="46" height="46" />
+        <div class="brand__text">
+          <strong>FJr CHUTEIRAS</strong>
+          <span>DESDE 2017 · PRO PITCH</span>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#pisos">Pisos</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#provas">Entregas</a>
+        <button type="button" class="nav-link-btn" id="btn-open-guide-nav">Guia de Tamanhos</button>
+      </nav>
+
+      <div class="header__actions">
+        <button type="button" class="bag-trigger" id="btn-open-bag" aria-label="Abrir sacola de chuteiras">
+          <span class="bag-trigger__label">Sacola</span>
+          <strong class="bag-trigger__count" id="bag-count">0</strong>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- 1. HERO ESTÁDIO NOTURNO -->
+    <section class="hero">
+      <div class="hero__bg">
+        <img src="./media/hero-fjr.jpg" alt="Chuteira profissional em gramado molhado sob refletores de estádio" width="1408" height="768" />
+        <div class="hero__overlay"></div>
+      </div>
+
+      <div class="container hero__content">
+        <div class="hero__kicker">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>DESDE 2017 · NOVA VENÉCIA - ES · ENVIOS PARA TODO O BRASIL</span>
+        </div>
+
+        <h1>
+          PERFORMANCE DE ESTÁDIO EM <span class="volt">TODOS OS PISOS</span>.
+        </h1>
+
+        <p class="hero__lead">
+          Chuteiras importadas e profissionais — <strong>Campo FG/AG, Trava Mista SG, Society e Futsal</strong>.
+          Filtre por piso, marca e numeração, confira sua medida em centímetros e feche em segundos.
+        </p>
+
+        <div class="hero__cta-row">
+          <a href="#catalogo" class="btn btn--volt">Explorar Catálogo Agora ↓</a>
+          <button type="button" class="btn btn--glass" id="btn-open-guide-hero">Guia de Tamanhos (cm)</button>
+          <a
+            href="https://wa.me/5527997960610?text=Fala%2C%20FJr%20Chuteiras!%20Vim%20pelo%20cat%C3%A1logo%20oficial%20e%20quero%20ajuda%20para%20escolher%20uma%20chuteira."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--outline"
+          >
+            Chamar no WhatsApp
+          </a>
+        </div>
+
+        <dl class="hero__stats">
+          <div>
+            <dt>Tradição</dt>
+            <dd>+9 anos (2017)</dd>
+          </div>
+          <div>
+            <dt>Comunidade</dt>
+            <dd>6.000+ seguidores</dd>
+          </div>
+          <div>
+            <dt>Modalidades</dt>
+            <dd>FG · SG · TF · IC</dd>
+          </div>
+          <div>
+            <dt>Entrega</dt>
+            <dd>ES &amp; Todo Brasil</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 2. ATALHO VISUAL POR PISO -->
+    <section class="section section--pitches" id="pisos">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">01 · ESCOLHA SEU TERRENO</p>
+            <h2>Qual piso você joga hoje?</h2>
+          </div>
+          <p class="sec-sub">Clique em qualquer modalidade para filtrar o catálogo instantaneamente.</p>
+        </div>
+        <div class="pitch-grid" id="pitch-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. CATÁLOGO INTERATIVO DE CHUTEIRAS -->
+    <section class="section" id="catalogo">
+      <div class="container">
+        <div class="sec-head sec-head--catalog">
+          <div>
+            <p class="eyebrow">02 · VITRINE OFICIAL FJR</p>
+            <h2>Catálogo de Chuteiras Profissionais</h2>
+          </div>
+          <div class="catalog-counter" id="catalog-counter">8 modelos disponíveis</div>
+        </div>
+
+        <!-- Barra de filtros moderna -->
+        <div class="filter-bar">
+          <div class="search-box">
+            <input
+              type="search"
+              id="search-input"
+              placeholder="Buscar modelo, marca ou trava (ex.: Phantom, F50, Mizuno, SG)..."
+              aria-label="Buscar chuteiras"
+            />
+          </div>
+
+          <div class="filter-controls">
+            <div class="brand-chips" id="brand-chips" role="group" aria-label="Filtrar por marca"></div>
+
+            <label class="toggle-ready">
+              <input type="checkbox" id="only-ready" />
+              <span>Só Pronta Entrega</span>
+            </label>
+
+            <select id="sort-select" class="sort-select" aria-label="Ordenar chuteiras">
+              <option value="featured">Destaques</option>
+              <option value="asc">Menor preço</option>
+              <option value="desc">Maior preço</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. CONFIANÇA, ENTREGAS & CROSS-SELL @LOJADMSHOES -->
+    <section class="section section--proof" id="provas">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">03 · CREDIBILIDADE DESDE 2017</p>
+            <h2>Quem compra na FJr volta na próxima temporada</h2>
+          </div>
+          <p class="sec-sub">Qualidade, confiabilidade e entrega garantidas em Nova Venécia - ES e envios com rastreio para todo o país.</p>
+        </div>
+
+        <div class="reviews-grid" id="reviews-grid"></div>
+
+        <!-- Banner Cross-Sell @lojadmshoes -->
+        <div class="partner-banner">
+          <div>
+            <p class="eyebrow">LOJA PARCEIRA · CROSS-SELL INTELIGENTE</p>
+            <h3>Procura tênis casual ou esportivo fora dos gramados?</h3>
+            <p>Conheça a <strong>@lojadmshoes</strong> — mesma confiança e curadoria de modelos importados.</p>
+          </div>
+          <a
+            href="https://www.instagram.com/lojadmshoes/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--volt"
+          >
+            Conhecer @lojadmshoes ↗
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <img src="./media/logo-fjr.png" alt="Logo FJr Chuteiras" width="44" height="44" />
+        <div>
+          <strong>FJr Chuteiras · Desde 2017</strong>
+          <p>Nova Venécia - ES · Envios para todo o Brasil · WhatsApp (27) 99796-0610</p>
+        </div>
+      </div>
+      <div class="footer__links">
+        <a href="https://www.instagram.com/fjrchuteiras/" target="_blank" rel="noopener noreferrer">@fjrchuteiras ↗</a>
+        <a href="https://aspixel.com.br/" target="_blank" rel="noopener noreferrer">Prévia por AS Pixel ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Barra móvel flutuante quando há itens na sacola -->
+  <div class="floating-bar" id="floating-bar" hidden>
+    <div class="container floating-bar__inner">
+      <div>
+        <strong id="float-count">0 itens</strong>
+        <span id="float-total">R$ 0,00</span>
+      </div>
+      <button type="button" class="btn btn--volt" id="btn-open-bag-float">Ver Sacola &amp; Fechar →</button>
+    </div>
+  </div>
+
+  <!-- Drawer da Sacola + Checkouts Variados (WhatsApp / Pix / Cartão) -->
+  <div class="backdrop" id="bag-backdrop" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer__head">
+        <h2 id="drawer-title">Sua Sacola FJr</h2>
+        <button type="button" class="icon-close" id="btn-close-bag" aria-label="Fechar sacola">×</button>
+      </div>
+
+      <div class="drawer__body">
+        <div class="ship-progress" id="ship-progress"></div>
+        <ul class="bag-list" id="bag-list"></ul>
+
+        <div class="drawer__panel" id="bag-controls" hidden>
+          <div class="coupon-row">
+            <input type="text" id="coupon-input" placeholder="Cupom teste: FJR10" />
+            <button type="button" class="btn btn--glass btn--sm" id="btn-apply-coupon">Aplicar</button>
+          </div>
+          <p class="coupon-msg" id="coupon-msg"></p>
+
+          <div class="group-block">
+            <span class="group-label">Entrega ou Retirada</span>
+            <label class="radio-option">
+              <input type="radio" name="delivery" value="local" checked />
+              <span><strong>Nova Venécia - ES (Entrega / Retirada)</strong> — Grátis</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="delivery" value="correios" />
+              <span><strong>Envio ES &amp; Brasil (Correios / Rastreio)</strong> — <em id="ship-price-label">R$ 24,90</em></span>
+            </label>
+          </div>
+
+          <div class="group-block">
+            <span class="group-label">Escolha como o cliente pode finalizar</span>
+            <div class="checkout-tabs" role="tablist">
+              <button type="button" class="ck-tab is-active" data-ck="whatsapp">WhatsApp</button>
+              <button type="button" class="ck-tab" data-ck="pix">Pix (-5%)</button>
+              <button type="button" class="ck-tab" data-ck="card">Cartão 6x</button>
+            </div>
+            <div class="ck-info" id="ck-info"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer__foot" id="drawer-foot" hidden>
+        <div class="totals">
+          <div><span>Subtotal</span><strong id="tot-sub">R$ 0,00</strong></div>
+          <div id="tot-disc-row" hidden><span>Descontos</span><strong class="volt-text" id="tot-disc">-R$ 0,00</strong></div>
+          <div><span>Frete</span><strong id="tot-ship">Grátis</strong></div>
+          <div class="totals__final"><span>Total estimado</span><strong id="tot-final">R$ 0,00</strong></div>
+        </div>
+        <button type="button" class="btn btn--volt btn--full" id="btn-checkout-action">
+          Enviar Pedido no WhatsApp (27) 99796-0610 ↗
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Modal Guia de Tamanhos (cm) -->
+  <div class="backdrop" id="guide-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+      <div class="drawer__head">
+        <h2 id="guide-title">Guia Oficial de Tamanhos (cm)</h2>
+        <button type="button" class="icon-close" id="btn-close-guide" aria-label="Fechar guia">×</button>
+      </div>
+      <div class="modal__body">
+        <p class="modal__tip">
+          <strong>Como acertar na 1ª compra:</strong> pise em uma folha com o calcanhar encostado na parede, marque a ponta do dedão e meça com uma régua. Em caso de dúvida entre dois números, escolha o maior.
+        </p>
+        <table class="size-table">
+          <thead>
+            <tr>
+              <th>Numeração BR</th>
+              <th>Palmilha (cm)</th>
+              <th>Padrão EUR</th>
+            </tr>
+          </thead>
+          <tbody id="size-guide-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./content.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
