@@ -1,496 +1,133 @@
-/* ==========================================================================
-   DRA. THAÍS REIS MONTEIRO — MÉDICA · CRM-ES 18.826
-   Interações leves 4G:
-   1. Vitrine Interativa de Tecnologias & Protocolos (5 abas + sync cidade)
-   2. Seletor Interativo das 3 Cidades (Nova Venécia · São Mateus · Vila Valério)
-   3. Reveal Editorial Anti-FOUC + Menu Mobile + Barra Sticky Discreta
-   ========================================================================== */
-
-(() => {
+(function () {
   'use strict';
+  document.documentElement.classList.add('js');
+  const $ = function (id) { return document.getElementById(id); };
+  const movimento = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const limitar = function (v) { return Math.max(0, Math.min(1, v)); };
+  const trecho = function (v, a, b) { return limitar((v - a) / (b - a)); };
+  const suave = function (t) { return t * t * (3 - 2 * t); };
 
-  const WHATSAPP_NUMBER = '5527998261891';
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const CITIES = {
-    'nova-venecia': {
-      name: 'Nova Venécia',
-      ufName: 'Nova Venécia - ES',
-      tag: 'CLÍNICA DRA. THAÍS REIS · UNIDADE SEDE',
-      address: 'Rua Leopoldo Ayres de Farias, 29, Sala 01 — Bairro Filomena, CEP 29830-000, Nova Venécia - ES',
-      note: 'Atendimento presencial na clínica principal mediante agendamento prévio pelo WhatsApp oficial.',
-      mapsLabel: 'Ver clínica no Google Maps',
-      mapsUrl:
-        'https://www.google.com/maps/search/?api=1&query=Rua+Leopoldo+Ayres+de+Farias,+29,+Bairro+Filomena,+Nova+Ven%C3%A9cia+-+ES,+29830-000'
-    },
-    'sao-mateus': {
-      name: 'São Mateus',
-      ufName: 'São Mateus - ES',
-      tag: 'ATENDIMENTO PRESENCIAL PROGRAMADO',
-      address: 'Atendimentos presenciais programados em São Mateus - ES.',
-      note: 'Consulte pelo WhatsApp as próximas datas disponíveis na agenda de São Mateus e o endereço de atendimento.',
-      mapsLabel: 'Abrir região de São Mateus no Maps',
-      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=S%C3%A3o+Mateus+-+ES'
-    },
-    'vila-valerio': {
-      name: 'Vila Valério',
-      ufName: 'Vila Valério - ES',
-      tag: 'ATENDIMENTO PRESENCIAL PROGRAMADO',
-      address: 'Atendimentos presenciais programados em Vila Valério - ES.',
-      note: 'Consulte pelo WhatsApp as próximas datas disponíveis na agenda de Vila Valério e reserve seu horário.',
-      mapsLabel: 'Abrir região de Vila Valério no Maps',
-      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Vila+Val%C3%A9rio+-+ES'
+  // A assinatura: uma linha só, em unidades de 760 x 640.
+  const VB = [760, 640];
+  const PONTOS = [[238,132],[246,92],[270,66],[296,74],[300,120],[292,200],[280,276],[258,334],[214,358],[168,336],[142,284],[132,214],[142,142],[178,82],[238,44],[312,28],[388,38],[442,76],[452,126],[420,170],[362,194],[308,198],[276,186],[284,166],[314,182],[352,232],[400,296],[456,342],[526,360],[600,344],[664,336],[708,372],[716,440],[690,520],[610,574],[480,592],[320,592],[170,590],[76,590],[40,602],[78,616],[220,614],[420,606],[600,592],[738,560]];
+  function linha() {
+    const P = PONTOS, bruto = [];
+    const cr = function (a, b, c, d, t) { const t2 = t * t, t3 = t2 * t; return .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (3 * b - a - 3 * c + d) * t3); };
+    for (let i = 0; i < P.length - 1; i++) { const a = P[i - 1] || P[i], b = P[i], c = P[i + 1], d = P[i + 2] || c; for (let k = 0; k < 24; k++) bruto.push([cr(a[0], b[0], c[0], d[0], k / 24), cr(a[1], b[1], c[1], d[1], k / 24)]); }
+    bruto.push(P[P.length - 1]);
+    const pts = [bruto[0]]; let resto = 0; const PASSO = 3;
+    for (let i = 1; i < bruto.length; i++) { let a = bruto[i - 1], b = bruto[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]), s = PASSO - resto; while (s <= L) { pts.push([a[0] + (b[0] - a[0]) * s / L, a[1] + (b[1] - a[1]) * s / L]); s += PASSO; } resto = L - (s - PASSO); }
+    // suaviza duas vezes para a linha não ter quinas
+    for (let v = 0; v < 3; v++) for (let i = 2; i < pts.length - 2; i++) pts[i] = [(pts[i - 2][0] + pts[i - 1][0] * 2 + pts[i][0] * 2 + pts[i + 1][0] * 2 + pts[i + 2][0]) / 8, (pts[i - 2][1] + pts[i - 1][1] * 2 + pts[i][1] * 2 + pts[i + 1][1] * 2 + pts[i + 2][1]) / 8];
+    const n = pts.length, larg = [], nx = [], ny = [];
+    for (let i = 0; i < n; i++) { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, dx = (b[0] - a[0]) / d, dy = (b[1] - a[1]) / d; nx[i] = -dy; ny[i] = dx; const desce = Math.max(0, dy * .93 + dx * .3); larg[i] = 3.4 + 19 * Math.pow(desce, 1.7); const u = i / n; if (u > .8) larg[i] = 3 + 5.4 * Math.sin(Math.PI * Math.min(1, (u - .8) / .2)); }
+    for (let v = 0; v < 26; v++) for (let i = 1; i < n - 1; i++) larg[i] = (larg[i - 1] + larg[i] * 2 + larg[i + 1]) / 4;
+    for (let i = 0; i < 26; i++) { const k = .3 + .7 * i / 26; larg[i] *= k; larg[n - 1 - i] *= .1 + .9 * i / 26; }
+    // onde a linha passa por cima dela mesma, começa um trecho novo (para a sombra cair no trecho de baixo)
+    const cortes = [0]; let dentro = false;
+    for (let i = 60; i < n; i++) { let perto = false; for (let j = 0; j < i - 60; j += 3) if (Math.abs(pts[i][0] - pts[j][0]) < 17 && Math.abs(pts[i][1] - pts[j][1]) < 17) { perto = true; break; } if (perto && !dentro) cortes.push(Math.max(0, i - 8)); dentro = perto; }
+    return { pts: pts, larg: larg, nx: nx, ny: ny, n: n, cortes: cortes };
+  }
+  // Faixa de largura variável. desl: quanto vai na direção da luz; esc: fração da largura; brilho: só onde a luz bate.
+  function faixa(c, T, a, b, esc, desl, brilho, mais) {
+    if (b - a < 2) return; const LX = -.55, LY = -.83, e = [], d = [];
+    for (let i = a; i <= b; i++) {
+      let l = T.nx[i] * LX + T.ny[i] * LY, w = T.larg[i], m = w * esc / 2 + (mais || 0);
+      if (brilho) m *= Math.pow(Math.abs(l), brilho);
+      const o = w * desl * l, x = T.pts[i][0] + T.nx[i] * o, y = T.pts[i][1] + T.ny[i] * o;
+      e.push(x + T.nx[i] * m, y + T.ny[i] * m); d.push(x - T.nx[i] * m, y - T.ny[i] * m);
     }
-  };
-
-  const PROTOCOLS = {
-    xerf: {
-      index: 'PROTOCOLO 01 / 05',
-      category: 'Tecnologia Facial',
-      title: 'XERF',
-      shortLabel: 'XERF',
-      tagline: 'Tecnologia de ponta em rejuvenescimento facial sem descaracterizar sua expressão.',
-      how:
-        'O XERF é uma tecnologia moderna voltada ao estímulo térmico controlado nas camadas da pele, promovendo melhora progressiva da firmeza, textura e qualidade cutânea com foco em naturalidade e conforto durante a sessão.',
-      indications: [
-        'Pacientes que buscam rejuvenescimento facial global com aspecto descansado e natural.',
-        'Sinais iniciais ou moderados de flacidez facial, pescoço e contorno mandibular.',
-        'Quem deseja tecnologia de alta precisão integrada a um plano médico personalizado.'
-      ],
-      recovery: 'Retorno rápido à rotina, conforme avaliação',
-      conduct: 'Planejamento presencial individualizado',
-      svg: `
-        <svg viewBox="0 0 180 180" width="160" height="160" fill="none">
-          <circle cx="90" cy="90" r="74" stroke="#C6A797" stroke-width="1" stroke-dasharray="4 4"/>
-          <circle cx="90" cy="90" r="52" stroke="#9B735E" stroke-width="1.2"/>
-          <circle cx="90" cy="90" r="28" fill="#DFC7B9" fill-opacity="0.35" stroke="#33231D" stroke-width="1"/>
-          <path d="M90 16V44M90 136V164M16 90H44M136 90H164" stroke="#9B735E" stroke-width="1.2" stroke-linecap="round"/>
-        </svg>
-      `
-    },
-    hipro: {
-      index: 'PROTOCOLO 02 / 05',
-      category: 'Ultrassom Microfocado',
-      title: 'HIPRO',
-      shortLabel: 'HIPRO',
-      tagline: 'Ultrassom microfocado para estímulo profundo de colágeno, firmeza e contorno.',
-      how:
-        'O HIPRO entrega energia de ultrassom microfocado em pontos precisos e diferentes profundidades, estimulando a neocolagênese e auxiliando na definição do contorno facial sem necessidade de cortes cirúrgicos.',
-      indications: [
-        'Melhora da firmeza da face, linha da mandíbula, região submentoniana e pescoço.',
-        'Prevenção e tratamento de flacidez leve a moderada com efeito progressivo.',
-        'Pacientes que priorizam protocolos minimamente invasivos e resultado elegante.'
-      ],
-      recovery: 'Atividades habituais no mesmo dia, conforme orientação médica',
-      conduct: 'Mapeamento anatômico individual em consulta',
-      svg: `
-        <svg viewBox="0 0 180 180" width="160" height="160" fill="none">
-          <path d="M26 116C48 74 72 56 90 56C108 56 132 74 154 116" stroke="#33231D" stroke-width="1.2" stroke-linecap="round"/>
-          <path d="M38 128C56 94 74 78 90 78C106 78 124 94 142 128" stroke="#9B735E" stroke-width="1.2" stroke-linecap="round"/>
-          <path d="M54 140C68 114 80 102 90 102C100 102 112 114 126 140" stroke="#C6A797" stroke-width="1.2" stroke-linecap="round"/>
-          <circle cx="90" cy="40" r="6" fill="#DFC7B9" stroke="#33231D" stroke-width="1.2"/>
-          <line x1="90" y1="46" x2="90" y2="146" stroke="#C6A797" stroke-dasharray="3 4"/>
-        </svg>
-      `
-    },
-    'fios-aptos': {
-      index: 'PROTOCOLO 03 / 05',
-      category: 'Sustentação Facial',
-      title: 'Fios Aptos',
-      shortLabel: 'Fios Aptos',
-      tagline: 'Reposicionamento suave dos tecidos e estímulo de colágeno com naturalidade.',
-      how:
-        'Os Fios Aptos são fios absorvíveis de alta tecnologia desenvolvidos para promover sustentação mecânica delicada e bioestímulo progressivo, preservando a mobilidade e a identidade natural da expressão facial.',
-      indications: [
-        'Reposicionamento sutil do terço médio, contorno facial e região mandibular.',
-        'Pacientes que buscam sustentação sem excesso de volume artificial.',
-        'Associação estratégica com tecnologias de estímulo de colágeno após diagnóstico.'
-      ],
-      recovery: 'Cuidados locais leves nos primeiros dias após o procedimento',
-      conduct: 'Avaliação facial detalhada e técnica médica específica',
-      svg: `
-        <svg viewBox="0 0 180 180" width="160" height="160" fill="none">
-          <path d="M40 140C62 112 76 74 140 38" stroke="#33231D" stroke-width="1.3" stroke-linecap="round"/>
-          <path d="M54 148C74 120 92 84 148 54" stroke="#9B735E" stroke-width="1.2" stroke-linecap="round"/>
-          <path d="M32 124C56 96 72 62 126 30" stroke="#C6A797" stroke-width="1.2" stroke-linecap="round"/>
-          <circle cx="90" cy="90" r="64" stroke="#DFC7B9" stroke-width="1" stroke-dasharray="3 5"/>
-        </svg>
-      `
-    },
-    pellets: {
-      index: 'PROTOCOLO 04 / 05',
-      category: 'Implantes Subcutâneos',
-      title: 'Pellets',
-      shortLabel: 'Pellets',
-      tagline: 'Implantes subcutâneos conduzidos exclusivamente sob avaliação médica individualizada.',
-      how:
-        'Os implantes subcutâneos (Pellets) são planejados apenas após consulta médica detalhada, investigação clínica e exames laboratoriais, visando uma conduta criteriosa, segura e alinhada às necessidades de cada paciente.',
-      indications: [
-        'Indicação estritamente médica baseada em sintomas clínicos e exames atualizados.',
-        'Acompanhamento contínuo com revisão periódica de metas e segurança.',
-        'Protocolo personalizado sem fórmulas padronizadas ou indicações genéricas.'
-      ],
-      recovery: 'Procedimento ambulatorial com orientações simples no local',
-      conduct: 'Exige consulta médica e análise criteriosa de exames',
-      svg: `
-        <svg viewBox="0 0 180 180" width="160" height="160" fill="none">
-          <rect x="64" y="42" width="52" height="96" rx="26" fill="#DFC7B9" fill-opacity="0.32" stroke="#33231D" stroke-width="1.2"/>
-          <rect x="78" y="60" width="24" height="60" rx="12" stroke="#9B735E" stroke-width="1.2"/>
-          <circle cx="90" cy="90" r="72" stroke="#C6A797" stroke-width="1" stroke-dasharray="4 4"/>
-        </svg>
-      `
-    },
-    cirurgias: {
-      index: 'PROTOCOLO 05 / 05',
-      category: 'Procedimentos Médicos',
-      title: 'Lipoenxertia & Cirurgias Íntimas',
-      shortLabel: 'Lipoenxertia e Cirurgias Íntimas',
-      tagline: 'Ninfoplastia e lipoenxertia planejadas com rigor técnico, acolhimento e total discrição.',
-      how:
-        'Procedimentos cirúrgicos como Ninfoplastia e Lipoenxertia são conduzidos em ambiente adequado, com escuta sensível às queixas funcionais e estéticas, preparo pré-operatório completo e acompanhamento próximo em todo o pós-operatório.',
-      indications: [
-        'Ninfoplastia e procedimentos íntimos voltados ao conforto, bem-estar e autoestima.',
-        'Lipoenxertia planejada sob avaliação anatômica e indicação médica criteriosa.',
-        'Atendimento sigiloso, acolhedor e com orientações claras do preparo à recuperação.'
-      ],
-      recovery: 'Tempo de repouso e retorno definidos conforme o procedimento',
-      conduct: 'Consulta reservada, exames pré-operatórios e seguimento próximo',
-      svg: `
-        <svg viewBox="0 0 180 180" width="160" height="160" fill="none">
-          <path d="M90 28C118 54 134 80 134 104C134 128 114 148 90 148C66 148 46 128 46 104C46 80 62 54 90 28Z" fill="#DFC7B9" fill-opacity="0.28" stroke="#33231D" stroke-width="1.2"/>
-          <path d="M90 52C106 70 116 88 116 104C116 118 104 130 90 130C76 130 64 118 64 104C64 88 74 70 90 52Z" stroke="#9B735E" stroke-width="1.2"/>
-          <circle cx="90" cy="90" r="74" stroke="#C6A797" stroke-width="1" stroke-dasharray="3 5"/>
-        </svg>
-      `
+    c.beginPath(); c.moveTo(e[0], e[1]); for (let i = 2; i < e.length; i += 2) c.lineTo(e[i], e[i + 1]); for (let i = d.length - 2; i >= 0; i -= 2) c.lineTo(d[i], d[i + 1]); c.closePath(); c.fill();
+    if (!brilho) { const r = T.larg[b] * esc / 2; c.beginPath(); c.arc(T.pts[b][0], T.pts[b][1], r, 0, 7); c.fill(); }
+  }
+  function tinta(c, s, T, ate) {
+    const fim = Math.min(T.n - 1, Math.round(ate * (T.n - 1)));
+    if (s) { s.fillStyle = '#4a1f1c'; faixa(s, T, 0, fim, 1, 0, 0, .6); }
+    for (let k = 0; k < T.cortes.length; k++) {
+      const a = T.cortes[k]; if (a > fim) break; const b = Math.min(fim, (T.cortes[k + 1] || T.n) + 1 - 0);
+      if (k) { c.globalCompositeOperation = 'source-atop'; c.save(); c.translate(3.4, 5); c.fillStyle = 'rgba(30,2,8,.16)'; const f = Math.min(b, a + 26); faixa(c, T, a, f, 1.7, 0, 0, 2.4); faixa(c, T, a, f, 1.3, 0, 0, 1.2); faixa(c, T, a, f, 1, 0, 0, 0); c.restore(); c.globalCompositeOperation = 'source-over'; }
+      // tubo de laca: várias faixas, da borda escura ao meio claro
+      const nz = T.camadas || 9; for (let z = 0; z < nz; z++) { const t = z / (nz - 1); c.fillStyle = 'rgb(' + Math.round(62 + 96 * t) + ',' + Math.round(6 + 34 * t) + ',' + Math.round(22 + 50 * t) + ')'; faixa(c, T, a, b, 1 - .74 * t, .2 * t, 0); }
+      c.fillStyle = 'rgba(255,214,214,.5)'; faixa(c, T, a, b, .2, .25, 1.4);
+      c.fillStyle = 'rgba(255,246,242,.92)'; faixa(c, T, a, b, .09, .27, 2.4);
     }
-  };
-
-  const state = {
-    city: 'nova-venecia',
-    protocol: 'xerf',
-    interest: 'XERF'
-  };
-
-  function buildWhatsAppUrl(message) {
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
   }
 
-  function buildCityInterestMessage(cityKey, interest) {
-    const city = CITIES[cityKey] || CITIES['nova-venecia'];
-    if (!interest || interest === 'Avaliação Médica Geral') {
-      return `Olá! Gostaria de agendar uma avaliação médica com a Dra. Thaís Reis em ${city.name}.`;
+  const T = linha();
+  const densidade = function () { return Math.min(2, window.devicePixelRatio || 1); };
+
+  // Cena: a linha assina a parede conforme a rolagem
+  function cena() {
+    const secao = $('cena'), palco = $('palco'), frase = $('frase'), topo = $('cabecalho'), flutua = $('flutua');
+    const tela = $('tinta'), tela2 = $('sombra'), c = tela.getContext('2d'), s = tela2.getContext('2d');
+    let mostrado = 0, rodando = false, feito = -1;
+    document.documentElement.classList.toggle('motion', movimento);
+    function mede() {
+      const L = frase.clientWidth, d = densidade(); tela.width = Math.round(L * d); tela.height = Math.round(L * d * VB[1] / VB[0]);
+      tela2.width = 380; tela2.height = 320; feito = -1;
     }
-    return `Olá! Gostaria de agendar uma avaliação com a Dra. Thaís Reis em ${city.name} sobre ${interest}.`;
-  }
-
-  /* ------------------------------------------------------------------------
-     1. Editorial Reveal (Anti-FOUC seguro)
-     ------------------------------------------------------------------------ */
-  function initReveal() {
-    const elements = document.querySelectorAll('[data-reveal]');
-    if (!elements.length) return;
-
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-      elements.forEach((el) => el.classList.add('is-visible'));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -28px 0px' }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-  }
-
-  /* ------------------------------------------------------------------------
-     2. Menu Mobile Acessível
-     ------------------------------------------------------------------------ */
-  function initMobileMenu() {
-    const toggle = document.getElementById('nav-toggle');
-    const menu = document.getElementById('mobile-menu');
-    if (!toggle || !menu) return;
-
-    function closeMenu() {
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', 'Abrir menu de navegação');
-      menu.hidden = true;
-    }
-
-    toggle.addEventListener('click', () => {
-      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
-      if (isOpen) {
-        closeMenu();
-      } else {
-        toggle.setAttribute('aria-expanded', 'true');
-        toggle.setAttribute('aria-label', 'Fechar menu de navegação');
-        menu.hidden = false;
+    function poe(el, a, y) { el.style.opacity = a.toFixed(3); el.style.visibility = a < .01 ? 'hidden' : 'visible'; el.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)'; }
+    function desenha(p) {
+      const sai = trecho(p, .04, .15); poe($('titulo'), 1 - sai, -sai * 50); poe($('intro'), 1 - trecho(p, .02, .1), 0);
+      const ate = trecho(p, .1, .8), a = suave(trecho(p, .42, .52)), b = suave(trecho(p, .52, .64)), q = suave(trecho(p, .8, .9));
+      poe($('frase-um'), a, (1 - a) * 16); poe($('frase-dois'), b, (1 - b) * 22); poe($('frase-quem'), q, (1 - q) * 12);
+      if (Math.abs(ate - feito) > .0004) {
+        feito = ate; c.setTransform(1, 0, 0, 1, 0, 0); s.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, tela.width, tela.height); s.clearRect(0, 0, 380, 320);
+        if (ate > .002) { c.scale(tela.width / VB[0], tela.width / VB[0]); s.scale(.5, .5); tinta(c, s, T, ate); }
       }
-    });
-
-    menu.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', closeMenu);
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !menu.hidden) {
-        closeMenu();
-        toggle.focus();
-      }
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     3. Sincronização Global de Cidade & Links WhatsApp
-     ------------------------------------------------------------------------ */
-  function syncGlobalCityUI() {
-    const city = CITIES[state.city] || CITIES['nova-venecia'];
-    const protocol = PROTOCOLS[state.protocol] || PROTOCOLS.xerf;
-
-    // Pills rápidas no Hero
-    document.querySelectorAll('[data-city-trigger]').forEach((btn) => {
-      const active = btn.dataset.cityTrigger === state.city;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-    });
-
-    // Opções rádio no Seletor das 3 Cidades
-    document.querySelectorAll('[data-city-select]').forEach((btn) => {
-      const active = btn.dataset.citySelect === state.city;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-checked', active ? 'true' : 'false');
-    });
-
-    // Cartão resumo das 3 Cidades
-    const detailTag = document.getElementById('city-detail-tag');
-    const detailName = document.getElementById('city-detail-name');
-    const detailAddress = document.getElementById('city-detail-address');
-    const detailNote = document.getElementById('city-detail-note');
-    const waPreview = document.getElementById('wa-message-preview');
-    const conciergeBtn = document.getElementById('concierge-wa-btn');
-    const conciergeLabel = document.getElementById('concierge-wa-label');
-    const mapsBtn = document.getElementById('city-maps-btn');
-    const mapsLabel = document.getElementById('city-maps-label');
-
-    const conciergeMessage = buildCityInterestMessage(state.city, state.interest);
-
-    if (detailTag) detailTag.textContent = city.tag;
-    if (detailName) detailName.textContent = city.ufName;
-    if (detailAddress) detailAddress.textContent = city.address;
-    if (detailNote) detailNote.textContent = city.note;
-    if (waPreview) waPreview.textContent = `“${conciergeMessage}”`;
-    if (conciergeBtn) conciergeBtn.href = buildWhatsAppUrl(conciergeMessage);
-    if (conciergeLabel) conciergeLabel.textContent = `Agendar em ${city.name}`;
-    if (mapsBtn) mapsBtn.href = city.mapsUrl;
-    if (mapsLabel) mapsLabel.textContent = city.mapsLabel;
-
-    // Atualiza botão & dica de cidade no Painel de Protocolos
-    const protoWaBtn = document.getElementById('proto-wa-btn');
-    const protoWaLabel = document.getElementById('proto-wa-label');
-    const protoCityHint = document.getElementById('proto-city-hint');
-    const protoMessage = buildCityInterestMessage(state.city, protocol.shortLabel);
-
-    if (protoWaBtn) protoWaBtn.href = buildWhatsAppUrl(protoMessage);
-    if (protoWaLabel) protoWaLabel.textContent = `Agendar avaliação para ${protocol.title}`;
-    if (protoCityHint) {
-      protoCityHint.innerHTML = `Cidade selecionada: <strong>${city.ufName}</strong> · <a href="#atendimento">trocar cidade</a>`;
     }
-
-    // Atualiza CTAs gerais e Barra Sticky Mobile
-    const genericCityMsg = buildCityInterestMessage(state.city, 'Avaliação Médica Geral');
-    document.querySelectorAll('[data-wa-sync]').forEach((link) => {
-      link.href = buildWhatsAppUrl(genericCityMsg);
-    });
-
-    const stickyCityLabel = document.getElementById('sticky-city-label');
-    const stickyWaBtn = document.getElementById('sticky-wa-btn');
-    if (stickyCityLabel) stickyCityLabel.textContent = `${city.name} · ES`;
-    if (stickyWaBtn) stickyWaBtn.href = buildWhatsAppUrl(genericCityMsg);
-  }
-
-  /* ------------------------------------------------------------------------
-     4. Vitrine Interativa de Tecnologias & Protocolos
-     ------------------------------------------------------------------------ */
-  function initProtocols() {
-    const tabs = Array.from(document.querySelectorAll('[data-protocol]'));
-    const panel = document.getElementById('panel-protocol');
-    if (!tabs.length || !panel) return;
-
-    const elIndex = document.getElementById('proto-index');
-    const elCategory = document.getElementById('proto-category');
-    const elEmblem = document.getElementById('proto-emblem');
-    const elTitle = document.getElementById('proto-title');
-    const elTagline = document.getElementById('proto-tagline');
-    const elHow = document.getElementById('proto-how');
-    const elIndications = document.getElementById('proto-indications');
-    const elRecovery = document.getElementById('proto-recovery');
-    const elConduct = document.getElementById('proto-conduct');
-
-    function renderProtocol(key, animate = true) {
-      const data = PROTOCOLS[key];
-      if (!data) return;
-
-      state.protocol = key;
-
-      tabs.forEach((tab) => {
-        const isCurrent = tab.dataset.protocol === key;
-        tab.classList.toggle('is-active', isCurrent);
-        tab.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
-        tab.setAttribute('tabindex', isCurrent ? '0' : '-1');
-      });
-
-      const activeTab = tabs.find((tab) => tab.dataset.protocol === key);
-      if (activeTab) {
-        panel.setAttribute('aria-labelledby', activeTab.id);
-      }
-
-      const applyContent = () => {
-        if (elIndex) elIndex.textContent = data.index;
-        if (elCategory) elCategory.textContent = data.category;
-        if (elEmblem) elEmblem.innerHTML = data.svg;
-        if (elTitle) elTitle.textContent = data.title;
-        if (elTagline) elTagline.textContent = data.tagline;
-        if (elHow) elHow.textContent = data.how;
-        if (elRecovery) elRecovery.textContent = data.recovery;
-        if (elConduct) elConduct.textContent = data.conduct;
-
-        if (elIndications) {
-          elIndications.innerHTML = '';
-          data.indications.forEach((item) => {
-            const li = document.createElement('li');
-            li.textContent = item;
-            elIndications.appendChild(li);
-          });
-        }
-
-        syncGlobalCityUI();
-      };
-
-      if (!animate || prefersReducedMotion) {
-        applyContent();
-        return;
-      }
-
-      panel.classList.add('is-switching');
-      window.setTimeout(() => {
-        applyContent();
-        panel.classList.remove('is-switching');
-      }, 130);
+    const alvo = function () { return limitar(-secao.getBoundingClientRect().top / Math.max(1, secao.offsetHeight - palco.clientHeight)); };
+    function laco() {
+      const t = movimento ? alvo() : 0; mostrado += (t - mostrado) * .16; if (Math.abs(t - mostrado) < .0005) mostrado = t;
+      if (movimento) desenha(mostrado);
+      const fundo = secao.getBoundingClientRect().bottom, passou = fundo < 90; topo.classList.toggle('solido', fundo < palco.clientHeight - 8 || !$('gaveta').hidden || (!movimento && window.scrollY > 60)); flutua.classList.toggle('aparece', passou);
+      if (mostrado !== t) requestAnimationFrame(laco); else rodando = false;
     }
-
-    tabs.forEach((tab, idx) => {
-      tab.addEventListener('click', () => {
-        renderProtocol(tab.dataset.protocol, true);
-      });
-
-      tab.addEventListener('keydown', (event) => {
-        let nextIdx = null;
-        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-          nextIdx = (idx + 1) % tabs.length;
-        } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-          nextIdx = (idx - 1 + tabs.length) % tabs.length;
-        } else if (event.key === 'Home') {
-          nextIdx = 0;
-        } else if (event.key === 'End') {
-          nextIdx = tabs.length - 1;
-        }
-
-        if (nextIdx !== null) {
-          event.preventDefault();
-          tabs[nextIdx].focus();
-          renderProtocol(tabs[nextIdx].dataset.protocol, true);
-        }
-      });
-    });
-
-    renderProtocol(state.protocol, false);
+    function acorda() { if (!rodando) { rodando = true; requestAnimationFrame(laco); } }
+    mede(); mostrado = movimento ? alvo() : 0; acorda();
+    window.addEventListener('scroll', acorda, { passive: true });
+    window.addEventListener('resize', function () { mede(); acorda(); });
   }
 
-  /* ------------------------------------------------------------------------
-     5. Seletor Interativo das 3 Cidades + Interesses
-     ------------------------------------------------------------------------ */
-  function initCityConcierge() {
-    // Atalhos de cidade no Hero
-    document.querySelectorAll('[data-city-trigger]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const key = btn.dataset.cityTrigger;
-        if (!CITIES[key]) return;
-        state.city = key;
-        syncGlobalCityUI();
-      });
-    });
-
-    // Cartões de cidade no Seletor das 3 Cidades
-    document.querySelectorAll('[data-city-select]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const key = btn.dataset.citySelect;
-        if (!CITIES[key]) return;
-        state.city = key;
-        syncGlobalCityUI();
-      });
-    });
-
-    // Chips de interesse
-    const interestChips = Array.from(document.querySelectorAll('[data-interest]'));
-    interestChips.forEach((chip) => {
-      chip.addEventListener('click', () => {
-        const value = chip.dataset.interest;
-        state.interest = value;
-        interestChips.forEach((item) => {
-          const active = item.dataset.interest === value;
-          item.classList.toggle('is-active', active);
-          item.setAttribute('aria-pressed', active ? 'true' : 'false');
-        });
-        syncGlobalCityUI();
-      });
-    });
-
-    syncGlobalCityUI();
-  }
-
-  /* ------------------------------------------------------------------------
-     6. Barra Sticky Discreta no Mobile (após rolar o Hero)
-     ------------------------------------------------------------------------ */
-  function initStickyMobileBar() {
-    const bar = document.getElementById('mobile-sticky-bar');
-    const hero = document.querySelector('.hero');
-    if (!bar || !hero) return;
-
-    function updateVisibility() {
-      const rect = hero.getBoundingClientRect();
-      const shouldShow = rect.bottom < 120;
-      bar.classList.toggle('is-visible', shouldShow);
+  // A dose: a mesma letra com a largura multiplicada
+  function dose() {
+    const barra = $('dose-barra'), tela = $('dose-tela'), fala = $('dose-fala'), c = tela.getContext('2d');
+    const falas = ['Com pouca tinta, a letra ainda é a mesma.', 'Aqui já dá para notar que mexeram.', 'Agora virou outra letra. Por isso a dose vem depois da avaliação.'];
+    let pedido = false, ultima = 0; const FIM = 600;
+    function pinta() {
+      pedido = false; const v = barra.value / 100, k = .5 + v * v * 6.2, grosso = v * v * 15, L = tela.clientWidth, d = densidade();
+      tela.width = Math.round(L * d); tela.height = Math.round(L * d * .86);
+      const U = Object.assign({}, T, { camadas: 24, larg: T.larg.map(function (w, i) { return (w * k + grosso) * Math.min(1, i / 20 + .25) * Math.min(1, (FIM - i) / 60 + .04); }) });
+      const e = tela.width / 1000 * 1.7; c.setTransform(e, 0, 0, e, -34 * e, 58 * e);
+      c.save(); c.translate(5, 9); c.fillStyle = 'rgba(93,13,36,.07)'; [16, 10, 5, 1].forEach(function (m) { faixa(c, U, 0, FIM, 1, 0, 0, m / 2); }); c.restore();
+      tinta(c, null, U, FIM / (T.n - 1));
+      const n = v < .42 ? 0 : v < .72 ? 1 : 2; if (n !== ultima) { ultima = n; fala.textContent = falas[n]; }
     }
-
-    let ticking = false;
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (!ticking) {
-          ticking = true;
-          window.requestAnimationFrame(() => {
-            updateVisibility();
-            ticking = false;
-          });
-        }
-      },
-      { passive: true }
-    );
-
-    updateVisibility();
+    function pede() { if (!pedido) { pedido = true; requestAnimationFrame(pinta); } }
+    barra.addEventListener('input', pede); window.addEventListener('resize', pede); pede();
   }
 
-  /* Inicialização */
-  initReveal();
-  initMobileMenu();
-  initProtocols();
-  initCityConcierge();
-  initStickyMobileBar();
+  function menu() {
+    const b = $('menu'), g = $('gaveta');
+    function abre(sim) { b.setAttribute('aria-expanded', String(sim)); b.setAttribute('aria-label', sim ? 'Fechar menu' : 'Abrir menu'); g.hidden = !sim; if (sim) $('cabecalho').classList.add('solido'); }
+    b.addEventListener('click', function () { abre(g.hidden); });
+    g.addEventListener('click', function (e) { if (e.target.closest('a')) abre(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !g.hidden) { abre(false); b.focus(); } });
+  }
+
+  function mensagem() {
+    const f = $('papel'), fio = $('assine-fio');
+    function monta() {
+      const d = new FormData(f), nome = (d.get('nome') || '').trim(), a = d.get('assunto');
+      const t = 'Olá! ' + (nome ? 'Meu nome é ' + nome + '. ' : '') + 'Vi o site da Dra. Thaís Reis e gostaria de agendar uma avaliação em ' + d.get('cidade') + (a ? ' para conversar sobre ' + a : '') + '.' + (d.get('cidade') !== 'Nova Venécia' ? ' Quais são as próximas datas?' : '');
+      $('previa').textContent = t; $('enviar').href = 'https://wa.me/5527998261891?text=' + encodeURIComponent(t);
+    }
+    f.addEventListener('input', monta); f.addEventListener('submit', function (e) { e.preventDefault(); $('enviar').click(); }); monta();
+    if (movimento && 'IntersectionObserver' in window) {
+      fio.style.strokeDasharray = 1; fio.style.strokeDashoffset = 1;
+      new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { fio.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1)'; fio.style.strokeDashoffset = 0; o.disconnect(); } }, { threshold: .9 }).observe(fio.parentNode);
+    }
+  }
+
+  cena(); dose(); menu(); mensagem();
 })();
