@@ -1,435 +1,371 @@
 /* ==========================================================================
-   Dr. Delter Coelho Goldner — Interações & Dados Verificados
+   Dr. Delter Coelho Goldner — Psiquiatra (CRM-ES 11.662 · RQE 11.661)
+   Interações leves em Vanilla JS (Zero-Build)
    ========================================================================== */
 
-(() => {
+(function () {
   'use strict';
 
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ------------------------------------------------------------------------
-     1. Dados Reais das 4 Clínicas (Extraídos do Linktree Oficial)
-     ------------------------------------------------------------------------ */
-  const UNITS = {
+  /**
+   * Dados oficiais verificados das 4 unidades de atendimento no ES
+   */
+  const CITIES = {
     'nova-venecia': {
       id: 'nova-venecia',
-      indexLabel: 'NOROESTE DO ES · UNIDADE 01 DE 04',
-      city: 'Nova Venécia',
+      name: 'Nova Venécia',
+      shortName: 'Nova Venécia',
+      cityUf: 'Nova Venécia - ES',
       clinic: 'Clínica Schwab',
-      address: 'Av. Dr. Antônio dos Santos Neves, 46 - Margareth, Nova Venécia - ES',
-      phone: '(27) 99959-2980',
-      whatsappUrl:
-        'https://api.whatsapp.com/send?phone=5527999592980&text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr%20Delter%20em%20Nova%20Ven%C3%A9cia.',
-      mapsUrl:
-        'https://www.google.com/maps/search/?api=1&query=Cl%C3%ADnica+Schwab+Av.+Dr.+Ant%C3%B4nio+dos+Santos+Neves+46+Margareth+Nova+Ven%C3%A9cia+ES',
-      pin: { x: 176, y: 124 },
+      address: 'Av. Dr. Antônio Santos Neves, 46 — Margareth',
+      whatsappDisplay: '(27) 99959-2980',
+      whatsappNumber: '5527999592980',
+      landlineDisplay: '(27) 3752-1076',
+      landlineHref: 'tel:+552737521076'
     },
     'sao-mateus': {
       id: 'sao-mateus',
-      indexLabel: 'LITORAL NORTE DO ES · UNIDADE 02 DE 04',
-      city: 'São Mateus',
-      clinic: 'Clínica Bella Derm',
-      address: 'Rua Coronel Constantino Cunha, 1729 - Fátima, São Mateus - ES',
-      phone: '(27) 99514-6185',
-      whatsappUrl:
-        'https://api.whatsapp.com/send?phone=5527995146185&text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr%20Delter%20em%20S%C3%A3o%20Mateus.',
-      mapsUrl:
-        'https://www.google.com/maps/search/?api=1&query=Cl%C3%ADnica+Bella+Derm+Rua+Coronel+Constantino+Cunha+1729+F%C3%A1tima+S%C3%A3o+Mateus+ES',
-      pin: { x: 312, y: 118 },
+      name: 'São Mateus',
+      shortName: 'São Mateus',
+      cityUf: 'São Mateus - ES',
+      clinic: 'Bella Derm',
+      address: 'Rua Dr. Raimundo Guilherme Sobrinho, 364 — Centro',
+      whatsappDisplay: '(27) 99514-6185',
+      whatsappNumber: '5527995146185',
+      landlineDisplay: null,
+      landlineHref: null
     },
-    linhares: {
+    'linhares': {
       id: 'linhares',
-      indexLabel: 'NORTE DO ES · UNIDADE 03 DE 04',
-      city: 'Linhares',
-      clinic: 'Clínica Espaço 146',
-      address: 'Rua Conceição, 146 - Centro, Linhares - ES',
-      phone: '(27) 99734-7502',
-      whatsappUrl:
-        'https://api.whatsapp.com/send?phone=5527997347502&text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr%20Delter%20em%20Linhares.',
-      mapsUrl:
-        'https://www.google.com/maps/search/?api=1&query=Cl%C3%ADnica+Espa%C3%A7o+146+Rua+Concei%C3%A7%C3%A3o+146+Centro+Linhares+ES',
-      pin: { x: 270, y: 278 },
+      name: 'Linhares',
+      shortName: 'Linhares',
+      cityUf: 'Linhares - ES',
+      clinic: 'Espaço 146',
+      address: 'Espaço 146 — Linhares - ES',
+      whatsappDisplay: '(27) 99734-7502',
+      whatsappNumber: '5527997347502',
+      landlineDisplay: null,
+      landlineHref: null
     },
     'sao-gabriel': {
       id: 'sao-gabriel',
-      indexLabel: 'NOROESTE DO ES · UNIDADE 04 DE 04',
-      city: 'São Gabriel da Palha',
+      name: 'São Gabriel da Palha',
+      shortName: 'São Gabriel',
+      cityUf: 'São Gabriel da Palha - ES',
       clinic: 'UNICLIN',
-      address: 'Rua Senador Atílio Vivacqua, 161 - Jardim da Infância, São Gabriel da Palha - ES',
-      phone: '(27) 99695-6912',
-      whatsappUrl:
-        'https://api.whatsapp.com/send?phone=5527996956912&text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr%20Delter%20em%20S%C3%A3o%20Gabriel%20da%20Palha.',
-      mapsUrl:
-        'https://www.google.com/maps/search/?api=1&query=UNICLIN+Rua+Senador+At%C3%ADlio+Vivacqua+161+Jardim+da+Inf%C3%A2ncia+S%C3%A3o+Gabriel+da+Palha+ES',
-      pin: { x: 138, y: 214 },
-    },
+      address: 'Rua Gentil Ribeiro, 97 — Mirante',
+      whatsappDisplay: '(27) 99695-6912',
+      whatsappNumber: '5527996956912',
+      landlineDisplay: null,
+      landlineHref: null
+    }
   };
 
   let activeCityId = 'nova-venecia';
 
-  /* ------------------------------------------------------------------------
-     2. Seletor Interativo Multi-Cidade + Mapa Esquemático SVG
-     ------------------------------------------------------------------------ */
-  const tabButtons = Array.from(document.querySelectorAll('[data-city-tab]'));
-  const mapPins = Array.from(document.querySelectorAll('[data-map-city]'));
-  const mapRoutes = Array.from(document.querySelectorAll('[data-route]'));
-  const heroJumpButtons = Array.from(document.querySelectorAll('[data-jump-city]'));
+  function buildWhatsAppUrl(city, topic) {
+    const baseText = topic
+      ? `Olá! Gostaria de informar-me sobre horários para uma consulta psiquiátrica (${topic}) com o Dr. Delter Coelho em ${city.name} (${city.clinic}).`
+      : `Olá! Gostaria de informar-me sobre horários para consulta com o Dr. Delter Coelho em ${city.name} (${city.clinic}).`;
+    return `https://wa.me/${city.whatsappNumber}?text=${encodeURIComponent(baseText)}`;
+  }
 
-  const unitStage = document.getElementById('panel-unidade');
-  const unitDetail = document.getElementById('unit-detail');
-  const elRegion = document.getElementById('unit-region');
-  const elCity = document.getElementById('unit-city');
-  const elClinic = document.getElementById('unit-clinic');
-  const elAddress = document.getElementById('unit-address');
-  const elPhone = document.getElementById('unit-phone');
-  const elWaLink = document.getElementById('unit-wa-link');
-  const elWaText = document.getElementById('unit-wa-text');
-  const elMapsLink = document.getElementById('unit-maps-link');
-  const elMapGlow = document.getElementById('map-active-glow');
-  const elMapCaption = document.getElementById('map-caption');
-  const copyAddressBtn = document.getElementById('copy-address-btn');
-  const copyAddressLabel = document.getElementById('copy-address-label');
+  /* ========================================================================
+     1. Seletor Sincronizado das 4 Cidades
+     ======================================================================== */
+  const heroPanel = document.querySelector('.active-clinic-panel');
+  const heroClinicEl = document.querySelector('[data-hero-clinic]');
+  const heroCityUfEl = document.querySelector('[data-hero-city-uf]');
+  const heroAddressEl = document.querySelector('[data-hero-address]');
+  const heroWhatsappEl = document.querySelector('[data-hero-whatsapp]');
+  const heroLandlineWrap = document.querySelector('[data-hero-landline-wrap]');
+  const heroLandlineEl = document.querySelector('[data-hero-landline]');
+  const cardSummaryEl = document.querySelector('[data-card-active-summary]');
+  const ctaClinicEl = document.querySelector('[data-cta-clinic]');
+  const ctaAddressEl = document.querySelector('[data-cta-address]');
+  const ctaPhoneEl = document.querySelector('[data-cta-phone]');
+  const stickyClinicEl = document.querySelector('[data-sticky-clinic]');
 
-  let copyResetTimer = null;
+  const citySelectButtons = document.querySelectorAll('[data-city-select]');
+  const unitCards = document.querySelectorAll('[data-unit-card]');
+  const activeWaLinks = document.querySelectorAll('[data-active-wa]');
+  const activeCityNameEls = document.querySelectorAll('[data-active-city-name]');
+  const activeCityShortEls = document.querySelectorAll('[data-active-city-short]');
 
-  function selectCity(cityId, { animate = true } = {}) {
-    const unit = UNITS[cityId];
-    if (!unit) return;
+  function setCity(cityId, animate) {
+    const city = CITIES[cityId];
+    if (!city) return;
     activeCityId = cityId;
 
-    // Atualiza abas
-    tabButtons.forEach((btn) => {
-      const isSelected = btn.dataset.cityTab === cityId;
+    if (heroClinicEl) heroClinicEl.textContent = city.clinic;
+    if (heroCityUfEl) heroCityUfEl.textContent = city.cityUf;
+    if (heroAddressEl) heroAddressEl.textContent = city.address;
+    if (heroWhatsappEl) heroWhatsappEl.textContent = city.whatsappDisplay;
+
+    if (heroLandlineWrap && heroLandlineEl) {
+      if (city.landlineDisplay && city.landlineHref) {
+        heroLandlineWrap.hidden = false;
+        heroLandlineEl.textContent = city.landlineDisplay;
+        heroLandlineEl.setAttribute('href', city.landlineHref);
+      } else {
+        heroLandlineWrap.hidden = true;
+      }
+    }
+
+    if (cardSummaryEl) {
+      cardSummaryEl.textContent = `${city.clinic} · ${city.name}`;
+    }
+
+    if (ctaClinicEl) {
+      ctaClinicEl.textContent = `${city.clinic} · ${city.cityUf}`;
+    }
+
+    if (ctaAddressEl) {
+      ctaAddressEl.textContent = city.address;
+    }
+
+    if (ctaPhoneEl) {
+      ctaPhoneEl.textContent = city.landlineDisplay
+        ? `WhatsApp: ${city.whatsappDisplay} · Fixo: ${city.landlineDisplay}`
+        : `WhatsApp: ${city.whatsappDisplay}`;
+    }
+
+    if (stickyClinicEl) {
+      stickyClinicEl.textContent = city.clinic;
+    }
+
+    activeCityNameEls.forEach(function (el) {
+      el.textContent = city.name;
+    });
+
+    activeCityShortEls.forEach(function (el) {
+      el.textContent = city.shortName;
+    });
+
+    activeWaLinks.forEach(function (link) {
+      const topic = link.getAttribute('data-topic') || '';
+      link.setAttribute('href', buildWhatsAppUrl(city, topic));
+    });
+
+    citySelectButtons.forEach(function (btn) {
+      const isSelected = btn.getAttribute('data-city-select') === cityId;
       btn.classList.toggle('is-active', isSelected);
-      btn.setAttribute('aria-selected', String(isSelected));
-      if (isSelected && unitStage) {
-        unitStage.setAttribute('aria-labelledby', btn.id);
+      btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+
+      if (btn.classList.contains('unit-select-btn')) {
+        btn.textContent = isSelected ? 'Selecionada' : 'Escolher cidade';
       }
     });
 
-    // Atualiza pins no mapa SVG
-    mapPins.forEach((pin) => {
-      const isSelected = pin.dataset.mapCity === cityId;
-      pin.classList.toggle('is-active', isSelected);
-      pin.setAttribute('aria-pressed', String(isSelected));
+    unitCards.forEach(function (card) {
+      const isSelected = card.getAttribute('data-unit-card') === cityId;
+      card.classList.toggle('is-active', isSelected);
+
+      const actionBtn = card.querySelector('.unit-card__actions .btn');
+      if (actionBtn) {
+        actionBtn.classList.toggle('btn--primary', isSelected);
+        actionBtn.classList.toggle('btn--dark', !isSelected);
+      }
     });
 
-    // Destaca rotas conectadas à cidade selecionada
-    mapRoutes.forEach((route) => {
-      const cities = (route.dataset.route || '').split(' ');
-      route.classList.toggle('is-highlighted', cities.includes(cityId));
-    });
-
-    if (elMapGlow) {
-      elMapGlow.setAttribute('cx', String(unit.pin.x));
-      elMapGlow.setAttribute('cy', String(unit.pin.y));
-    }
-
-    if (elMapCaption) {
-      elMapCaption.textContent = `Unidade ativa: ${unit.clinic} · ${unit.city}`;
-    }
-
-    const applyContent = () => {
-      if (elRegion) elRegion.textContent = unit.indexLabel;
-      if (elCity) elCity.textContent = unit.city;
-      if (elClinic) elClinic.textContent = unit.clinic;
-      if (elAddress) elAddress.textContent = unit.address;
-      if (elPhone) elPhone.textContent = unit.phone;
-      if (elWaLink) elWaLink.href = unit.whatsappUrl;
-      if (elWaText) elWaText.textContent = `Agendar em ${unit.city}`;
-      if (elMapsLink) elMapsLink.href = unit.mapsUrl;
-      if (copyAddressLabel) copyAddressLabel.textContent = 'Copiar endereço';
-    };
-
-    if (animate && !prefersReducedMotion && unitDetail) {
-      unitDetail.classList.add('is-switching');
-      window.setTimeout(() => {
-        applyContent();
-        unitDetail.classList.remove('is-switching');
-      }, 120);
-    } else {
-      applyContent();
+    if (animate && heroPanel && !REDUCED_MOTION) {
+      heroPanel.classList.remove('is-updating');
+      void heroPanel.offsetWidth;
+      heroPanel.classList.add('is-updating');
     }
   }
 
-  tabButtons.forEach((btn, idx) => {
-    btn.addEventListener('click', () => {
-      selectCity(btn.dataset.cityTab);
-    });
-
-    btn.addEventListener('keydown', (e) => {
-      let nextIdx = null;
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-        nextIdx = (idx + 1) % tabButtons.length;
-      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-        nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
-      } else if (e.key === 'Home') {
-        nextIdx = 0;
-      } else if (e.key === 'End') {
-        nextIdx = tabButtons.length - 1;
-      }
-
-      if (nextIdx !== null) {
-        e.preventDefault();
-        tabButtons[nextIdx].focus();
-        selectCity(tabButtons[nextIdx].dataset.cityTab);
+  citySelectButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const id = btn.getAttribute('data-city-select');
+      if (id && id !== activeCityId) {
+        setCity(id, true);
       }
     });
   });
 
-  mapPins.forEach((pin) => {
-    const activate = () => selectCity(pin.dataset.mapCity);
-    pin.addEventListener('click', activate);
-    pin.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        activate();
+  // Permite clicar na área geral de um card de unidade para selecioná-lo sem interferir em links
+  unitCards.forEach(function (card) {
+    card.addEventListener('click', function (event) {
+      if (event.target.closest('a, button')) return;
+      const id = card.getAttribute('data-unit-card');
+      if (id && id !== activeCityId) {
+        setCity(id, true);
       }
     });
   });
 
-  heroJumpButtons.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      const targetCity = chip.dataset.jumpCity;
-      selectCity(targetCity, { animate: false });
-      const section = document.getElementById('unidades');
-      if (section) {
-        section.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+  setCity(activeCityId, false);
+
+  /* ========================================================================
+     2. Guia Interativo de Acolhimento (4 Abas Acessíveis)
+     ======================================================================== */
+  const guideTabs = Array.from(document.querySelectorAll('[data-guide-tab]'));
+  const guidePanels = Array.from(document.querySelectorAll('[data-guide-panel]'));
+
+  function activateGuideTab(tabId, focusTab) {
+    guideTabs.forEach(function (tab) {
+      const isActive = tab.getAttribute('data-guide-tab') === tabId;
+      tab.classList.toggle('is-active', isActive);
+      tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      tab.setAttribute('tabindex', isActive ? '0' : '-1');
+      if (isActive && focusTab) {
+        tab.focus();
+      }
+    });
+
+    guidePanels.forEach(function (panel) {
+      const isActive = panel.getAttribute('data-guide-panel') === tabId;
+      panel.classList.toggle('is-active', isActive);
+      panel.hidden = !isActive;
+    });
+  }
+
+  guideTabs.forEach(function (tab, index) {
+    tab.addEventListener('click', function () {
+      activateGuideTab(tab.getAttribute('data-guide-tab'), false);
+    });
+
+    tab.addEventListener('keydown', function (event) {
+      let nextIndex = null;
+      if (event.key === 'ArrowRight') nextIndex = (index + 1) % guideTabs.length;
+      if (event.key === 'ArrowLeft') nextIndex = (index - 1 + guideTabs.length) % guideTabs.length;
+      if (event.key === 'Home') nextIndex = 0;
+      if (event.key === 'End') nextIndex = guideTabs.length - 1;
+
+      if (nextIndex !== null) {
+        event.preventDefault();
+        const nextTab = guideTabs[nextIndex];
+        activateGuideTab(nextTab.getAttribute('data-guide-tab'), true);
       }
     });
   });
 
-  if (copyAddressBtn && copyAddressLabel) {
-    copyAddressBtn.addEventListener('click', async () => {
-      const unit = UNITS[activeCityId];
-      if (!unit) return;
-      const fullText = `${unit.clinic} — ${unit.address}`;
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(fullText);
-        } else {
-          const area = document.createElement('textarea');
-          area.value = fullText;
-          area.style.position = 'fixed';
-          area.style.opacity = '0';
-          document.body.appendChild(area);
-          area.select();
-          document.execCommand('copy');
-          document.body.removeChild(area);
-        }
-        copyAddressLabel.textContent = 'Endereço copiado ✓';
-      } catch {
-        copyAddressLabel.textContent = 'Endereço selecionado';
-      }
+  /* ========================================================================
+     3. Perguntas Frequentes (Acordeão)
+     ======================================================================== */
+  const faqTriggers = document.querySelectorAll('.faq-trigger');
 
-      if (copyResetTimer) window.clearTimeout(copyResetTimer);
-      copyResetTimer = window.setTimeout(() => {
-        copyAddressLabel.textContent = 'Copiar endereço';
-      }, 2400);
+  faqTriggers.forEach(function (trigger) {
+    trigger.addEventListener('click', function () {
+      const item = trigger.closest('.faq-item');
+      const contentId = trigger.getAttribute('aria-controls');
+      const content = contentId ? document.getElementById(contentId) : null;
+      if (!item || !content) return;
+
+      const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+      trigger.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+      item.classList.toggle('is-open', !isOpen);
+      content.hidden = isOpen;
     });
-  }
+  });
 
-  // Inicializa estado padrão (Nova Venécia)
-  selectCity(activeCityId, { animate: false });
-
-  /* ------------------------------------------------------------------------
-     3. Onda Serena de Respiração / Equilíbrio no Scroll (SVG + rAF)
-     ------------------------------------------------------------------------ */
-  const pillarsSection = document.getElementById('abordagem');
-  const waveLivePath = document.getElementById('breath-wave-live');
-  const waveDot = document.getElementById('breath-wave-dot');
-  const waveStageLabel = document.getElementById('breath-stage-label');
-  const waveNodes = Array.from(document.querySelectorAll('[data-wave-node]'));
-  const pillarCards = Array.from(document.querySelectorAll('[data-pillar]'));
-
-  const PILLAR_STAGES = [
-    '01 · Escuta Sem Pressa',
-    '02 · Diagnóstico Preciso',
-    '03 · Plano Terapêutico Individualizado',
-  ];
-
-  if (pillarsSection && waveLivePath && typeof waveLivePath.getTotalLength === 'function') {
-    const totalLength = waveLivePath.getTotalLength();
-    waveLivePath.style.strokeDasharray = `${totalLength}`;
-
-    const setWaveProgress = (progress) => {
-      const clamped = Math.max(0.18, Math.min(1, progress));
-      const drawLength = totalLength * clamped;
-      waveLivePath.style.strokeDashoffset = `${totalLength - drawLength}`;
-
-      if (waveDot && typeof waveLivePath.getPointAtLength === 'function') {
-        const pt = waveLivePath.getPointAtLength(drawLength);
-        waveDot.setAttribute('cx', pt.x.toFixed(1));
-        waveDot.setAttribute('cy', pt.y.toFixed(1));
-      }
-
-      const activeStage = clamped < 0.48 ? 0 : clamped < 0.8 ? 1 : 2;
-      if (waveStageLabel) {
-        waveStageLabel.textContent = PILLAR_STAGES[activeStage];
-      }
-
-      waveNodes.forEach((node, index) => {
-        const threshold = index === 0 ? 0.18 : index === 1 ? 0.5 : 0.82;
-        node.classList.toggle('is-reached', clamped >= threshold);
-      });
-
-      pillarCards.forEach((card, index) => {
-        card.classList.toggle('is-active', index === activeStage);
-      });
-    };
-
-    if (prefersReducedMotion) {
-      // Estado calmo e completo quando o usuário prefere movimento reduzido
-      waveLivePath.style.strokeDashoffset = '0';
-      if (waveDot) {
-        const endPt = waveLivePath.getPointAtLength(totalLength * 0.84);
-        waveDot.setAttribute('cx', endPt.x.toFixed(1));
-        waveDot.setAttribute('cy', endPt.y.toFixed(1));
-      }
-      waveNodes.forEach((node) => node.classList.add('is-reached'));
-      pillarCards.forEach((card) => card.classList.add('is-active'));
-      if (waveStageLabel) waveStageLabel.textContent = 'Escuta · Diagnóstico · Plano Individualizado';
-    } else {
-      let ticking = false;
-
-      const updateOnScroll = () => {
-        ticking = false;
-        const rect = pillarsSection.getBoundingClientRect();
-        const vh = window.innerHeight || 800;
-        const start = vh * 0.85;
-        const end = -rect.height * 0.12;
-        const rawProgress = (start - rect.top) / (start - end);
-        setWaveProgress(rawProgress);
-      };
-
-      const requestWaveTick = () => {
-        if (!ticking) {
-          ticking = true;
-          window.requestAnimationFrame(updateOnScroll);
-        }
-      };
-
-      window.addEventListener('scroll', requestWaveTick, { passive: true });
-      window.addEventListener('resize', requestWaveTick, { passive: true });
-      updateOnScroll();
-    }
-  }
-
-  /* ------------------------------------------------------------------------
-     4. Header scrolled + Barra Sticky Mobile
-     ------------------------------------------------------------------------ */
-  const siteHeader = document.getElementById('site-header');
-  const mobileStickyBar = document.getElementById('mobile-sticky-bar');
-  const heroSection = document.querySelector('.hero');
-
-  let uiTicking = false;
-  function updateHeaderAndSticky() {
-    uiTicking = false;
-    const scrollY = window.scrollY || window.pageYOffset;
-
-    if (siteHeader) {
-      siteHeader.classList.toggle('is-scrolled', scrollY > 18);
-    }
-
-    if (mobileStickyBar && heroSection) {
-      const heroBottom = heroSection.getBoundingClientRect().bottom;
-      const shouldShow = heroBottom < 80;
-      mobileStickyBar.classList.toggle('is-visible', shouldShow);
-      mobileStickyBar.setAttribute('aria-hidden', String(!shouldShow));
-    }
-  }
-
-  function requestUiTick() {
-    if (!uiTicking) {
-      uiTicking = true;
-      window.requestAnimationFrame(updateHeaderAndSticky);
-    }
-  }
-
-  window.addEventListener('scroll', requestUiTick, { passive: true });
-  window.addEventListener('resize', requestUiTick, { passive: true });
-  updateHeaderAndSticky();
-
-  /* ------------------------------------------------------------------------
-     5. Drawer Mobile Acessível
-     ------------------------------------------------------------------------ */
+  /* ========================================================================
+     4. Menu Mobile Drawer
+     ======================================================================== */
   const menuToggle = document.getElementById('menu-toggle');
   const mobileDrawer = document.getElementById('mobile-drawer');
-  const closeDrawerEls = Array.from(document.querySelectorAll('[data-close-drawer]'));
 
   function setDrawerOpen(open) {
-    if (!mobileDrawer || !menuToggle) return;
-    mobileDrawer.classList.toggle('is-open', open);
-    mobileDrawer.setAttribute('aria-hidden', String(!open));
-    menuToggle.setAttribute('aria-expanded', String(open));
-    document.body.style.overflow = open ? 'hidden' : '';
-    if (!open) {
-      menuToggle.focus();
-    }
+    if (!menuToggle || !mobileDrawer) return;
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuToggle.setAttribute('aria-label', open ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+    mobileDrawer.hidden = !open;
   }
 
   if (menuToggle && mobileDrawer) {
-    menuToggle.addEventListener('click', () => {
-      const isOpen = mobileDrawer.classList.contains('is-open');
+    menuToggle.addEventListener('click', function () {
+      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
       setDrawerOpen(!isOpen);
     });
 
-    closeDrawerEls.forEach((el) => {
-      el.addEventListener('click', () => setDrawerOpen(false));
+    mobileDrawer.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        setDrawerOpen(false);
+      });
     });
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && mobileDrawer.classList.contains('is-open')) {
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
         setDrawerOpen(false);
+        menuToggle.focus();
       }
     });
   }
 
-  /* ------------------------------------------------------------------------
-     6. Acordeão de Dúvidas Frequentes (FAQ)
-     ------------------------------------------------------------------------ */
-  const faqItems = Array.from(document.querySelectorAll('.faq-item'));
+  /* ========================================================================
+     5. Staggered Editorial Reveal (Anti-FOUC)
+     ======================================================================== */
+  const revealEls = document.querySelectorAll('[data-reveal]');
 
-  faqItems.forEach((item) => {
-    const trigger = item.querySelector('.faq-item__trigger');
-    const panel = item.querySelector('.faq-item__panel');
-    if (!trigger || !panel) return;
-
-    trigger.addEventListener('click', () => {
-      const willOpen = trigger.getAttribute('aria-expanded') !== 'true';
-
-      faqItems.forEach((other) => {
-        const otherTrigger = other.querySelector('.faq-item__trigger');
-        const otherPanel = other.querySelector('.faq-item__panel');
-        if (!otherTrigger || !otherPanel) return;
-        const isTarget = other === item && willOpen;
-        other.classList.toggle('is-open', isTarget);
-        otherTrigger.setAttribute('aria-expanded', String(isTarget));
-        otherPanel.hidden = !isTarget;
-      });
+  if (REDUCED_MOTION || !('IntersectionObserver' in window)) {
+    revealEls.forEach(function (el) {
+      el.classList.add('is-visible');
     });
-  });
-
-  /* ------------------------------------------------------------------------
-     7. Staggered Editorial Reveal (Anti-FOUC Seguro)
-     ------------------------------------------------------------------------ */
-  const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
-
-  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-    revealEls.forEach((el) => el.classList.add('is-visible'));
   } else {
     const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
+      function (entries, observer) {
+        entries.forEach(function (entry) {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-visible');
             observer.unobserve(entry.target);
           }
         });
       },
-      { rootMargin: '0px 0px -6% 0px', threshold: 0.08 }
+      { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
     );
 
-    revealEls.forEach((el) => revealObserver.observe(el));
+    revealEls.forEach(function (el) {
+      revealObserver.observe(el);
+    });
   }
+
+  /* ========================================================================
+     6. Traçado SVG Vivo no Scroll (Seção Como Funciona) + Barra Sticky Mobile
+     ======================================================================== */
+  const journeySection = document.getElementById('como-funciona');
+  const journeyPath = document.getElementById('journey-path');
+  const heroSection = document.querySelector('.hero');
+  const mobileStickyBar = document.getElementById('mobile-sticky-bar');
+
+  let pathLength = 0;
+  if (journeyPath && typeof journeyPath.getTotalLength === 'function') {
+    pathLength = journeyPath.getTotalLength();
+    if (!REDUCED_MOTION) {
+      journeyPath.style.strokeDasharray = `${pathLength}`;
+      journeyPath.style.strokeDashoffset = `${pathLength}`;
+    }
+  }
+
+  let ticking = false;
+
+  function updateOnScroll() {
+    ticking = false;
+
+    if (journeySection && journeyPath && pathLength > 0 && !REDUCED_MOTION) {
+      const rect = journeySection.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const progress = Math.min(1, Math.max(0, (vh * 0.85 - rect.top) / (vh * 0.72 + rect.height * 0.35)));
+      journeyPath.style.strokeDashoffset = `${pathLength * (1 - progress)}`;
+    }
+
+    if (heroSection && mobileStickyBar) {
+      const heroBottom = heroSection.getBoundingClientRect().bottom;
+      mobileStickyBar.classList.toggle('is-visible', heroBottom < 120);
+    }
+  }
+
+  window.addEventListener(
+    'scroll',
+    function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateOnScroll);
+      }
+    },
+    { passive: true }
+  );
+
+  updateOnScroll();
 })();

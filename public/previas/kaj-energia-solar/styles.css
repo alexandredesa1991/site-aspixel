@@ -2062,7 +2062,7 @@ input[type='range']#bill-range::-moz-range-thumb {
   position: relative;
   border-radius: 20px;
   overflow: hidden;
-  min-height: 290px;
+  min-height: 390px;
   margin: 0 0 32px;
   border: 1px solid rgba(15, 23, 42, 0.12);
   box-shadow: 0 22px 48px rgba(9, 18, 36, 0.18);
