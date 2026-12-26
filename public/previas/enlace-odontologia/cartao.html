@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8" /><meta name="robots" content="noindex" /><title>Cartão do link · Enlace Odontologia</title>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500..900&family=Red+Hat+Text:wght@400..700&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;overflow:hidden;position:relative;background:#F0E8DB url(assets/linho.webp) 0 0/80px;font-family:'Red Hat Display'}
+canvas{position:absolute;inset:0;width:1200px;height:630px}
+.foto{position:absolute;overflow:hidden}.foto img{width:100%;height:100%;display:block}
+.et{position:absolute;left:52px;top:96px;width:560px;padding:52px 30px 46px;text-align:center;background:#FAF5EC url(assets/linho.webp) 0 0/80px;color:#26348A;transform:rotate(-2deg);box-shadow:0 26px 40px rgba(10,12,50,.55)}
+.et::before{content:'';position:absolute;inset:12px;border:3px dashed #EE6854}
+.et b{display:block;font-weight:900;font-size:150px;line-height:.84;letter-spacing:-.055em}.et i{display:block;font-style:normal;font-weight:500;font-size:40px;letter-spacing:.1em;margin-top:16px}.et p{font:600 27px/1.35 'Red Hat Text';color:#1A2050;margin-top:22px}
+</style></head><body>
+<div class="foto" id="f"><img src="assets/casal.webp" alt="" /></div><canvas id="c"></canvas>
+<div class="et"><b>Enlace</b><i>Odontologia</i><p>Dois dentistas, um cuidado só.<br />Laranjeiras, Serra - ES</p></div>
+<script src="tecido.js"></script><script>
+const P=126,j=Tecido.montar(P*1.5,2.6),c=document.getElementById('c');c.width=1800;c.height=945;const x=c.getContext('2d');x.scale(1.5,1.5);
+const fx=P*5.35,fy=P*.75,ox=fx-6*P,oy=fy-P,f=document.getElementById('f').style;f.left=fx+'px';f.top=fy+'px';f.width=P*3.7+'px';f.height=P*3.4+'px';
+for(let r=0;r<7;r++)for(let k=0;k<11;k++){const t=k%3==1?'l':'v',n=(r*3+k*5)%2;x.drawImage((r+k)%2?j.cruz.v[t][n]:j.cruz.h[t][n],ox+k*P,oy+r*P,P,P)}
+x.save();x.shadowColor='rgba(16,14,46,.7)';x.shadowBlur=40;x.shadowOffsetY=12;x.fillRect(fx,fy,P*3.7,P*3.4);x.restore();x.clearRect(fx,fy,P*3.7,P*3.4);
+for(let k=6;k<11;k++){const s=j.solta.h[k&1],g=s.folga/1.5;x.drawImage(s,ox+k*P,oy+3*P-g,s.width/1.5,s.height/1.5)}
+// nomes originais da arte ficam sob duas etiquetas
+x.fillStyle='#FAF5EC';x.fillRect(fx+P*.05,fy+P*.17,P*.88,P*.29);x.fillRect(fx+P*2.6,fy+P*.17,P*.98,P*.29);x.fillStyle='#26348A';x.font='700 19px "Red Hat Text"';x.textAlign='center';
+document.fonts.load('700 19px "Red Hat Text"').then(()=>{x.fillText('Dr. Manoel',fx+P*.49,fy+P*.37);x.fillText('Dra. Andrea',fx+P*3.09,fy+P*.37)});
+</script></body></html>
