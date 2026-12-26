@@ -10,16 +10,19 @@ Após cada push na branch `main`, o workflow `.github/workflows/deploy.yml` publ
 
 ## Estrutura do projeto
 
-- `index.html` — estrutura semântica da página (Hero, Segmentos, Por que vale a pena + calculadora de retorno, Vitrine de projetos e demos, Processo em 4 passos, Raio-X gratuito, Planos + Google Maps + Sistemas, Simulador de Orçamento, FAQ e Rodapé)
-- `src/content.js` — arquivo central de dados (contato, segmentos, vitrine, pacotes, ofertas de Google Maps, mensalidades e FAQ)
-- `src/styles.css` — sistema visual "Faísca & Movimento" (`#0B0C10`, `#F3F0EA`, `#FF4D00`)
-- `src/main.js` — monta as seções a partir do `content.js`: vitrine com filtros, calculadora de retorno, Raio-X, simulador de orçamento com link para WhatsApp e FAQ
-- `src/scroll-engine.js` e `src/scroll-math.js` — rolagem suave (Lenis) e animações de entrada
+- `index.html` — estrutura da página: abertura em quatro passos, trabalhos, preços com orçamento, caminho do projeto, análise grátis, dúvidas e rodapé
+- `src/content.js` — arquivo central de dados (contato, ramos, trabalhos, formatos, mensalidades, adicionais e dúvidas)
+- `src/paginas.js` e `vite.config.js` — transformam o `content.js` em HTML durante o build
+- `src/styles.css` — sistema visual dos cubos (laranja `#FF4D00`, grafite `#14151C`, papel `#F3F0EA`, céu `#8FB4FF`)
+- `src/main.js` — mensagens do WhatsApp, orçamento, análise e o que muda com a rolagem
+- `src/cena/` — a abertura em cubos: `modelos.js` (objetos), `motor.js` (desenho em WebGL2) e `cena.js` (rolagem)
+- `scripts/imagens.mjs` — gera as imagens paradas de `public/cena/` e o cartão do link `public/brand/og-2027.jpg`
 - `scripts/scrollshot.mjs` — validação visual em 1440px e 390px (`node scripts/scrollshot.mjs dist`)
 - `public/demos/` — demos navegáveis (Express, Loja e Catálogo WhatsApp)
 - `public/portfolio/` — case Seibel Engenharia
 - `public/previas/` — prévias navegáveis temporárias (`noindex`)
-- `public/previews/` — capturas usadas na vitrine
+- `public/trabalhos/` — capturas usadas na página inicial
+- `public/previews/` — capturas da página antiga, sem uso hoje
 - `public/brand/` — arquivos vetoriais SVG da identidade visual AS Pixel
 
 ## Como editar contato e conteúdos
