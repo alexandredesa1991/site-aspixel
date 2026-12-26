@@ -1,352 +1,151 @@
-/**
- * CEONCO — Centro de Oncologia de Colatina
- * Interações leves, acessíveis e orientadas ao acolhimento.
- */
 (function () {
   'use strict';
+  const FONE = '5527997228999';
+  const parado = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = function (id) { return document.getElementById(id); };
+  const limitar = function (v) { return Math.max(0, Math.min(1, v)); };
+  const trecho = function (v, a, b) { return limitar((v - a) / (b - a)); };
+  const entre = function (a, b, t) { return a + (b - a) * t; };
+  const suave = function (t) { return t * t * (3 - 2 * t); };
 
-  /* ========================================================================
-     1. Configuração Centralizada de Atendimento (WhatsApp Configurável)
-     ======================================================================== */
-  var CEONCO_CONFIG = {
-    whatsappNumber: '552737210782',
-    messages: {
-      geral:
-        'Olá, equipe do CEONCO Colatina! Gostaria de receber informações sobre atendimento e agendamento.',
-      acolhimento:
-        'Olá, equipe do CEONCO Colatina! Gostaria de falar com o atendimento acolhedor para tirar algumas dúvidas.',
-      oncologia:
-        'Olá, equipe do CEONCO Colatina! Gostaria de orientações sobre consulta e acompanhamento em Oncologia.',
-      autoimunes:
-        'Olá, equipe do CEONCO Colatina! Gostaria de orientações sobre terapias para doenças autoimunes.',
-      'primeira-consulta':
-        'Olá, equipe do CEONCO Colatina! Estou organizando a primeira consulta e gostaria de confirmar os documentos e horários disponíveis.',
-      tratamentos:
-        'Olá, equipe do CEONCO Colatina! Gostaria de mais informações sobre o funcionamento dos tratamentos de alta complexidade.',
-      familiar:
-        'Olá, equipe do CEONCO Colatina! Sou familiar/acompanhante de um paciente e gostaria de receber orientações para o atendimento.'
+  /* ===== 1. O tronco: raio de cada anel (as mesmas medidas da textura) ===== */
+  const ANEIS = [0, 0.075, 0.142, 0.196, 0.262, 0.318, 0.357, 0.410, 0.472, 0.520, 0.556, 0.604, 0.660, 0.703, 0.735, 0.780, 0.829, 0.866, 0.901, 0.948, 1];
+  // [progresso, ano]: volta ao primeiro anel, depois corre entre as frases e quase para nelas
+  const TEMPO = [[0, 2026], [0.03, 2026], [0.17, 2006], [0.25, 2006.6], [0.36, 2011], [0.47, 2012.4], [0.57, 2018], [0.68, 2019.4], [0.79, 2026], [1, 2026]];
+  const contorno = function (a) { return 1 + 0.060 * Math.cos(a - 0.6) + 0.034 * Math.cos(2 * a + 1.1) + 0.017 * Math.cos(3 * a - 0.4) + 0.010 * Math.cos(5 * a + 2) + 0.006 * Math.cos(9 * a); };
+  function anoEm(p) {
+    for (let i = 1; i < TEMPO.length; i++) if (p <= TEMPO[i][0]) return entre(TEMPO[i - 1][1], TEMPO[i][1], trecho(p, TEMPO[i - 1][0], TEMPO[i][0]));
+    return 2026;
+  }
+
+  function initCena() {
+    const cena = $('cena'), palco = $('palco'), topo = $('topo-barra'), tela = $('tela'), g = tela.getContext('2d');
+    const anima = !parado && !!g;
+    document.documentElement.classList.toggle('motion', anima);
+    const im = { casca: $('i-casca'), madeira: $('i-madeira'), simbolo: $('i-simbolo'), miolo: new Image() };
+    const e = { abre: $('abre'), d0: $('d0'), d1: $('d1'), d2: $('d2'), fecho: $('fecho'), ano: $('ano'), n: $('ano-n'), t: $('ano-t') };
+    let W = 0, H = 0, dpr = 1, largo = true, visto = 0, correndo = false, fim = 1, rotulo = '', yAno = 0;
+    const pts = []; for (let i = 0; i <= 200; i++) { const a = i / 200 * Math.PI * 2, r = contorno(a); pts.push([Math.cos(a) * r, -Math.sin(a) * r]); }
+
+    function medir() {
+      W = palco.clientWidth; H = palco.clientHeight; largo = W >= 820; dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (anima) { tela.width = Math.round(W * dpr); tela.height = Math.round(H * dpr); }
+      if (!largo) { yAno = e.abre.offsetTop + e.abre.offsetHeight + 12; palco.style.setProperty('--ano-y', yAno + 'px'); }
+      fim = Math.max(1, cena.offsetHeight - H);
     }
-  };
+    function mostra(el, a, y) { el.style.opacity = a.toFixed(3); el.style.visibility = a < 0.01 ? 'hidden' : 'visible'; el.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)'; }
+    function frase(el, p, a, b, c, d) { const i = suave(trecho(p, a, b)), o = trecho(p, c, d); mostra(el, i * (1 - o), (1 - i) * 28 - o * 24); }
+    function poe(I, meia) { if (I.complete && I.naturalWidth) g.drawImage(I, -meia, -meia, meia * 2, meia * 2); }
+    function caminho(r) { g.beginPath(); for (let i = 0; i < pts.length; i++) g.lineTo(pts[i][0] * r, pts[i][1] * r); g.closePath(); }
 
-  function buildWaUrl(message) {
-    return (
-      'https://wa.me/' +
-      CEONCO_CONFIG.whatsappNumber +
-      '?text=' +
-      encodeURIComponent(message)
-    );
-  }
-
-  /* ========================================================================
-     2. Links Diretos de Atendimento (WhatsApp pré-preenchido)
-     ======================================================================== */
-  function initWhatsAppLinks() {
-    var links = document.querySelectorAll('[data-wa-link]');
-    links.forEach(function (link) {
-      var ctx = link.getAttribute('data-wa-context') || 'geral';
-      var msg = CEONCO_CONFIG.messages[ctx] || CEONCO_CONFIG.messages.geral;
-      link.setAttribute('href', buildWaUrl(msg));
-    });
-  }
-
-  /* ========================================================================
-     3. Menu Mobile Acessível
-     ======================================================================== */
-  function initMobileMenu() {
-    var toggle = document.getElementById('menu-toggle');
-    var drawer = document.getElementById('mobile-drawer');
-    if (!toggle || !drawer) return;
-
-    function setOpen(open) {
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.setAttribute(
-        'aria-label',
-        open ? 'Fechar menu de navegação' : 'Abrir menu de navegação'
-      );
-      if (open) {
-        drawer.removeAttribute('hidden');
-      } else {
-        drawer.setAttribute('hidden', '');
+    function tronco(p, ano) {
+      const k = 2 + (ano - 2006) * 0.9, i = Math.min(19, Math.floor(k)), T = entre(ANEIS[i], ANEIS[i + 1], k - i);
+      const f = (T - 0.142) / 0.858, final = trecho(p, 0.77, 0.78);
+      // enquadramento: a câmera se afasta enquanto o tronco cresce
+      let R, x, y;
+      if (largo) { const m = Math.min(H * 0.425, W * 0.265); R = entre(m * 0.27, m, Math.sqrt(f)); x = W * 0.76; y = H * 0.53; }
+      else { const topoT = yAno + 70, livre = H - topoT, m = Math.max(W * 0.36, Math.min(W * 0.43, livre * 0.46)), M = entre(m, Math.min(W * 0.44, H * 0.30), suave(trecho(p, 0.82, 0.93))); R = entre(M * 0.30, M, Math.sqrt(f)); x = W * 0.5; y = entre(topoT + Math.max(m * 1.10, livre * 0.47), H * 0.60, suave(trecho(p, 0.82, 0.93))); }
+      const z = R / T;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+      g.translate(x, y);
+      g.save(); caminho(R * 1.003); g.clip();
+      poe(im.madeira, 1.16 * z);
+      if (T < 0.86) { g.globalAlpha = 1 - trecho(T, 0.6, 0.86); poe(im.miolo, 0.38 * z); }
+      g.globalAlpha = 1; g.restore();
+      poe(im.casca, 1.42 * R);
+      if (final > 0) {
+        // o último anel fecha em volta do símbolo
+        const n = Math.max(2, Math.round(pts.length * suave(trecho(p, 0.77, 0.87))));
+        g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); for (let j = 0; j < n; j++) { const q = pts[(j + 50) % 200]; g.lineTo(q[0] * R * 0.982, q[1] * R * 0.982); }
+        g.strokeStyle = 'rgba(46,26,12,.55)'; g.lineWidth = R * 0.030; g.stroke(); g.strokeStyle = '#17745f'; g.lineWidth = R * 0.021; g.stroke();
+        const s = suave(trecho(p, 0.80, 0.89));
+        if (s > 0) { g.globalAlpha = s; poe(im.simbolo, 1.16 * R); g.globalAlpha = 1; }
       }
     }
-
-    toggle.addEventListener('click', function () {
-      var isExpanded = toggle.getAttribute('aria-expanded') === 'true';
-      setOpen(!isExpanded);
-    });
-
-    drawer.querySelectorAll('a').forEach(function (anchor) {
-      anchor.addEventListener('click', function () {
-        setOpen(false);
-      });
-    });
-
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-        setOpen(false);
-        toggle.focus();
-      }
-    });
-  }
-
-  /* ========================================================================
-     4. Interação Assinatura: Guia do Paciente & Familiar (3 Abas Claras)
-     ======================================================================== */
-  function initGuideTabs() {
-    var tabs = Array.prototype.slice.call(
-      document.querySelectorAll('[data-guide-tab]')
-    );
-    var panels = Array.prototype.slice.call(
-      document.querySelectorAll('[data-guide-panel]')
-    );
-    if (!tabs.length || !panels.length) return;
-
-    function activateTab(tab, moveFocus) {
-      var targetId = tab.getAttribute('data-guide-tab');
-
-      tabs.forEach(function (item) {
-        var isActive = item === tab;
-        item.classList.toggle('is-active', isActive);
-        item.setAttribute('aria-selected', isActive ? 'true' : 'false');
-        item.setAttribute('tabindex', isActive ? '0' : '-1');
-      });
-
-      panels.forEach(function (panel) {
-        var isMatch = panel.getAttribute('data-guide-panel') === targetId;
-        panel.classList.toggle('is-active', isMatch);
-        if (isMatch) {
-          panel.removeAttribute('hidden');
-        } else {
-          panel.setAttribute('hidden', '');
-        }
-      });
-
-      if (moveFocus) {
-        tab.focus();
-      }
+    function desenha(p) {
+      const ano = anoEm(p); tronco(p, ano);
+      const s = String(Math.floor(ano + 0.02));
+      if (s !== rotulo) { rotulo = s; e.n.textContent = s; const q = Math.min(20, Math.max(1, +s - 2006)); e.t.textContent = q === 1 ? 'primeiro anel' : q === 20 ? 'vinte anéis' : q + ' anéis'; }
+      const o = trecho(p, 0.03, 0.09); mostra(e.abre, 1 - o, -o * 30);
+      frase(e.d0, p, 0.13, 0.18, 0.25, 0.29);
+      frase(e.d1, p, 0.32, 0.37, 0.47, 0.51);
+      frase(e.d2, p, 0.54, 0.59, 0.68, 0.73);
+      mostra(e.ano, 1 - trecho(p, 0.79, 0.82), 0);
+      const f = suave(trecho(p, 0.82, 0.91)); mostra(e.fecho, f, (1 - f) * 28);
     }
-
-    tabs.forEach(function (tab, index) {
-      tab.addEventListener('click', function () {
-        activateTab(tab, false);
-      });
-
-      tab.addEventListener('keydown', function (event) {
-        var nextIndex = null;
-        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-          nextIndex = (index + 1) % tabs.length;
-        } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-          nextIndex = (index - 1 + tabs.length) % tabs.length;
-        } else if (event.key === 'Home') {
-          nextIndex = 0;
-        } else if (event.key === 'End') {
-          nextIndex = tabs.length - 1;
-        }
-
-        if (nextIndex !== null) {
-          event.preventDefault();
-          activateTab(tabs[nextIndex], true);
-        }
-      });
-    });
-  }
-
-  /* ========================================================================
-     5. Checklist Interativo da 1ª Consulta (Aba 1)
-     ======================================================================== */
-  function initConsultationChecklist() {
-    var inputs = Array.prototype.slice.call(
-      document.querySelectorAll('[data-check-item]')
-    );
-    var countEl = document.getElementById('checklist-count');
-    var barEl = document.getElementById('checklist-bar');
-    var fillEl = document.getElementById('checklist-fill');
-    if (!inputs.length || !countEl || !barEl || !fillEl) return;
-
-    function updateProgress() {
-      var total = inputs.length;
-      var checked = 0;
-
-      inputs.forEach(function (input) {
-        var label = input.closest('.checklist-item');
-        if (input.checked) {
-          checked += 1;
-        }
-        if (label) {
-          label.classList.toggle('is-checked', input.checked);
-        }
-      });
-
-      var pct = Math.round((checked / total) * 100);
-      fillEl.style.width = pct + '%';
-      barEl.setAttribute('aria-valuenow', String(checked));
-
-      if (checked === total) {
-        countEl.textContent = 'Tudo pronto! ' + checked + ' de ' + total + ' itens separados';
-      } else if (checked === 1) {
-        countEl.textContent = '1 de ' + total + ' item separado';
-      } else {
-        countEl.textContent = checked + ' de ' + total + ' itens separados';
-      }
+    function alvo() { return limitar(-cena.getBoundingClientRect().top / fim); }
+    function passo() {
+      const t = alvo(), dentro = cena.getBoundingClientRect().bottom > 0;
+      visto += (t - visto) * 0.15; if (Math.abs(t - visto) < 0.0004) visto = t;
+      if (anima && dentro) desenha(visto);
+      topo.classList.toggle('solto', cena.getBoundingClientRect().bottom < window.innerHeight - 40);
+      if (visto !== t && anima && dentro) window.requestAnimationFrame(passo); else { visto = t; correndo = false; }
     }
-
-    inputs.forEach(function (input) {
-      input.addEventListener('change', updateProgress);
-    });
-
-    updateProgress();
-  }
-
-  /* ========================================================================
-     6. Acordeão de Dúvidas Frequentes para Familiares (Aba 3)
-     ======================================================================== */
-  function initFaqAccordion() {
-    var container = document.querySelector('[data-accordion]');
-    if (!container) return;
-
-    var triggers = Array.prototype.slice.call(
-      container.querySelectorAll('.faq-trigger')
-    );
-
-    triggers.forEach(function (trigger) {
-      trigger.addEventListener('click', function () {
-        var item = trigger.closest('.faq-item');
-        var panelId = trigger.getAttribute('aria-controls');
-        var panel = panelId ? document.getElementById(panelId) : null;
-        if (!item || !panel) return;
-
-        var isOpen = trigger.getAttribute('aria-expanded') === 'true';
-
-        // Fecha os demais para manter a leitura serena e organizada
-        triggers.forEach(function (other) {
-          if (other !== trigger) {
-            var otherItem = other.closest('.faq-item');
-            var otherPanelId = other.getAttribute('aria-controls');
-            var otherPanel = otherPanelId ? document.getElementById(otherPanelId) : null;
-            other.setAttribute('aria-expanded', 'false');
-            if (otherItem) otherItem.classList.remove('is-open');
-            if (otherPanel) otherPanel.setAttribute('hidden', '');
-          }
-        });
-
-        trigger.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
-        item.classList.toggle('is-open', !isOpen);
-        if (isOpen) {
-          panel.setAttribute('hidden', '');
-        } else {
-          panel.removeAttribute('hidden');
-        }
-      });
-    });
-  }
-
-  /* ========================================================================
-     7. Formulário Rápido de Acolhimento -> Atendimento WhatsApp
-     ======================================================================== */
-  function initIntakeForm() {
-    var form = document.getElementById('intake-form');
-    var feedback = document.getElementById('form-feedback');
-    if (!form || !feedback) return;
-
-    form.addEventListener('submit', function (event) {
-      event.preventDefault();
-
-      var nomeInput = form.querySelector('#nome-contato');
-      var perfilInput = form.querySelector('#perfil-contato');
-      var assuntoInput = form.querySelector('#assunto-contato');
-      var msgInput = form.querySelector('#mensagem-contato');
-
-      var nome = nomeInput ? nomeInput.value.trim() : '';
-      var perfil = perfilInput ? perfilInput.value : 'Paciente';
-      var assunto = assuntoInput ? assuntoInput.value : 'Agendamento de 1ª consulta';
-      var observacao = msgInput ? msgInput.value.trim() : '';
-
-      if (nome.length < 2) {
-        feedback.classList.remove('is-ok');
-        feedback.textContent = 'Por favor, informe seu nome para iniciarmos o atendimento.';
-        if (nomeInput) nomeInput.focus();
-        return;
-      }
-
-      var lines = [
-        'Olá, equipe do CEONCO Colatina!',
-        'Meu nome é ' + nome + ' (' + perfil + ').',
-        'Assunto: ' + assunto + '.'
-      ];
-
-      if (observacao) {
-        lines.push('Observação: ' + observacao);
-      }
-
-      var url = buildWaUrl(lines.join('\n'));
-
-      feedback.classList.add('is-ok');
-      feedback.textContent = 'Abrindo o atendimento acolhedor do CEONCO...';
-
-      window.open(url, '_blank', 'noopener,noreferrer');
-    });
-  }
-
-  /* ========================================================================
-     8. Reveal Suave (respeitando prefers-reduced-motion)
-     ======================================================================== */
-  function initReveal() {
-    var items = Array.prototype.slice.call(
-      document.querySelectorAll('[data-reveal]')
-    );
-    if (!items.length) return;
-
-    var reduceMotion =
-      window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (reduceMotion || !('IntersectionObserver' in window)) {
-      items.forEach(function (el) {
-        el.classList.add('is-visible');
-      });
-      return;
+    function acorda() { if (!correndo) { correndo = true; window.requestAnimationFrame(passo); } }
+    function refaz() { medir(); if (anima) desenha(visto); acorda(); }
+    if (anima) {
+      Object.keys(im).forEach(function (k) { im[k].addEventListener('load', function () { desenha(visto); }); });
+      im.miolo.src = 'assets/miolo.webp';
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(refaz);
     }
-
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
-    );
-
-    items.forEach(function (el) {
-      observer.observe(el);
-    });
+    medir(); visto = alvo(); if (anima) desenha(visto); acorda();
+    window.addEventListener('scroll', acorda, { passive: true });
+    window.addEventListener('resize', refaz);
   }
 
-  /* ========================================================================
-     9. Barra Sticky Mobile após rolar o Hero
-     ======================================================================== */
-  function initMobileStickyBar() {
-    var bar = document.getElementById('mobile-sticky-bar');
-    if (!bar) return;
+  /* ===== 2. Menu ===== */
+  function initMenu() {
+    const b = $('menu-botao'), g = $('menu-celular');
+    function abrir(v) { b.setAttribute('aria-expanded', String(v)); b.setAttribute('aria-label', v ? 'Fechar menu' : 'Abrir menu'); g.hidden = !v; }
+    b.addEventListener('click', function () { abrir(g.hidden); });
+    g.addEventListener('click', function (ev) { if (ev.target.closest('a')) abrir(false); });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !g.hidden) { abrir(false); b.focus(); } });
+    document.addEventListener('click', function (ev) { if (!g.hidden && !ev.target.closest('#topo-barra')) abrir(false); });
+  }
 
-    function updateBar() {
-      var shouldShow = window.scrollY > 240;
-      bar.classList.toggle('is-visible', shouldShow);
+  /* ===== 3. A folha de perguntas (fica só no aparelho) ===== */
+  function initFolha() {
+    const P = ['Qual é o próximo passo?', 'Para quem eu ligo se tiver uma dúvida em casa?', 'Posso vir com alguém?', 'Quanto tempo demora cada visita?', 'O que muda na minha rotina?', 'Quais exames preciso trazer?', 'Meus remédios de sempre continuam?', 'Pode me explicar de novo, com calma?'];
+    const cx = $('opcoes'), lista = $('lista'), nota = $('folha-n'), campo = $('minha'), padrao = nota.textContent; let itens = P.slice(0, 3);
+    function mostra(nova) {
+      lista.textContent = '';
+      itens.forEach(function (t) {
+        const li = document.createElement('li'); li.textContent = t; lista.appendChild(li);
+        if (t === nova && !parado && li.animate) li.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 900, easing: 'ease-out' });
+      });
+      if (!itens.length) { const li = document.createElement('li'); li.textContent = 'Escolha a primeira pergunta.'; lista.appendChild(li); }
+      nota.textContent = padrao;
     }
-
-    window.addEventListener('scroll', updateBar, { passive: true });
-    updateBar();
+    P.forEach(function (t, i) {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.setAttribute('aria-pressed', String(i < 3));
+      b.addEventListener('click', function () { const tem = itens.indexOf(t); if (tem >= 0) itens.splice(tem, 1); else itens.push(t); b.setAttribute('aria-pressed', String(tem < 0)); mostra(tem < 0 ? t : ''); });
+      cx.appendChild(b);
+    });
+    $('propria').addEventListener('submit', function (ev) { ev.preventDefault(); const t = campo.value.trim(); if (!t) { campo.focus(); return; } if (itens.indexOf(t) < 0) itens.push(t); campo.value = ''; mostra(t); });
+    $('copiar').addEventListener('click', function () {
+      const t = 'Para a minha consulta\n' + itens.map(function (x) { return '• ' + x; }).join('\n');
+      const falhou = function () { nota.textContent = 'Não deu para copiar neste aparelho. Use Imprimir ou tire uma foto da folha.'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { nota.textContent = 'Copiada. Cole nas suas anotações.'; }, falhou); else falhou();
+    });
+    $('imprimir').addEventListener('click', function () { window.print(); });
   }
 
-  /* Inicialização */
-  initWhatsAppLinks();
-  initMobileMenu();
-  initGuideTabs();
-  initConsultationChecklist();
-  initFaqAccordion();
-  initIntakeForm();
-  initReveal();
-  initMobileStickyBar();
+  /* ===== 4. A frase que vira mensagem ===== */
+  function initFrase() {
+    const f = $('form'), nome = $('nome'), a = $('enviar'), b = $('bilhete');
+    const QUE = { marcar: 'gostaria de marcar uma consulta', convenio: 'gostaria de saber sobre o atendimento por convênio', remarcar: 'preciso mudar um horário', chegar: 'gostaria de saber como chegar' };
+    const QUEM = { mim: ' para mim', familia: ' para alguém da minha família', amigo: ' para outra pessoa' };
+    const HORA = { quando: '', manha: ' Prefiro resposta de manhã.', tarde: ' Prefiro resposta à tarde.' };
+    function monta() {
+      const n = nome.value.trim().replace(/\s+/g, ' '), que = f.elements.que.value, q = que === 'marcar' ? QUEM[f.elements.quem.value] : '';
+      $('para').hidden = que !== 'marcar';
+      const t = 'Olá! ' + (n ? 'Meu nome é ' + n + '. ' : '') + 'Vi o site do CEONCO e ' + QUE[que] + q + '.' + HORA[f.elements.hora.value];
+      b.textContent = t; a.href = 'https://wa.me/' + FONE + '?text=' + encodeURIComponent(t);
+    }
+    f.addEventListener('input', monta); f.addEventListener('change', monta);
+    f.addEventListener('submit', function (ev) { ev.preventDefault(); a.click(); });
+    monta();
+  }
+
+  document.addEventListener('DOMContentLoaded', function () { initCena(); initMenu(); initFolha(); initFrase(); });
 })();
