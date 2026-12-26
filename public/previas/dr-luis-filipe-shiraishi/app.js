@@ -1,131 +1,70 @@
-(function () {
-  'use strict';
-  const ZAP = 'https://wa.me/5527999960717?text=';
-  const $ = function (id) { return document.getElementById(id); };
-  const lim = function (v) { return Math.max(0, Math.min(1, v)); };
-  const trecho = function (v, a, b) { return lim((v - a) / (b - a)); };
-  const mix = function (a, b, t) { return a + (b - a) * t; };
-  const suave = function (t) { return t * t * (3 - 2 * t); };
-  const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], raiz = document.documentElement;
+  const lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), tr = (p, a, b) => { const t = lim((p - a) / (b - a)); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t, cai = (p, a, b) => { const t = lim((p - a) / (b - a)); return 1 - (1 - (1 - t) ** 3); };
+  const zap = (t) => 'https://wa.me/5527999960717?text=' + encodeURIComponent(t);
 
-  /* ===== Cena: a pedra branca desce no lugar vazio e a areia se penteia em anéis ===== */
-  // medidas do desenho, em fração da imagem do jardim (vêm da câmera usada no render)
-  const GEO = {
-    largo: { x: .46, y: .15, w: .41, h: .44, cx: .6643, cy: .3496, ex: .6650, ey: .3704, rx: .059, ry: .049, Rx: .186, Ry: .194, W: 2000, H: 1250, alto: .15 },
-    cel: { x: 0, y: .25, w: 1, h: .53, cx: .4959, cy: .4908, ex: .4960, ey: .5172, rx: .2, ry: .058, Rx: .63, Ry: .243, W: 860, H: 1600, alto: .085 }
-  };
-  function cena() {
-    const sec = $('cena'), palco = sec.firstElementChild, cv = $('aneis'), ctx = cv.getContext('2d'), pedra = $('pedra'), sombra = $('sombra');
-    const abre = $('abre'), nome = $('nome'), assina = $('assina'), mapa = document.createElement('canvas'), m = mapa.getContext('2d');
-    const img = $('remendo').querySelector('img');
-    let g, H, JH, sobe, visto = 0, vivo = false, feito = -1, pronto = false;
-    function medir() {
-      g = innerWidth > 820 ? GEO.largo : GEO.cel; H = palco.clientHeight; JH = $('jardim').offsetHeight;
-      // a pedra flutua o quanto couber acima do vão, sem encostar no topo
-      sobe = Math.max(30, Math.min(g.alto * JH, $('jardim').getBoundingClientRect().top - palco.getBoundingClientRect().top + pedra.offsetTop - 2));
-      const q = innerWidth > 820 ? 1 : .9; cv.width = Math.round(g.W * g.w * q); cv.height = Math.round(g.H * g.h * q); mapa.width = Math.round(cv.width / 3); mapa.height = Math.round(cv.height / 3); feito = -1;
-    }
-    // Cinco voltas de ancinho; cada uma varre o anel seguinte, com a borda macia.
-    const VOLTAS = 5, DE = [-2.2, .9, -.6, 2.4, -1.5];
-    function aneis(nucleo, giro) {
-      const chave = nucleo + giro * 10; if (chave === feito) return; feito = chave;
-      ctx.clearRect(0, 0, cv.width, cv.height); if (nucleo <= 0 || !pronto) return;
-      const w = mapa.width, h = mapa.height; m.setTransform(1, 0, 0, 1, 0, 0); m.clearRect(0, 0, w, h);
-      const px = function (v) { return (v - g.x) / g.w * w; }, py = function (v) { return (v - g.y) / g.h * h; };
-      const rx0 = g.rx / g.w * w, ry0 = g.ry / g.h * h, Rx = g.Rx / g.w * w, Ry = g.Ry / g.h * h;
-      const elipse = function (k) { const cx = px(mix(g.cx, g.ex, k)), cy = py(mix(g.cy, g.ey, k)); return [cx, cy, mix(rx0, Rx, k), mix(ry0, Ry, k)]; };
-      for (let i = 0; i < VOLTAS; i++) {
-        const t = trecho(giro, i * .16, i * .16 + .36); if (t <= 0) break;
-        const a = elipse(i / VOLTAS - (i ? .012 : .3)), b = elipse((i + 1) / VOLTAS + .012), sentido = i % 2 ? -1 : 1;
-        m.save(); m.beginPath(); m.ellipse(b[0], b[1], b[2], b[3], 0, 0, 7); if (i) m.ellipse(a[0], a[1], a[2], a[3], 0, 0, 7, true); m.clip('evenodd');
-        m.translate(b[0], b[1]); m.scale(sentido, b[3] / b[2]);
-        if (t >= 1 || !m.createConicGradient) { m.globalAlpha = t >= 1 ? 1 : t; m.fillStyle = '#000'; }
-        else { const f = m.createConicGradient(DE[i], 0, 0), e = t * 1.06; f.addColorStop(0, '#000'); f.addColorStop(lim(e - .06), '#000'); f.addColorStop(lim(e), 'rgba(0,0,0,0)'); if (e < 1) f.addColorStop(1, 'rgba(0,0,0,0)'); m.fillStyle = f; }
-        m.fillRect(-w * 2, -w * 2, w * 4, w * 4); m.restore();
-      }
-      // a pedra e a sombra dela chegam primeiro
-      const c = [px(g.cx + g.rx * .42), py(g.cy + g.ry * .1)]; m.save(); m.translate(c[0], c[1]); m.scale(1, ry0 / rx0 * 1.15); const f = m.createRadialGradient(0, 0, rx0 * 1.1, 0, 0, rx0 * 1.95); f.addColorStop(0, 'rgba(0,0,0,' + nucleo + ')'); f.addColorStop(1, 'rgba(0,0,0,0)'); m.fillStyle = f; m.fillRect(-w * 2, -w * 2, w * 4, w * 4); m.restore();
-      ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(mapa, 0, 0, cv.width, cv.height); ctx.globalCompositeOperation = 'source-in'; ctx.drawImage(img, 0, 0, cv.width, cv.height); ctx.globalCompositeOperation = 'source-over';
-    }
-    function mostra(el, a, y, centro) { el.style.opacity = a.toFixed(3); el.style.visibility = a < .01 ? 'hidden' : 'visible'; el.style.transform = 'translate3d(0,' + (centro ? 'calc(-50% + ' + y.toFixed(1) + 'px)' : y.toFixed(1) + 'px') + ',0)'; }
-    function pinta(p) {
-      const largo = innerWidth > 820, d = trecho(p, .02, .5), cai = d * d * (3 - 2 * d), alto = 1 - cai;
-      pedra.style.transform = 'translate3d(0,' + (-alto * sobe).toFixed(1) + 'px,0) rotate(' + (-alto * 7).toFixed(2) + 'deg) scale(' + (1 + alto * .24).toFixed(4) + ')';
-      const chao = trecho(cai, .82, 1);
-      sombra.style.transform = 'translate3d(' + (alto * 16).toFixed(1) + '%,' + (alto * 26).toFixed(1) + '%,0) scale(' + (1.02 + alto * .42).toFixed(3) + ')'; sombra.style.opacity = (mix(1, .42, Math.sqrt(alto)) * (1 - chao)).toFixed(3);
-      aneis(chao, trecho(p, .5, .84));
-      const sai = trecho(p, .06, .16); mostra(abre, 1 - sai, -sai * 34, largo);
-      const k = suave(trecho(p, .2, .29)), kf = trecho(p, .56, .63); mostra(nome, k * (1 - kf), (1 - k) * 34 - kf * 26, largo);
-      const a = suave(trecho(p, .78, .89)); mostra(assina, a, (1 - a) * 34);
-    }
-    const alvo = function () { return lim((parseFloat(getComputedStyle(palco).top) - sec.getBoundingClientRect().top) / Math.max(1, sec.offsetHeight - H)); };
-    function quadro() { const t = alvo(); visto += (t - visto) * .2; if (Math.abs(t - visto) < .0005) visto = t; pinta(visto); if (visto !== t) requestAnimationFrame(quadro); else vivo = false; }
-    function acorda() { if (!vivo) { vivo = true; requestAnimationFrame(quadro); } }
-    medir(); visto = alvo(); pinta(visto);
-    const carrega = function () { const i = new Image(); i.src = img.currentSrc || img.src; i.decode().catch(function () {}).then(function () { pronto = true; feito = -1; acorda(); }); };
-    if (document.readyState === 'complete') carrega(); else addEventListener('load', carrega);
-    addEventListener('scroll', acorda, { passive: true });
-    let L = innerWidth, A = innerHeight; addEventListener('resize', function () { if (innerWidth === L && Math.abs(innerHeight - A) < 120) return; const troca = (L > 820) !== (innerWidth > 820); L = innerWidth; A = innerHeight; medir(); if (troca) carrega(); acorda(); });
+  /* ---------- Mapa dos dentes: a mensagem se escreve ---------- */
+  const dentes = $$('.d'), form = $('#form');
+  const conta = (n) => (n === 1 ? 'um dente' : n === 2 ? 'dois dentes' : n === 3 ? 'três dentes' : `${n} dentes`);
+  function escreve() {
+    const f = dentes.filter((d) => d.getAttribute('aria-checked') === 'true'), c = f.filter((d) => d.dataset.l === 'c').length, b = f.length - c, mais = $$('[name=mais]:checked', form).map((i) => i.value), nome = $('#nome').value.trim();
+    let t = `Olá! ${nome ? `Meu nome é ${nome}. ` : ''}Vi o site do Dr. Luís Filipe Shiraishi e gostaria de agendar uma avaliação.`;
+    if (f.length) t += f.length === 28 ? ' Estou sem dentes em cima e embaixo.' : c === 14 && !b ? ' Estou sem os dentes de cima.' : b === 14 && !c ? ' Estou sem os dentes de baixo.' : c && b ? ` ${f.length === 1 ? 'Falta' : 'Faltam'} ${conta(f.length)}: ${c} em cima e ${b} embaixo.` : ` ${f.length === 1 ? 'Falta' : 'Faltam'} ${conta(f.length)} ${c ? 'em cima' : 'embaixo'}${f.length === 1 ? (f[0].dataset.z === 'frente' ? ', na frente' : ', mais ao fundo') : ''}.`;
+    if (mais.includes('dentadura')) t += ' Uso dentadura e quero saber se dá para trocar.'; if (mais.includes('clarear')) t += ' Quero saber sobre clareamento.'; if (mais.includes('medo')) t += ' Tenho medo de dentista e prefiro ir com calma.';
+    $('#texto').textContent = t; $('#enviar').href = zap(t);
   }
+  const troca = (d) => { d.setAttribute('aria-checked', d.getAttribute('aria-checked') !== 'true'); escreve(); };
+  dentes.forEach((d) => { d.addEventListener('click', () => troca(d)); d.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); troca(d); } }); });
+  form.addEventListener('input', escreve); form.addEventListener('submit', (e) => { e.preventDefault(); $('#enviar').click(); }); escreve();
 
-  /* ===== Areia que se risca: arrastar passa o ancinho, tocar faz anéis ===== */
-  const grao = new Image(); grao.src = './assets/areia.webp';
-  function areia(cv, larguraDente, dentes, achata, mascara) {
-    const ctx = cv.getContext('2d'); let e = 1, ult = null, inicio = null, andou = 0, padrao = null;
-    function medir() { const r = cv.getBoundingClientRect(); const w = Math.round(cv.offsetWidth || r.width), h = Math.round(cv.offsetHeight || r.height); e = Math.min(1.5, devicePixelRatio || 1); cv.width = w * e; cv.height = h * e; ctx.setTransform(e, 0, 0, e, 0, 0); }
-    function liso(fn) { if (!padrao && grao.complete && grao.naturalWidth) { padrao = ctx.createPattern(grao, 'repeat'); } ctx.save(); ctx.globalAlpha = .82; fn(padrao || '#e0dcd4'); ctx.restore(); }
-    // cada dente deixa um lado na sombra e outro na luz
-    function sulco(desenha) {
-      ctx.lineCap = 'butt'; ctx.lineJoin = 'round';
-      [[.9, 1.1, 'rgba(92,80,62,.34)', larguraDente * .5], [-.9, -1.1, 'rgba(255,253,248,.85)', larguraDente * .34], [0, 0, 'rgba(120,108,88,.16)', larguraDente * .42]].forEach(function (c) { ctx.save(); ctx.translate(c[0], c[1]); ctx.strokeStyle = c[2]; ctx.lineWidth = c[3]; desenha(); ctx.restore(); });
-    }
-    // na foto do jardim, o risco fica só na areia: as pedras são recortadas pela máscara
-    function recorta() { const i = mascara && mascara(); if (!i || !i.naturalWidth) return; ctx.save(); ctx.globalCompositeOperation = 'destination-in'; ctx.drawImage(i, 0, 0, cv.offsetWidth, cv.offsetHeight); ctx.restore(); }
-    function passo(a, b) {
-      const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, n = { x: -dy / d, y: dx / d }, na = a.n || n, L = larguraDente * dentes;
-      liso(function (p) { ctx.fillStyle = p; ctx.beginPath(); ctx.moveTo(a.x + na.x * L / 2, a.y + na.y * L / 2 * achata); ctx.lineTo(b.x + n.x * L / 2, b.y + n.y * L / 2 * achata); ctx.lineTo(b.x - n.x * L / 2, b.y - n.y * L / 2 * achata); ctx.lineTo(a.x - na.x * L / 2, a.y - na.y * L / 2 * achata); ctx.fill(); });
-      sulco(function () { ctx.beginPath(); for (let i = 0; i < dentes; i++) { const o = (i - (dentes - 1) / 2) * larguraDente; ctx.moveTo(a.x + na.x * o, a.y + na.y * o * achata); ctx.lineTo(b.x + n.x * o, b.y + n.y * o * achata); } ctx.stroke(); });
-      b.n = n; recorta();
-    }
-    function aneis(x, y, k) {
-      k = k || 5; const R = larguraDente * (k + .5); liso(function (p) { ctx.fillStyle = p; ctx.beginPath(); ctx.ellipse(x, y, R, R * achata, 0, 0, 7); ctx.fill(); });
-      sulco(function () { ctx.beginPath(); for (let i = 1; i <= k; i++) { ctx.moveTo(x + i * larguraDente, y); ctx.ellipse(x, y, i * larguraDente, i * larguraDente * achata, 0, 0, Math.PI * 2); } ctx.stroke(); }); recorta();
-    }
-    const ponto = function (ev) { const r = cv.getBoundingClientRect(); return { x: (ev.clientX - r.left) * (cv.offsetWidth / r.width), y: (ev.clientY - r.top) * (cv.offsetHeight / r.height) }; };
-    cv.addEventListener('pointerdown', function (ev) { ult = inicio = ponto(ev); andou = 0; if (cv.setPointerCapture) cv.setPointerCapture(ev.pointerId); });
-    cv.addEventListener('pointermove', function (ev) { if (!ult) return; const p = ponto(ev), d = Math.hypot(p.x - ult.x, p.y - ult.y); if (d < 7) return; andou += d; passo(ult, p); ult = p; });
-    cv.addEventListener('pointerup', function () { if (ult && andou < 8) aneis(inicio.x, inicio.y); ult = null; }); cv.addEventListener('pointercancel', function () { ult = null; });
-    medir();
-    return { medir: medir, passo: passo, aneis: aneis, limpa: function () { ctx.clearRect(0, 0, cv.offsetWidth, cv.offsetHeight); }, w: function () { return cv.offsetWidth; }, h: function () { return cv.offsetHeight; } };
-  }
-  function calma() {
-    const a = areia($('caixa'), 13, 7, 1);
-    // um primeiro desenho, para a areia já convidar
-    function convite() {
-      const w = a.w(), h = a.h(), largo = w > 820; let u = null; a.medir();
-      for (let i = 0; i <= 90; i++) { const t = i / 90, p = { x: mix(-60, w + 60, t), y: h * (largo ? .70 : .60) + Math.sin(t * 6.4 + .5) * h * (largo ? .13 : .07) }; if (u) a.passo(u, p); u = p; }
-      a.aneis(w * (largo ? .77 : .74), h * (largo ? .34 : .80), largo ? 11 : 6); if (largo) a.aneis(w * .9, h * .8, 6);
-    }
-    const pronto = function () { convite(); }; if (grao.complete) pronto(); else { grao.onload = pronto; grao.onerror = pronto; }
-    $('alisar').addEventListener('click', a.limpa);
-    let L = innerWidth; addEventListener('resize', function () { if (innerWidth !== L) { L = innerWidth; convite(); } });
-  }
+  /* ---------- Cabeçalho ---------- */
+  const topo = $('#topo'), cena = $('#cena'), palco = $('#palco');
+  const cab = () => topo.classList.toggle('solto', raiz.classList.contains('viva') ? cena.getBoundingClientRect().bottom < 70 : scrollY > 40);
+  addEventListener('scroll', cab, { passive: true }); cab();
+  if (!raiz.classList.contains('viva')) return;
 
-  function menu() {
-    const b = $('menu'), g = $('gaveta'), abre = function (v) { b.setAttribute('aria-expanded', v); b.setAttribute('aria-label', v ? 'Fechar menu' : 'Abrir menu'); g.hidden = !v; };
-    b.addEventListener('click', function () { abre(g.hidden); }); g.addEventListener('click', function (e) { if (e.target.closest('a')) abre(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !g.hidden) { abre(false); b.focus(); } });
-  }
-  function mensagem() {
-    const FIM = { implante: 'agendar uma avaliação para repor um dente', dentadura: 'agendar uma avaliação para saber se posso trocar a dentadura', clareamento: 'agendar uma avaliação para clareamento', avaliacao: 'agendar uma primeira avaliação' };
-    const f = $('form');
-    function escreve() {
-      const n = $('f-nome').value.trim(), t = $('f-turno').value, s = f.querySelector('[name=assunto]:checked').value;
-      const txt = 'Olá! ' + (n ? 'Sou ' + n + '. ' : '') + 'Vi o site do Dr. Luís Filipe Shiraishi e gostaria de ' + FIM[s] + '.' + (t ? ' Prefiro ir ' + t + '.' : '');
-      $('texto').textContent = txt; $('enviar').href = ZAP + encodeURIComponent(txt);
+  /* ---------- A cena ---------- */
+  const parar = () => { raiz.classList.remove('viva'); cab(); };
+  const tela = $('#tela'), passos = $$('.passo'), slider = $('#tom');
+  const HEX = { menta: '#BFE0D6', verde: '#0F6A5D', rosa: '#F6CFC6', noite: '#0B1F1D', gelo: '#E9F0F1' }, rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  // Quando cada texto entra e sai
+  const T = { abre: [-1, -0.5, 0.035, 0.065], implante: [0.125, 0.15, 0.235, 0.255], pilar: [0.262, 0.285, 0.36, 0.38], coroa: [0.387, 0.41, 0.485, 0.505], protese: [0.555, 0.58, 0.675, 0.695], camera: [0.735, 0.76, 0.86, 0.88], tom: [0.915, 0.94, 2, 3] };
+  // Câmera: momento, giro, altura, distância, ponto olhado, fundo
+  const K = [[0, 0.52, 0.56, 178, [0, -1, 13], 'menta'], [0.03, 0.52, 0.56, 178, [0, -1, 13], 'menta'], [0.125, 0.98, 0.3, 122, [22, 3, 16], 'verde'], [0.27, 1.06, 0.3, 122, [22, 4, 16], 'verde'], [0.39, 0.9, 0.34, 128, [22, 4, 16], 'verde'], [0.475, 0.74, 0.44, 150, [12, 1, 16], 'verde'], [0.565, 0.3, 0.42, 200, [0, 4, 14], 'rosa'], [0.68, -0.05, 0.46, 200, [0, 3, 14], 'rosa'], [0.755, -0.42, 0.72, 185, [0, -1, 13], 'noite'], [0.865, 0.2, 0.62, 185, [0, -1, 13], 'noite'], [0.935, 0.12, 0.26, 150, [2, 1, 22], 'gelo'], [1, 0.12, 0.26, 150, [2, 1, 22], 'gelo']];
+  const estreito = innerWidth < 861;
+  Arcada.criar(tela, './assets/arcada.dat', { nitidez: estreito ? 2 : 1.75, sombra: estreito ? 1024 : 1536 }).then((A) => {
+    if (!A) return parar();
+    let vivo = true; tela.addEventListener('webglcontextlost', (e) => { e.preventDefault(); vivo = false; parar(); });
+    let cx = {}; const medir = () => { const r = palco.getBoundingClientRect(); passos.forEach((p) => { const t = p.style.transform; p.style.transform = 'none'; const b = $('[data-alvo]', p).getBoundingClientRect(); cx[p.dataset.passo] = { x: (b.left - r.left) / r.width, y: (b.top - r.top) / r.height, w: b.width / r.width, h: b.height / r.height }; p.style.transform = t; }); };
+    medir(); new ResizeObserver(() => { medir(); acorda(); }).observe(palco); document.fonts?.ready.then(medir);
+    const gengiva = Arcada.linear('#F4B2AA');
+    let giro = 0, alvoGiro = 0, puxa = null; // a pessoa pode girar a arcada com o dedo
+    palco.addEventListener('pointerdown', (e) => { if (e.target.closest('a,input,label')) return; puxa = { x: e.clientX, g: alvoGiro }; tela.classList.add('puxa'); });
+    addEventListener('pointermove', (e) => { if (puxa) { alvoGiro = puxa.g - (e.clientX - puxa.x) / Math.min(innerWidth, 900) * 3.4; acorda(); } }); const solta = () => { puxa = null; tela.classList.remove('puxa'); }; addEventListener('pointerup', solta); addEventListener('pointercancel', solta);
+    slider.addEventListener('input', () => acorda());
+    const prog = () => lim(-cena.getBoundingClientRect().top / (cena.offsetHeight - palco.clientHeight));
+    let p = prog(), roda = false, antes = 0, n = 0, lento = 0, ultimo = p, tomV = 0.3;
+    const ordem = passos.map((x) => x.dataset.passo);
+    function quadro(agora) {
+      roda = false; if (!vivo) return; const r = cena.getBoundingClientRect(); if (r.bottom < 0 || document.hidden) return;
+      const dt = Math.min(50, agora - antes || 16); antes = agora; if (++n > 20 && n < 140) { if (dt > 30) lento++; if (n === 139 && lento > 55) { A.reduzir(); n = 20; lento = 0; } }
+      p += (prog() - p) * (1 - Math.exp(-dt / 95)); if (Math.abs(p - ultimo) > 0.0025 && !puxa) alvoGiro *= Math.exp(-dt / 260); ultimo = p; giro += (alvoGiro - giro) * (1 - Math.exp(-dt / 110));
+      let i = 0; while (i < K.length - 2 && p > K[i + 1][0]) i++; const a = K[i], b = K[i + 1], t = tr(p, a[0], b[0]), m = (k) => mix(a[k], b[k], t);
+      const c0 = rgb(HEX[a[5]]), c1 = rgb(HEX[b[5]]), cor = '#' + c0.map((v, k) => Math.round(mix(v, c1[k], t)).toString(16).padStart(2, '0')).join('');
+      palco.style.backgroundColor = cor; const fundo = Arcada.linear(cor), claro = (fundo[0] + fundo[1] + fundo[2]) / 3;
+      const s = {}; const D = 34;
+      if (p < 0.5) { s.vidro = tr(p, 0.085, 0.13) * (1 - tr(p, 0.455, 0.495)); if (p > 0.12) { s.implante = D * cai(p, 0.125, 0.215) + (p < 0.125 ? 99 : 0); s.furo = 2.35; } if (p > 0.26) s.pilar = D * cai(p, 0.262, 0.335); if (p > 0.385) s.coroa = (D + 4) * cai(p, 0.387, 0.462); if (p < 0.12) s.furo = 0; }
+      else { s.coroa = 0; s.inteiro = 1; s.sobe = 17 * tr(p, 0.52, 0.585) * (1 - tr(p, 0.635, 0.69)); s.corta = s.sobe > 0.02; }
+      const quer = p > 0.885 ? 0.96 - slider.value / 100 * 0.94 : 0.22; tomV += (quer - tomV) * (1 - Math.exp(-dt / 90));
+      const digital = tr(p, 0.7, 0.745) * (1 - tr(p, 0.872, 0.905)), scan = mix(-2.7, 2.7, lim((p - 0.75) / 0.105));
+      // Lugar na tela: segue o espaço reservado ao lado de cada texto
+      let j = 0; ordem.forEach((o, k) => { if (p >= T[o][0]) j = k; }); const oA = ordem[j], oB = ordem[Math.min(j + 1, ordem.length - 1)], q = oA === oB ? 0 : tr(p, T[oA][2], T[oB][1]), ca = cx[oA], cb = cx[oB], cxa = { x: mix(ca.x, cb.x, q), y: mix(ca.y, cb.y, q), w: mix(ca.w, cb.w, q), h: mix(ca.h, cb.h, q) };
+      A.desenhar({ yaw: m(1) + Math.sin(agora / 2300) * 0.06 + giro, pitch: m(2), dist: m(3), foco: a[4].map((v, k) => mix(v, b[4][k], t)), caixa: cxa, fundo, gengiva, tom: tomV, digital, scan, chao: 1, pecas: Arcada.pecas(A.dentes, s) });
+      passos.forEach((el) => { const [e0, e1, s0, s1] = T[el.dataset.passo], en = tr(p, e0, e1), sa = tr(p, s0, s1), o = en * (1 - sa); el.style.opacity = o; el.style.visibility = o < 0.01 ? 'hidden' : 'visible'; el.style.transform = `translate3d(0,${((1 - en) * 30 - sa * 30).toFixed(1)}px,0)`; el.classList.toggle('na-vez', o > 0.5); });
+      const esc = claro < 0.22; topo.classList.toggle('escuro', esc); topo.style.setProperty('--cor', esc ? '#fff' : '#07302A');
+      tela.classList.add('pronta'); acorda();
     }
-    f.addEventListener('input', escreve); f.addEventListener('submit', function (e) { e.preventDefault(); $('enviar').click(); }); escreve();
-  }
-  menu(); mensagem(); calma();
-  if (!parado) { cena(); const mk = [new Image(), new Image()]; mk[0].src = './assets/mascara.webp'; mk[1].src = './assets/mascara-m.webp'; const r = areia($('riscos'), 9, 5, .74, function () { return mk[innerWidth > 820 ? 0 : 1]; }); let L = innerWidth; addEventListener('resize', function () { if (innerWidth !== L) { L = innerWidth; r.medir(); } }); }
+    function acorda() { if (!roda && vivo) { roda = true; requestAnimationFrame(quadro); } }
+    addEventListener('scroll', acorda, { passive: true }); document.addEventListener('visibilitychange', acorda); acorda(); window.__cena = { A };
+  }).catch((e) => { console.warn(e); parar(); });
 })();
