@@ -1,373 +1,88 @@
-/* ==========================================================================
-   Lumina Implantes — Interações, Simulador de Reabilitação Oral & WhatsApp
-   Stack zero-build · Vanilla JS limpo · Acessível
-   ========================================================================== */
-
-(() => {
+(function () {
   'use strict';
+  const FONE = '5527997573334';
+  const parado = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = function (id) { return document.getElementById(id); };
+  const limitar = function (v) { return Math.max(0, Math.min(1, v)); };
+  const trecho = function (v, a, b) { return limitar((v - a) / (b - a)); };
+  const suave = function (t) { return t * t * (3 - 2 * t); };
 
-  /**
-   * Configuração centralizada para troca rápida de telefone/WhatsApp.
-   */
-  const CLINIC_CONFIG = {
-    clinicName: 'Lumina Implantes',
-    formerName: 'antiga RedeOrto',
-    address: 'Rua Dom Pedro II, 93 — Parque Residencial Laranjeiras, Serra - ES',
-    whatsappNumber: '552730791010',
-    whatsappDisplay: '(27) 3079-1010',
-  };
-
-  /**
-   * Mensagens contextuais padrão dos botões de WhatsApp da página.
-   */
-  const WA_PRESETS = {
-    header: `Olá, equipe da ${CLINIC_CONFIG.clinicName}! Gostaria de agendar uma avaliação em Laranjeiras (Serra - ES).`,
-    hero: `Olá, equipe da ${CLINIC_CONFIG.clinicName}! Vi a apresentação da nova marca em Laranjeiras e gostaria de agendar uma avaliação de implantes.`,
-    mobileMenu: `Olá, equipe da ${CLINIC_CONFIG.clinicName}! Gostaria de verificar horários disponíveis para avaliação em Laranjeiras.`,
-    faq: `Olá, equipe da ${CLINIC_CONFIG.clinicName}! Tenho uma dúvida sobre implantes e reabilitação oral e gostaria de conversar com a equipe.`,
-    location: `Olá, equipe da ${CLINIC_CONFIG.clinicName}! Gostaria de agendar uma avaliação presencial na Rua Dom Pedro II, 93 em Laranjeiras.`,
-    sticky: `Olá, equipe da ${CLINIC_CONFIG.clinicName}! Gostaria de agendar uma avaliação em Laranjeiras.`,
-  };
-
-  /**
-   * Base de dados informativa do Simulador de Reabilitação Oral (ética CRO).
-   */
-  const SCENARIOS = {
-    unitario: {
-      code: 'DIAGRAMA 01 · IMPLANTE UNITÁRIO',
-      badge: 'Preservação de dentes vizinhos',
-      title: 'Implante Unitário ou Parcial',
-      summary:
-        'Reposição precisa de um ou poucos dentes com pino biocompatível e coroa personalizada, devolvendo naturalidade sem comprometer os dentes naturais vizinhos.',
-      steps: [
-        {
-          title: 'Avaliação com exames',
-          desc: 'Exame clínico presencial e análise de imagem para verificar volume ósseo e saúde gengival.',
-        },
-        {
-          title: 'Planejamento individualizado',
-          desc: 'Definição do posicionamento ideal do implante, formato e tonalidade natural da coroa.',
-        },
-        {
-          title: 'Execução segura e acompanhamento',
-          desc: 'Procedimento planejado com foco no seu conforto e revisões periódicas até a finalização.',
-        },
-      ],
-      waInterest: 'falta de 1 ou poucos dentes (Implante Unitário)',
-      ctaLabel: 'Agendar avaliação de Implante Unitário',
-    },
-    protocolo: {
-      code: 'DIAGRAMA 02 · PRÓTESE PROTOCOLO FIXA',
-      badge: 'Substituição da prótese móvel',
-      title: 'Prótese Protocolo Fixa sobre Implantes',
-      summary:
-        'Alternativa fixa para quem utiliza dentadura ou prótese removível e deseja mais firmeza ao falar, sorrir e se alimentar, com avaliação da possibilidade de Carga Imediata.',
-      steps: [
-        {
-          title: 'Avaliação com exames',
-          desc: 'Análise clínica completa e tomografia para mapear a estrutura óssea e confirmar as melhores posições dos implantes.',
-        },
-        {
-          title: 'Planejamento do sorriso fixo',
-          desc: 'Definição do desenho da arcada fixa, estética dental e verificação da indicação de Carga Imediata.',
-        },
-        {
-          title: 'Execução segura e adaptação',
-          desc: 'Instalação criteriosa dos implantes e da prótese com acompanhamento próximo em cada retorno.',
-        },
-      ],
-      waInterest: 'dentes fixos / Prótese Protocolo (substituição de dentadura)',
-      ctaLabel: 'Agendar avaliação de Prótese Protocolo',
-    },
-    completa: {
-      code: 'DIAGRAMA 03 · REABILITAÇÃO ORAL COMPLETA',
-      badge: 'Visão integrada de mordida e estética',
-      title: 'Avaliação Completa de Sorriso e Mastigação',
-      summary:
-        'Diagnóstico amplo para pacientes que desejam reorganizar saúde bucal, equilíbrio mastigatório, próteses e estética em um plano sequencial claro e bem estruturado.',
-      steps: [
-        {
-          title: 'Avaliação com exames',
-          desc: 'Escuta detalhada do seu histórico, exame clínico e mapeamento completo das arcadas e da mordida.',
-        },
-        {
-          title: 'Planejamento integrado por etapas',
-          desc: 'Organização clara das prioridades funcionais e estéticas, respeitando seu tempo e suas expectativas.',
-        },
-        {
-          title: 'Execução segura e manutenção',
-          desc: 'Condução coordenada de todas as fases da reabilitação com revisões preventivas de longo prazo.',
-        },
-      ],
-      waInterest: 'avaliação completa de sorriso, mastigação e Reabilitação Oral',
-      ctaLabel: 'Agendar avaliação completa',
-    },
-  };
-
-  function buildWhatsappUrl(message) {
-    return `https://wa.me/${CLINIC_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+  function menu() {
+    const b = $('menu-btn'), g = $('gaveta'), topo = $('cabecalho');
+    function abrir(sim) { b.setAttribute('aria-expanded', sim ? 'true' : 'false'); b.setAttribute('aria-label', sim ? 'Fechar menu' : 'Abrir menu'); g.hidden = !sim; }
+    b.addEventListener('click', function () { abrir(g.hidden); });
+    g.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { abrir(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !g.hidden) { abrir(false); b.focus(); } });
+    new IntersectionObserver(function (e) { if (parado || !e[0].isIntersecting) topo.classList.toggle('firme', !e[0].isIntersecting); }, { rootMargin: '-68px 0px 0px 0px' }).observe($('cena'));
   }
 
-  function initStaticWhatsappLinks() {
-    const links = document.querySelectorAll('[data-wa]');
-    links.forEach((link) => {
-      const key = link.getAttribute('data-wa');
-      const message = WA_PRESETS[key] || WA_PRESETS.header;
-      link.setAttribute('href', buildWhatsappUrl(message));
-      link.setAttribute('target', '_blank');
-      link.setAttribute('rel', 'noopener noreferrer');
-    });
+  /* Lâmpadas que faltam acendem quando a linha aparece */
+  function varal() {
+    const io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('acesa'); io.unobserve(e.target); } }); }, { threshold: .55, rootMargin: '0px 0px -14% 0px' });
+    document.querySelectorAll('[data-acende]').forEach(function (l) { if (parado) l.classList.add('acesa'); else io.observe(l); });
   }
 
-  function initSimulator() {
-    const scenarioButtons = Array.from(document.querySelectorAll('.sim-option[data-scenario]'));
-    const shiftButtons = Array.from(document.querySelectorAll('.shift-chip[data-shift]'));
-    const diagrams = Array.from(document.querySelectorAll('.sim-svg[data-diagram]'));
+  /* Partes do implante */
+  const FALAS = { coroa: 'A coroa é a parte que aparece. Pode ser de porcelana ou de zircônia.', conexao: 'A conexão fica escondida e prende a coroa no pino.', pino: 'O pino de titânio faz o papel da raiz. Ele fica dentro do osso, que se firma em volta dele.' };
+  function partes() {
+    const bs = Array.from(document.querySelectorAll('[data-ver]'));
+    bs.forEach(function (b) { b.addEventListener('click', function () {
+      bs.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      document.querySelectorAll('[data-parte]').forEach(function (p) { p.classList.toggle('acesa', p.dataset.parte === b.dataset.ver); });
+      $('fala').textContent = FALAS[b.dataset.ver];
+    }); });
+  }
 
-    const diagramCodeEl = document.getElementById('simDiagramCode');
-    const diagramBadgeEl = document.getElementById('simDiagramBadge');
-    const titleEl = document.getElementById('simTitle');
-    const summaryEl = document.getElementById('simSummary');
-    const stepTitles = [
-      document.getElementById('simStep1Title'),
-      document.getElementById('simStep2Title'),
-      document.getElementById('simStep3Title'),
-    ];
-    const stepDescs = [
-      document.getElementById('simStep1Desc'),
-      document.getElementById('simStep2Desc'),
-      document.getElementById('simStep3Desc'),
-    ];
-    const waBtn = document.getElementById('simWhatsappBtn');
-    const waLabel = document.getElementById('simWhatsappLabel');
-    const messagePreview = document.getElementById('simMessageText');
-
-    if (!scenarioButtons.length || !waBtn) return;
-
-    const state = {
-      scenario: 'unitario',
-      shift: 'Manhã',
-    };
-
-    function render() {
-      const data = SCENARIOS[state.scenario] || SCENARIOS.unitario;
-
-      scenarioButtons.forEach((btn) => {
-        const active = btn.getAttribute('data-scenario') === state.scenario;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-checked', String(active));
-      });
-
-      shiftButtons.forEach((btn) => {
-        const active = btn.getAttribute('data-shift') === state.shift;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-checked', String(active));
-      });
-
-      diagrams.forEach((svg) => {
-        const visible = svg.getAttribute('data-diagram') === state.scenario;
-        svg.classList.toggle('is-visible', visible);
-      });
-
-      if (diagramCodeEl) diagramCodeEl.textContent = data.code;
-      if (diagramBadgeEl) diagramBadgeEl.textContent = data.badge;
-      if (titleEl) titleEl.textContent = data.title;
-      if (summaryEl) summaryEl.textContent = data.summary;
-
-      data.steps.forEach((step, idx) => {
-        if (stepTitles[idx]) stepTitles[idx].textContent = step.title;
-        if (stepDescs[idx]) stepDescs[idx].textContent = step.desc;
-      });
-
-      const waMessage =
-        `Olá, equipe da ${CLINIC_CONFIG.clinicName}! Usei o simulador do site e gostaria de agendar uma avaliação para ${data.waInterest}. ` +
-        `Meu turno preferido é: ${state.shift}.`;
-
-      waBtn.setAttribute('href', buildWhatsappUrl(waMessage));
-      if (waLabel) waLabel.textContent = data.ctaLabel;
-      if (messagePreview) messagePreview.textContent = `"${waMessage}"`;
+  /* Mensagem pronta */
+  const CASOS = { perdi: 'Perdi um dente e quero agendar uma avaliação', varios: 'Perdi alguns dentes e quero agendar uma avaliação', dentadura: 'Uso dentadura e quero saber quais são as opções com implante', quebrado: 'Tenho um dente quebrado e quero agendar uma avaliação', duvida: 'Quero tirar uma dúvida antes de marcar' };
+  function monta() {
+    const f = $('monta'), nome = $('nome');
+    function mudar() {
+      const n = nome.value.trim(), t = f.elements.turno.value, m = 'Olá! Vi o site da Lumina Implantes. ' + CASOS[f.elements.caso.value] + '.' + (t ? ' Prefiro ir ' + t + '.' : '') + (n ? ' Meu nome é ' + n + '.' : '');
+      $('recado').textContent = m; $('enviar').href = 'https://wa.me/' + FONE + '?text=' + encodeURIComponent(m);
     }
+    document.addEventListener('input', function (e) { if (e.target.form === f) mudar(); });
+    document.querySelectorAll('[data-caso]').forEach(function (a) { a.addEventListener('click', function () { f.elements.caso.value = a.dataset.caso; mudar(); }); });
+    mudar();
+  }
 
-    function bindRadioKeyboard(buttons, onSelect) {
-      buttons.forEach((btn, index) => {
-        btn.addEventListener('keydown', (event) => {
-          let nextIndex = null;
-          if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
-            nextIndex = (index + 1) % buttons.length;
-          } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
-            nextIndex = (index - 1 + buttons.length) % buttons.length;
-          }
-          if (nextIndex !== null) {
-            event.preventDefault();
-            const target = buttons[nextIndex];
-            target.focus();
-            onSelect(target);
-          }
-        });
-      });
+  /* Cena: cada letra acende, a luz revela as perguntas na parede e o dia amanhece */
+  function cena() {
+    if (parado) return;
+    document.documentElement.classList.add('motion');
+    const c = $('cena'), palco = $('palco'), luzes = Array.from(document.querySelectorAll('.luz')), dia = $('dia'), abre = $('abre'), chave = $('chave'), escuro = Array.from($('escuro').children), claro = $('claro'), assina = $('assina'), topo = $('cabecalho');
+    let mostrado = 0, rodando = false, mao = 0, alvoMao = 0, antes = 0, ultimo = '';
+    // A letra I demora a pegar: sobe, cai devagar e firma. Uma vez só, sem piscar.
+    function pega(t, i) { if (i !== 3) return suave(t); return t < .35 ? .6 * suave(t / .35) : t < .6 ? .6 - .42 * suave((t - .35) / .25) : .18 + .82 * suave((t - .6) / .4); }
+    function por(el, a, y) { el.style.opacity = a.toFixed(3); el.style.visibility = a < .01 ? 'hidden' : 'visible'; el.style.transform = 'translate3d(0,' + (y || 0).toFixed(1) + 'px,0)'; }
+    function desenhar(p) {
+      const manha = suave(trecho(p, .74, .88)), niveis = luzes.map(function (l, i) { const a = .09 + i * .066, n = Math.max(pega(trecho(p, a, a + (i === 3 ? .1 : .07)), i), pega(trecho(mao, i * .14, i * .14 + .3), i)); l.style.opacity = (manha > .99 ? 0 : n).toFixed(3); return n; });
+      dia.style.opacity = manha.toFixed(3); $('sombra').style.opacity = (1 - manha).toFixed(3);
+      const s = trecho(p, .04, .12); por(abre, 1 - s, -s * 40);
+      const vai = trecho(p, .56, .61), base = trecho(p, .1, .15);
+      escuro.forEach(function (q, i) { por(q, (base * .13 + .87 * niveis[i * 2 + 1] * base) * (1 - vai), 0); });
+      por(claro, suave(trecho(p, .6, .66)) * (1 - trecho(p, .74, .78)), 0);
+      const f = suave(trecho(p, .84, .93)); por(assina, f, (1 - f) * 30);
+      const k = 1 - trecho(p, .74, .8); chave.style.opacity = k.toFixed(3); chave.style.visibility = k < .01 ? 'hidden' : 'visible';
+      const lig = niveis[5] > .5; chave.lastElementChild.textContent = lig ? 'Apague' : 'Acenda'; if ((chave.getAttribute('aria-checked') === 'true') !== lig && alvoMao === mao) chave.setAttribute('aria-checked', lig ? 'true' : 'false');
+      topo.classList.toggle('firme', manha > .45);
     }
-
-    scenarioButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.scenario = btn.getAttribute('data-scenario') || 'unitario';
-        render();
-      });
-    });
-
-    shiftButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.shift = btn.getAttribute('data-shift') || 'Manhã';
-        render();
-      });
-    });
-
-    bindRadioKeyboard(scenarioButtons, (btn) => {
-      state.scenario = btn.getAttribute('data-scenario') || 'unitario';
-      render();
-    });
-
-    bindRadioKeyboard(shiftButtons, (btn) => {
-      state.shift = btn.getAttribute('data-shift') || 'Manhã';
-      render();
-    });
-
-    // Atalhos nos cards de Especialidades para selecionar cenário e navegar ao simulador
-    const shortcutButtons = document.querySelectorAll('[data-select-scenario]');
-    const simulatorSection = document.getElementById('simulador');
-    shortcutButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const scenario = btn.getAttribute('data-select-scenario');
-        if (scenario && SCENARIOS[scenario]) {
-          state.scenario = scenario;
-          render();
-          if (simulatorSection) {
-            simulatorSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        }
-      });
-    });
-
-    render();
-  }
-
-  function initMobileMenu() {
-    const toggle = document.getElementById('navToggle');
-    const drawer = document.getElementById('mobileNav');
-    if (!toggle || !drawer) return;
-
-    function setOpen(open) {
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
-      drawer.hidden = !open;
+    const alvo = function () { return limitar(-c.getBoundingClientRect().top / Math.max(1, c.offsetHeight - palco.clientHeight)); };
+    function quadro(agora) {
+      const dt = Math.min(50, agora - antes); antes = agora;
+      const t = alvo(); mostrado += (t - mostrado) * .2; if (Math.abs(t - mostrado) < .0005) mostrado = t;
+      if (mao !== alvoMao) mao = alvoMao > mao ? Math.min(1, mao + dt / 1900) : Math.max(0, mao - dt / 700);
+      const k = mostrado.toFixed(4) + '|' + mao.toFixed(3); if (k !== ultimo) { desenhar(mostrado); ultimo = k; }
+      if (mostrado !== t || mao !== alvoMao) requestAnimationFrame(quadro); else rodando = false;
     }
-
-    toggle.addEventListener('click', () => {
-      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
-      setOpen(!isOpen);
+    function acordar() { if (!rodando) { rodando = true; antes = performance.now(); requestAnimationFrame(quadro); } }
+    chave.addEventListener('click', function () {
+      const liga = chave.getAttribute('aria-checked') !== 'true'; chave.setAttribute('aria-checked', liga ? 'true' : 'false');
+      if (liga) alvoMao = 1; else { alvoMao = 0; if (alvo() > .1) window.scrollTo({ top: c.offsetTop, behavior: 'smooth' }); } acordar();
     });
-
-    drawer.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => setOpen(false));
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-        setOpen(false);
-        toggle.focus();
-      }
-    });
+    mostrado = alvo(); desenhar(mostrado); acordar();
+    window.addEventListener('scroll', acordar, { passive: true }); window.addEventListener('resize', acordar);
   }
 
-  function initFaq() {
-    const triggers = Array.from(document.querySelectorAll('.faq-trigger'));
-    if (!triggers.length) return;
-
-    triggers.forEach((trigger) => {
-      trigger.addEventListener('click', () => {
-        const expanded = trigger.getAttribute('aria-expanded') === 'true';
-        const panelId = trigger.getAttribute('aria-controls');
-        const panel = panelId ? document.getElementById(panelId) : null;
-        const item = trigger.closest('.faq-item');
-
-        // Fecha outros itens abertos para leitura limpa
-        triggers.forEach((other) => {
-          if (other !== trigger) {
-            other.setAttribute('aria-expanded', 'false');
-            const otherId = other.getAttribute('aria-controls');
-            const otherPanel = otherId ? document.getElementById(otherId) : null;
-            const otherItem = other.closest('.faq-item');
-            if (otherPanel) otherPanel.hidden = true;
-            if (otherItem) otherItem.classList.remove('is-open');
-          }
-        });
-
-        trigger.setAttribute('aria-expanded', String(!expanded));
-        if (panel) panel.hidden = expanded;
-        if (item) item.classList.toggle('is-open', !expanded);
-      });
-    });
-  }
-
-  function initReveal() {
-    const elements = Array.from(document.querySelectorAll('[data-reveal]'));
-    if (!elements.length) return;
-
-    const prefersReduced =
-      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReduced || !('IntersectionObserver' in window)) {
-      elements.forEach((el) => el.classList.add('is-revealed'));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-revealed');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-  }
-
-  function initMobileStickyBar() {
-    const stickyBar = document.getElementById('mobileSticky');
-    const hero = document.querySelector('.hero');
-    if (!stickyBar || !hero) return;
-
-    let ticking = false;
-
-    function updateVisibility() {
-      const heroBottom = hero.getBoundingClientRect().bottom;
-      stickyBar.classList.toggle('is-visible', heroBottom < 80);
-      ticking = false;
-    }
-
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (!ticking) {
-          window.requestAnimationFrame(updateVisibility);
-          ticking = true;
-        }
-      },
-      { passive: true }
-    );
-
-    updateVisibility();
-  }
-
-  document.addEventListener('DOMContentLoaded', () => {
-    initStaticWhatsappLinks();
-    initSimulator();
-    initMobileMenu();
-    initFaq();
-    initReveal();
-    initMobileStickyBar();
-  });
+  document.addEventListener('DOMContentLoaded', function () { menu(); varal(); partes(); monta(); cena(); });
 })();
