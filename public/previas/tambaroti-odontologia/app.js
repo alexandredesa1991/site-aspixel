@@ -5,64 +5,23 @@
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ========================================================================
-     1. Dados do Planejador Interativo de Sorriso & Reabilitação
+     1. Assuntos da mensagem pronta (subject completa "avaliação sobre ...")
      ======================================================================== */
   const PLANNER_DATA = {
-    resina: {
-      tabId: 'tab-resina',
-      badge: 'ESTÉTICA CONSERVADORA',
-      title: 'Resina Composta Estética',
-      description:
-        'Facetas e restaurações estéticas esculpidas diretamente sobre o dente, valorizando o formato natural do seu rosto sem aspectos artificiais.',
-      dualVision:
-        'Quem domina prótese em laboratório entende profundamente luz, translucidez incisal, textura de superfície e alinhamento da mordida — resultando em resinas com acabamento natural e maior estabilidade funcional.',
-      goals: [
-        'Harmonizar cor e formato dos dentes',
-        'Fechar pequenos espaços ou corrigir bordas gastas',
-        'Trocar restaurações antigas por resina mais natural'
-      ]
-    },
     protocolo: {
       tabId: 'tab-protocolo',
-      badge: 'REABILITAÇÃO FIXA SOBRE IMPLANTES',
-      title: 'Prótese Protocolo & Reabilitação',
-      description:
-        'Reabilitação total fixa sobre implantes planejada para devolver firmeza ao mastigar, segurança ao falar e naturalidade ao sorriso.',
-      dualVision:
-        'A formação dupla de Cirurgião-Dentista e Técnico em Prótese Dentária permite acompanhar cada etapa — do posicionamento dos implantes até a caracterização gengival e dental — com precisão de laboratório.',
-      goals: [
-        'Substituir prótese removível por sorriso fixo (Protocolo)',
-        'Avaliar reabilitação completa superior ou inferior',
-        'Revisar ou atualizar uma prótese protocolo existente'
-      ]
+      subject: 'prótese',
+      goals: ['Trocar a dentadura por uma prótese fixa', 'Repor um ou mais dentes', 'Rever uma prótese que já uso']
     },
-    implantes: {
-      tabId: 'tab-implantes',
-      badge: 'IMPLANTODONTIA INTEGRADA',
-      title: 'Implantes Dentários',
-      description:
-        'Reposição unitária ou múltipla de dentes ausentes com planejamento cuidadoso desde a base até a coroa definitiva.',
-      dualVision:
-        'Planejar o implante pensando desde o início no formato da coroa final — a visão reversa de quem atua em clínica e prótese — traz melhor estética gengival, encaixe confortável e facilidade de higienização.',
-      goals: [
-        'Repor um ou mais dentes ausentes com implante',
-        'Avaliar saúde óssea e possibilidades de tratamento',
-        'Substituir prótese parcial por implantes fixos'
-      ]
+    resina: {
+      tabId: 'tab-resina',
+      subject: 'resina composta',
+      goals: ['Melhorar a forma ou a cor dos dentes', 'Fechar pequenos espaços', 'Trocar uma restauração antiga']
     },
-    prevencao: {
-      tabId: 'tab-prevencao',
-      badge: 'DIAGNÓSTICO & SAÚDE BUCAL',
-      title: 'Avaliação & Prevenção',
-      description:
-        'Consulta inicial completa, limpeza profissional cuidadosa, revisão de restaurações antigas e planejamento preventivo sem pressa.',
-      dualVision:
-        'Mesmo na consulta de rotina, o olhar detalhista de clínica e prótese ajuda a identificar desgastes sutis de mordida, infiltrações iniciais e necessidades estéticas com total transparência.',
-      goals: [
-        'Fazer avaliação completa e limpeza preventiva',
-        'Planejar clareamento dental supervisionado',
-        'Revisar resinas, implantes ou próteses já existentes'
-      ]
+    avaliacao: {
+      tabId: 'tab-avaliacao',
+      subject: '',
+      goals: ['Fazer uma avaliação geral', 'Ver um dente que incomoda', 'Voltar a cuidar dos dentes']
     }
   };
 
@@ -71,59 +30,41 @@
   }
 
   /* ========================================================================
-     2. Inicialização do Planejador Interativo
+     2. Mensagem pronta para agendar
      ======================================================================== */
   function initPlanner() {
     const tabs = Array.from(document.querySelectorAll('.planner-tab'));
     const panel = document.getElementById('planner-panel');
-    const badgeEl = document.getElementById('planner-badge');
-    const headingEl = document.getElementById('planner-heading');
-    const descEl = document.getElementById('planner-desc');
-    const dualVisionEl = document.getElementById('planner-dual-vision');
     const goalsContainer = document.getElementById('planner-goals');
     const shiftsContainer = document.getElementById('planner-shifts');
 
-    const summaryTreatment = document.getElementById('summary-treatment');
-    const summaryGoal = document.getElementById('summary-goal');
-    const summaryShift = document.getElementById('summary-shift');
     const summaryMessage = document.getElementById('summary-message');
     const ctaLink = document.getElementById('planner-wa-cta');
-    const copyBtn = document.getElementById('planner-copy-btn');
 
     if (!tabs.length || !panel || !goalsContainer || !shiftsContainer || !ctaLink) {
       return;
     }
 
     const state = {
-      treatmentKey: 'resina',
-      goal: PLANNER_DATA.resina.goals[0],
-      shift: 'Manhã'
+      treatmentKey: 'protocolo',
+      goal: PLANNER_DATA.protocolo.goals[0],
+      shift: ''
     };
 
     function composeMessage() {
       const current = PLANNER_DATA[state.treatmentKey];
-      const shiftPhrase =
-        state.shift === 'Qualquer horário disponível'
-          ? 'Tenho flexibilidade de horário em Nova Venécia.'
-          : 'Prefiro atendimento no turno da ' + state.shift + ' em Nova Venécia.';
+      const goal = state.goal.charAt(0).toLowerCase() + state.goal.slice(1);
 
       return (
-        'Olá, equipe da Tambaroti Odontologia! Gostaria de agendar uma avaliação com o Dr. Arthur sobre ' +
-        current.title +
-        '. Meu objetivo principal é: ' +
-        state.goal +
-        '. ' +
-        shiftPhrase
+        'Olá! Vi o site da Tambaroti Odontologia e gostaria de agendar uma avaliação com o Dr. Arthur' +
+        (current.subject ? ' sobre ' + current.subject : '') +
+        '. Quero ' + goal + '.' +
+        (state.shift ? ' Prefiro o turno da ' + state.shift + '.' : '')
       );
     }
 
     function updateSummary() {
-      const current = PLANNER_DATA[state.treatmentKey];
       const message = composeMessage();
-
-      if (summaryTreatment) summaryTreatment.textContent = current.title;
-      if (summaryGoal) summaryGoal.textContent = state.goal;
-      if (summaryShift) summaryShift.textContent = state.shift;
       if (summaryMessage) summaryMessage.textContent = message;
       ctaLink.href = buildWhatsAppUrl(message);
     }
@@ -173,10 +114,6 @@
       });
 
       panel.setAttribute('aria-labelledby', current.tabId);
-      if (badgeEl) badgeEl.textContent = current.badge;
-      if (headingEl) headingEl.textContent = current.title;
-      if (descEl) descEl.textContent = current.description;
-      if (dualVisionEl) dualVisionEl.textContent = current.dualVision;
 
       renderGoals();
       updateSummary();
@@ -209,7 +146,7 @@
     const shiftButtons = Array.from(shiftsContainer.querySelectorAll('.choice-chip'));
     shiftButtons.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        state.shift = btn.dataset.shift || 'Manhã';
+        state.shift = btn.dataset.shift || '';
         shiftButtons.forEach(function (item) {
           const active = item === btn;
           item.classList.toggle('is-selected', active);
@@ -219,44 +156,7 @@
       });
     });
 
-    if (copyBtn) {
-      let copyTimer = null;
-      copyBtn.addEventListener('click', function () {
-        const textToCopy = composeMessage();
-        const resetLabel = 'Copiar texto da mensagem';
-
-        const showCopied = function () {
-          copyBtn.textContent = 'Mensagem copiada ✓';
-          window.clearTimeout(copyTimer);
-          copyTimer = window.setTimeout(function () {
-            copyBtn.textContent = resetLabel;
-          }, 2400);
-        };
-
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(textToCopy).then(showCopied).catch(function () {
-            copyBtn.textContent = 'Selecione o texto acima para copiar';
-          });
-        } else {
-          const tempArea = document.createElement('textarea');
-          tempArea.value = textToCopy;
-          tempArea.setAttribute('readonly', '');
-          tempArea.style.position = 'absolute';
-          tempArea.style.left = '-9999px';
-          document.body.appendChild(tempArea);
-          tempArea.select();
-          try {
-            document.execCommand('copy');
-            showCopied();
-          } catch (e) {
-            copyBtn.textContent = 'Use o botão do WhatsApp acima';
-          }
-          document.body.removeChild(tempArea);
-        }
-      });
-    }
-
-    selectTreatment('resina', false);
+    selectTreatment('protocolo', false);
   }
 
   /* ========================================================================

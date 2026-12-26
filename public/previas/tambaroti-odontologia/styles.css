@@ -459,14 +459,14 @@ ul {
 }
 
 .btn--bronze {
-  background: var(--accent-bronze);
+  background: var(--accent-bronze-hover);
   color: var(--bg-white);
-  border: 1px solid var(--accent-bronze);
+  border: 1px solid var(--accent-bronze-hover);
 }
 
 .btn--bronze:hover {
-  background: #b18f62;
-  border-color: #b18f62;
+  background: #755a38;
+  border-color: #755a38;
   transform: translateY(-2px);
   box-shadow: 0 14px 30px -16px rgba(158, 127, 86, 0.6);
 }
@@ -736,12 +736,8 @@ ul {
   font-size: 12.5px;
 }
 
-.hero-stage__place {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink);
+.hero-stage__note {
+  color: var(--ink-muted);
 }
 
 .hero-stage__tag {
@@ -750,96 +746,7 @@ ul {
 }
 
 /* ==========================================================================
-   Faixa de Pilares
-   ========================================================================== */
-.pillars {
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  background: var(--bg-white);
-}
-
-.pillars__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-}
-
-@media (min-width: 640px) {
-  .pillars__grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .pillars__grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.pillar-item {
-  padding: 26px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.pillar-item:last-child {
-  border-bottom: 0;
-}
-
-@media (min-width: 640px) {
-  .pillar-item {
-    padding: 28px 24px;
-    border-bottom: 1px solid var(--line);
-    border-right: 1px solid var(--line);
-  }
-
-  .pillar-item:nth-child(2n) {
-    border-right: 0;
-  }
-
-  .pillar-item:nth-last-child(-n + 2) {
-    border-bottom: 0;
-  }
-}
-
-@media (min-width: 1024px) {
-  .pillar-item {
-    border-bottom: 0;
-    border-right: 1px solid var(--line);
-  }
-
-  .pillar-item:nth-child(2n) {
-    border-right: 1px solid var(--line);
-  }
-
-  .pillar-item:last-child {
-    border-right: 0;
-  }
-}
-
-.pillar-item__num {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--accent-bronze-hover);
-  margin-bottom: 10px;
-}
-
-.pillar-item__title {
-  font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 1.15;
-  color: var(--ink);
-  margin-bottom: 8px;
-}
-
-.pillar-item__text {
-  font-size: 14px;
-  color: var(--ink-muted);
-  line-height: 1.6;
-}
-
-/* ==========================================================================
-   Planejador Interativo de Sorriso & Reabilitação
+   Mensagem pronta para agendar
    ========================================================================== */
 .planner-section {
   background: var(--bg-sand);
@@ -862,13 +769,7 @@ ul {
 
 @media (min-width: 640px) {
   .planner-tabs {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .planner-tabs {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -925,13 +826,6 @@ ul {
   transform: scaleX(1);
 }
 
-.planner-tab__code {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--accent-bronze-hover);
-  letter-spacing: 0.08em;
-}
-
 .planner-tab__name {
   font-size: 15px;
   font-weight: 700;
@@ -966,64 +860,6 @@ ul {
   .planner-config {
     padding: 36px 38px;
   }
-}
-
-.planner-badge {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  color: var(--accent-bronze-hover);
-  background: var(--accent-bronze-soft);
-  padding: 5px 11px;
-  border-radius: var(--radius-pill);
-  margin-bottom: 10px;
-}
-
-.planner-heading {
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 2.8vw, 2.3rem);
-  font-weight: 600;
-  line-height: 1.12;
-  color: var(--ink);
-  margin-bottom: 10px;
-}
-
-.planner-desc {
-  font-size: 15px;
-  color: var(--ink-muted);
-  line-height: 1.65;
-}
-
-.dual-vision-box {
-  background: var(--bg-sand);
-  border: 1px solid var(--accent-bronze-border);
-  border-left: 3px solid var(--accent-bronze);
-  border-radius: var(--radius-md);
-  padding: 18px 20px;
-}
-
-.dual-vision-box__head {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 13.5px;
-  color: var(--ink);
-  margin-bottom: 6px;
-}
-
-.dual-vision-box__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent-bronze);
-  flex: 0 0 auto;
-}
-
-.dual-vision-box__text {
-  font-size: 14px;
-  color: var(--ink-muted);
-  line-height: 1.6;
 }
 
 .planner-group {
@@ -1073,7 +909,7 @@ ul {
   border-color: var(--bg-graphite);
 }
 
-/* Coluna lateral Dark do Planejador */
+/* Coluna escura com a mensagem */
 .planner-summary {
   background: var(--bg-graphite);
   color: var(--ink-on-dark);
@@ -1089,47 +925,12 @@ ul {
   }
 }
 
-.planner-summary__kicker {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  color: #dfc399;
-}
-
 .planner-summary__title {
   font-family: var(--font-display);
   font-size: 28px;
   font-weight: 600;
   line-height: 1.15;
   color: var(--bg-white);
-  margin-top: -10px;
-}
-
-.planner-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  border-top: 1px solid var(--line-dark);
-  border-bottom: 1px solid var(--line-dark);
-  padding-block: 16px;
-}
-
-.planner-meta__row {
-  display: flex;
-  justify-content: space-between;
-  gap: 14px;
-  font-size: 13.5px;
-}
-
-.planner-meta__row dt {
-  color: var(--ink-on-dark-muted);
-  flex: 0 0 auto;
-}
-
-.planner-meta__row dd {
-  color: var(--bg-white);
-  font-weight: 600;
-  text-align: right;
 }
 
 .planner-preview {
@@ -1139,26 +940,10 @@ ul {
   padding: 16px;
 }
 
-.planner-preview__label {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #dfc399;
-  margin-bottom: 8px;
-}
-
 .planner-preview__text {
   font-size: 13.5px;
   line-height: 1.6;
   color: rgba(247, 244, 239, 0.9);
-}
-
-.planner-summary__actions {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
 }
 
 .planner-ethics {
@@ -1183,7 +968,7 @@ ul {
 
 @media (min-width: 960px) {
   .showcase-dark__grid {
-    grid-template-columns: 1.05fr 0.95fr;
+    grid-template-columns: 1fr 1fr;
     gap: 56px;
   }
 }
@@ -1235,17 +1020,6 @@ ul {
   font-size: 17px;
   color: var(--bg-white);
   line-height: 1.65;
-}
-
-.showcase-dark__body {
-  margin-top: 12px;
-  font-size: 15px;
-  color: var(--ink-on-dark-muted);
-  line-height: 1.7;
-}
-
-.showcase-dark__body strong {
-  color: var(--bg-white);
 }
 
 .craft-list {
@@ -1300,9 +1074,9 @@ ul {
   gap: 20px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 900px) {
   .treatments-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 24px;
   }
 }
@@ -1564,42 +1338,6 @@ ul {
 
 .about-content__text strong {
   color: var(--ink);
-}
-
-.about-metrics {
-  margin-top: 28px;
-  display: grid;
-  gap: 14px;
-}
-
-@media (min-width: 640px) {
-  .about-metrics {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.metric-box {
-  background: var(--bg-sand);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  padding: 16px;
-}
-
-.metric-box__value {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--ink);
-  line-height: 1.2;
-}
-
-.metric-box__label {
-  display: block;
-  margin-top: 4px;
-  font-size: 12.5px;
-  color: var(--ink-muted);
-  line-height: 1.45;
 }
 
 /* ==========================================================================
@@ -2151,7 +1889,7 @@ ul {
 }
 
 .mobile-sticky-bar__primary {
-  background: var(--accent-bronze);
+  background: var(--accent-bronze-hover);
   color: var(--bg-white);
 }
 
@@ -2163,6 +1901,113 @@ ul {
 @media (min-width: 768px) {
   .mobile-sticky-bar {
     display: none;
+  }
+}
+
+/* ==========================================================================
+   Celular: menos rolagem, mesma informação
+   ========================================================================== */
+@media (max-width: 639px) {
+  .preview-ribbon {
+    font-size: 10px;
+    letter-spacing: 0.02em;
+  }
+
+  .preview-ribbon__inner {
+    min-height: 32px;
+    padding-block: 6px;
+  }
+
+  .section {
+    padding-block: 52px;
+  }
+
+  .section-header {
+    margin-bottom: 24px;
+  }
+
+  .hero {
+    padding-block: 26px 44px;
+  }
+
+  .hero__grid,
+  .showcase-dark__grid,
+  .about-grid {
+    gap: 26px;
+  }
+
+  .hero__title {
+    margin-bottom: 14px;
+  }
+
+  .hero__lead {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .hero__actions {
+    margin-bottom: 20px;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+
+  .planner-tabs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .planner-tab {
+    min-height: 60px;
+    padding: 10px 8px;
+    text-align: center;
+    border-bottom: 0;
+  }
+
+  .planner-tab + .planner-tab {
+    border-left: 1px solid var(--line);
+  }
+
+  .planner-tab__name {
+    font-size: 13.5px;
+  }
+
+  .planner-tab__hint {
+    display: none;
+  }
+
+  .treatments-grid,
+  .journey-grid {
+    gap: 14px;
+  }
+
+  .treatment-card {
+    padding: 22px 20px 14px;
+  }
+
+  .treatment-card__points {
+    padding-block: 12px;
+    margin-bottom: 8px;
+  }
+
+  .journey-step {
+    display: grid;
+    grid-template-columns: 38px 1fr;
+    gap: 14px;
+    padding: 18px;
+  }
+
+  .journey-step__num {
+    margin-bottom: 0;
+  }
+
+  .journey-step__title {
+    margin-bottom: 4px;
+  }
+
+  .map-editorial {
+    min-height: 220px;
   }
 }
 
