@@ -1,364 +1,155 @@
-/* ==========================================================================
-   Dra. Daniela Gabriel — Harmonização Orofacial (CRO-ES 7873)
-   Interações leves para 4G: Menu Mobile, Reveal, Barra Sticky & Simulador
-   ========================================================================== */
-
-(() => {
+(function () {
   'use strict';
+  const ZAP = 'https://wa.me/5527998248698?text=';
+  const $ = function (id) { return document.getElementById(id); };
+  const lim = function (v) { return Math.max(0, Math.min(1, v)); };
+  const trecho = function (v, a, b) { return lim((v - a) / (b - a)); };
+  const mix = function (a, b, t) { return a + (b - a) * t; };
+  const suave = function (t) { return t * t * t * (t * (t * 6 - 15) + 10); };
 
-  const WA_NUMBER = '5527998248698';
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* As 27 vezes. [x, y do centro (fração do palco), tamanho (fração da palavra final), tom, desfoque] */
+  const LARGO = [
+    [.10, .07, .13, .5, 0], [.27, .045, .08, .85, 0], [.45, .09, .2, .2, .35], [.59, .035, .07, .6, 0], [.02, .17, .24, .1, .8], [.55, .2, .1, .72, 0], [.36, .16, .07, .35, 0],
+    [.61, .37, .055, .8, 0], [.57, .5, .15, .16, .5], [.02, .5, .1, .2, 0], [.6, .63, .09, .55, 0], [.03, .78, .22, .14, .45], [.18, .83, .11, .7, 0], [.34, .89, .17, .32, 0],
+    [.08, .93, .08, .9, 0], [.5, .79, .07, .4, 0], [.56, .91, .1, .9, 0], [.71, .84, .16, .3, 0], [.46, .955, .06, .6, 0], [.24, .97, .13, .2, .2], [.88, .9, .1, .75, 0],
+    [.8, .955, .2, .12, .6], [.96, .8, .14, .22, .25], [.66, .965, .06, .8, 0], [.52, .3, .3, .06, 1], [.3, .74, .34, .07, 1], [.67, .75, .05, .55, 0]
+  ];
+  const CELULAR = [
+    [.12, .03, .3, .55, 0], [.08, .1, .2, .85, 0], [.2, .155, .46, .16, .4], [.05, .21, .24, .4, 0], [.24, .25, .17, .8, 0], [.1, .3, .38, .13, .5], [.16, .36, .2, .7, 0], [.02, .41, .3, .25, 0],
+    [.3, .43, .16, .6, 0], [.12, .465, .22, .9, 0], [.6, .5, .3, .2, .2], [.88, .52, .2, .55, 0], [.4, .505, .14, .45, 0], [.85, .6, .5, .08, .9], [.96, .68, .26, .3, 0], [.9, .74, .16, .7, 0],
+    [.75, .81, .4, .09, .7], [.95, .87, .22, .45, 0], [.8, .93, .18, .8, 0], [.93, .97, .3, .2, 0], [.55, .985, .2, .5, 0], [.2, .99, .26, .22, 0], [.02, .955, .16, .12, 0], [.3, .06, .14, .35, 0],
+    [.04, .335, .13, .5, 0], [.3, .33, .5, .05, 1], [.5, .62, .8, .035, 1]
+  ];
 
-  function buildWaUrl(message) {
-    return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
-  }
+  function cena() {
+    const sec = $('cena'), palco = sec.firstElementChild, cv = $('ecos'), ctx = cv.getContext('2d');
+    const abre = $('abre'), conta = $('conta'), assina = $('assina'), num = $('n'), partes = Array.from($('palavra').children);
+    document.documentElement.classList.add('anda');
+    let W, H, dpr, largo, fim, sprites = [], itens = [], visto = 0, vivo = false, chegou = -1, t0 = 0, ultimo = -1;
 
-  /* ------------------------------------------------------------------------
-     1. Cabeçalho & Menu Mobile
-     ------------------------------------------------------------------------ */
-  const header = document.getElementById('site-header');
-  const navToggle = document.getElementById('nav-toggle');
-  const mobileMenu = document.getElementById('mobile-menu');
-
-  function setMenuOpen(isOpen) {
-    if (!navToggle || !mobileMenu) return;
-    navToggle.setAttribute('aria-expanded', String(isOpen));
-    navToggle.setAttribute('aria-label', isOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
-    mobileMenu.hidden = !isOpen;
-  }
-
-  if (navToggle && mobileMenu) {
-    navToggle.addEventListener('click', () => {
-      const next = navToggle.getAttribute('aria-expanded') !== 'true';
-      setMenuOpen(next);
-    });
-
-    mobileMenu.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => setMenuOpen(false));
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
-        setMenuOpen(false);
-        navToggle.focus();
+    // A palavra é desenhada uma vez, em vários tamanhos; na rolagem só copiamos imagens.
+    function fazSprite(txt, corpo) {
+      const m = document.createElement('canvas').getContext('2d'); m.font = '400 ' + corpo + 'px "Gilda Display"'; if ('letterSpacing' in m) m.letterSpacing = (-.03 * corpo) + 'px';
+      const larg = m.measureText(txt).width, folga = corpo * .12, w = Math.ceil(larg + folga * 2), h = Math.ceil(corpo * 1.16), niveis = [];
+      for (let e = 1; e > .05; e /= 2) {
+        const c = document.createElement('canvas'); c.width = Math.max(2, Math.round(w * e)); c.height = Math.max(2, Math.round(h * e)); const g = c.getContext('2d');
+        g.scale(c.width / w, c.height / h); g.font = m.font; if ('letterSpacing' in g) g.letterSpacing = m.letterSpacing; g.fillStyle = '#24262b'; g.fillText(txt, folga, corpo * .9); niveis.push({ c: c, e: e });
       }
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     2. Scroll Reveal (Anti-FOUC)
-     ------------------------------------------------------------------------ */
-  const revealEls = document.querySelectorAll('[data-reveal]');
-
-  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-    revealEls.forEach((el) => el.classList.add('is-visible'));
-  } else {
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
-    );
-
-    revealEls.forEach((el) => revealObserver.observe(el));
-  }
-
-  /* ------------------------------------------------------------------------
-     3. Estado do Header & Barra Sticky Mobile
-     ------------------------------------------------------------------------ */
-  const stickyBar = document.getElementById('mobile-sticky-bar');
-  const heroSection = document.querySelector('.hero');
-
-  function handleScrollUI() {
-    const y = window.scrollY || window.pageYOffset;
-
-    if (header) {
-      header.classList.toggle('is-scrolled', y > 16);
+      // desfoque barato que funciona em todo navegador: reduzir e ampliar
+      let b = niveis[Math.min(niveis.length - 1, 3)].c; const f = document.createElement('canvas'); f.width = Math.round(w / 4); f.height = Math.round(h / 4); const g = f.getContext('2d'); g.imageSmoothingQuality = 'high';
+      const mini = document.createElement('canvas'); mini.width = Math.max(2, Math.round(w / 26)); mini.height = Math.max(2, Math.round(h / 26)); const k = mini.getContext('2d'); k.imageSmoothingQuality = 'high'; k.drawImage(b, 0, 0, mini.width, mini.height); g.drawImage(mini, 0, 0, f.width, f.height);
+      return { niveis: niveis, foco: f, w: w, h: h, folga: folga, base: corpo * .9, larg: larg, corpo: corpo };
     }
 
-    if (stickyBar) {
-      stickyBar.classList.toggle('is-visible', y > 360);
-    }
-  }
-
-  let scrollTicking = false;
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!scrollTicking) {
-        window.requestAnimationFrame(() => {
-          handleScrollUI();
-          scrollTicking = false;
-        });
-        scrollTicking = true;
-      }
-    },
-    { passive: true }
-  );
-  handleScrollUI();
-
-  /* ------------------------------------------------------------------------
-     4. Simulador de Protocolo Personalizado (3 Perguntas Rápidas)
-     ------------------------------------------------------------------------ */
-  const GOALS = {
-    linhas: {
-      label: 'Suavizar linhas e prevenir marcas',
-      waPhrase: 'suavizar linhas de expressão e prevenir marcas',
-      primary: 'Toxina Botulínica Preventiva',
-      secondary: 'Possível sinergia: Gerenciamento do Envelhecimento',
-      desc:
-        'Indicado como ponto de partida na avaliação clínica para suavizar linhas dinâmicas preservando a leveza do olhar e a expressividade natural.'
-    },
-    colageno: {
-      label: 'Recuperar firmeza, viço e colágeno',
-      waPhrase: 'recuperar firmeza, viço e estimular colágeno',
-      primary: 'Bioestimuladores de Colágeno',
-      secondary: 'Possível sinergia: Gerenciamento do Envelhecimento',
-      desc:
-        'Excelente foco para quem deseja estimular o próprio colágeno, melhorar qualidade da pele e combater a flacidez inicial sem adicionar volume indesejado.'
-    },
-    equilibrar: {
-      label: 'Equilibrar contornos e proporções faciais',
-      waPhrase: 'equilibrar contornos e proporções do rosto',
-      primary: 'Harmonização Orofacial Natural & Preenchimento',
-      secondary: 'Possível sinergia: Bioestimuladores de Colágeno',
-      desc:
-        'Avaliação estratégica dos pontos de sustentação e contorno facial para devolver leveza, harmonia e elegância com respeito absoluto à sua anatomia.'
-    },
-    gerenciamento: {
-      label: 'Plano de gerenciamento do envelhecimento',
-      waPhrase: 'montar um plano de gerenciamento do envelhecimento',
-      primary: 'Gerenciamento do Envelhecimento',
-      secondary: 'Possível sinergia: Bioestimuladores + Toxina Preventiva',
-      desc:
-        'Planejamento estruturado de médio e longo prazo combinando prevenção, estímulo de colágeno e cuidados pontuais para envelhecer com naturalidade e segurança.'
-    }
-  };
-
-  const NATURALITIES = {
-    sutileza: {
-      label: 'Sutileza absoluta',
-      waPhrase: 'sutileza absoluta e aparência descansada',
-      note: 'Abordagem conservadora com foco em frescor imperceptível.'
-    },
-    refinamento: {
-      label: 'Refinamento elegante',
-      waPhrase: 'refinamento elegante respeitando meus traços',
-      note: 'Realce equilibrado de proporções sem excessos.'
-    },
-    progressivo: {
-      label: 'Evolução progressiva',
-      waPhrase: 'evolução progressiva focada em saúde e sustentação da pele',
-      note: 'Etapas graduais priorizando colágeno e longevidade estética.'
-    }
-  };
-
-  const STEP_META = {
-    1: { label: 'ETAPA 1 DE 3 · PRINCIPAL OBJETIVO', pct: '33%', width: '33.33%' },
-    2: { label: 'ETAPA 2 DE 3 · PRIORIDADE DE NATURALIDADE', pct: '66%', width: '66.66%' },
-    3: { label: 'ETAPA 3 DE 3 · PREFERÊNCIA DE TURNO', pct: '100%', width: '100%' }
-  };
-
-  const state = {
-    step: 1,
-    goal: 'linhas',
-    naturality: 'sutileza',
-    shift: 'Manhã',
-    interacted: false
-  };
-
-  const stepFieldsets = document.querySelectorAll('[data-sim-step]');
-  const stepTabs = document.querySelectorAll('[data-step-jump]');
-  const optionButtons = document.querySelectorAll('[data-sim-field]');
-  const prevBtn = document.getElementById('sim-prev');
-  const nextBtn = document.getElementById('sim-next');
-  const resetBtn = document.getElementById('sim-reset');
-
-  const stepLabelEl = document.getElementById('sim-step-label');
-  const stepPctEl = document.getElementById('sim-step-pct');
-  const progressBarEl = document.getElementById('sim-progressbar');
-  const progressFillEl = document.getElementById('sim-progress-fill');
-
-  const resultBadgeEl = document.getElementById('sim-result-badge');
-  const resultTitleEl = document.getElementById('sim-result-title');
-  const resultSecondaryEl = document.getElementById('sim-result-secondary');
-  const resultDescEl = document.getElementById('sim-result-desc');
-  const sumGoalEl = document.getElementById('sim-sum-goal');
-  const sumNatEl = document.getElementById('sim-sum-naturality');
-  const sumShiftEl = document.getElementById('sim-sum-shift');
-  const waPreviewEl = document.getElementById('sim-wa-preview');
-  const waBtnEl = document.getElementById('sim-wa-btn');
-  const mobileStickyWa = document.getElementById('mobile-sticky-wa');
-
-  function renderStep() {
-    const meta = STEP_META[state.step];
-
-    stepFieldsets.forEach((fs) => {
-      const isCurrent = Number(fs.getAttribute('data-sim-step')) === state.step;
-      fs.hidden = !isCurrent;
-      fs.classList.toggle('is-active', isCurrent);
-    });
-
-    stepTabs.forEach((tab) => {
-      const isCurrent = Number(tab.getAttribute('data-step-jump')) === state.step;
-      tab.classList.toggle('is-active', isCurrent);
-      tab.setAttribute('aria-selected', String(isCurrent));
-    });
-
-    if (stepLabelEl) stepLabelEl.textContent = meta.label;
-    if (stepPctEl) stepPctEl.textContent = meta.pct;
-    if (progressBarEl) progressBarEl.setAttribute('aria-valuenow', String(state.step));
-    if (progressFillEl) progressFillEl.style.width = meta.width;
-
-    if (prevBtn) prevBtn.disabled = state.step === 1;
-    if (nextBtn) {
-      if (state.step < 3) {
-        nextBtn.textContent = 'Próxima pergunta →';
-        nextBtn.dataset.mode = 'next';
-      } else {
-        nextBtn.textContent = 'Ir para o agendamento ↗';
-        nextBtn.dataset.mode = 'wa';
-      }
-    }
-  }
-
-  function renderRecommendation() {
-    const goalData = GOALS[state.goal] || GOALS.linhas;
-    const natData = NATURALITIES[state.naturality] || NATURALITIES.sutileza;
-
-    const shiftSentence =
-      state.shift === 'Horário flexível'
-        ? 'tenho horário flexível'
-        : `tenho preferência pelo turno: ${state.shift}`;
-
-    const message =
-      `Olá! Fiz a simulação no site da Dra. Daniela Gabriel. ` +
-      `Meu principal objetivo é ${goalData.waPhrase}, ` +
-      `priorizo ${natData.waPhrase} e ${shiftSentence}. ` +
-      `Foco sugerido: ${goalData.primary}. Gostaria de agendar minha avaliação na Praia da Costa.`;
-
-    const waUrl = buildWaUrl(message);
-
-    if (resultBadgeEl) {
-      resultBadgeEl.textContent =
-        state.step === 3 && state.interacted
-          ? 'SEU PERFIL DE AVALIAÇÃO PRONTO'
-          : 'FOCO RECOMENDADO PARA AVALIAÇÃO';
+    function medir() {
+      W = palco.clientWidth; H = palco.clientHeight; largo = window.innerWidth > 820; dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      const pal = $('palavra'); pal.style.fontSize = '';
+      if (largo) { const alvo = W - 2 * parseFloat(getComputedStyle(palco.querySelector('.fim')).paddingLeft); const r = pal.children[1].getBoundingClientRect().right - pal.children[0].getBoundingClientRect().left; pal.style.fontSize = Math.min(H * .36, parseFloat(getComputedStyle(pal).fontSize) * alvo / r) + 'px'; }
+      const caixa = palco.getBoundingClientRect(), corpo = parseFloat(getComputedStyle(pal).fontSize);
+      fim = partes.map(function (s) { const r = s.getBoundingClientRect(); return { x: r.left - caixa.left, y: s.querySelector('i').getBoundingClientRect().bottom - caixa.top }; });
+      sprites = partes.map(function (s) { return fazSprite(s.textContent, corpo * dpr); });
+      const total = (sprites[0].larg + sprites[1].larg) / dpr;
+      itens = (largo ? LARGO : CELULAR).map(function (a, i) {
+        const s = a[2] * (largo ? 1 : W * .9 / total);
+        return { s: s, x: a[0] * W - total * s / 2, y: a[1] * H + corpo * s * .25, a: a[3], b: a[4], d: lim(a[1] * .8 + ((i * 7) % 27) / 27 * .2) };
+      });
+      // nenhuma palavra solta encosta no título, no texto ou no botão da abertura
+      const linhas = []; Array.from(abre.children).forEach(function (e) { const r = document.createRange(); r.selectNodeContents(e); Array.from(r.getClientRects()).concat(e.matches('a') ? [e.getBoundingClientRect()] : []).forEach(function (q) { linhas.push(q); }); });
+      itens.forEach(function (it) {
+        const x = it.x + caixa.left, y = it.y + caixa.top, c = corpo * it.s, folga = 14;
+        if (linhas.some(function (q) { return x < q.right + folga && x + total * it.s > q.left - folga && y - c * .72 < q.bottom + folga && y + c * .06 > q.top - folga; })) it.a = 0;
+      });
+      ultimo = -1;
     }
 
-    if (resultTitleEl) resultTitleEl.textContent = goalData.primary;
-    if (resultSecondaryEl) resultSecondaryEl.textContent = goalData.secondary;
-    if (resultDescEl) resultDescEl.textContent = `${goalData.desc} ${natData.note}`;
-
-    if (sumGoalEl) sumGoalEl.textContent = goalData.label;
-    if (sumNatEl) sumNatEl.textContent = natData.label;
-    if (sumShiftEl) sumShiftEl.textContent = state.shift;
-
-    if (waPreviewEl) waPreviewEl.textContent = `“${message}”`;
-    if (waBtnEl) waBtnEl.href = waUrl;
-    if (mobileStickyWa && state.interacted) {
-      mobileStickyWa.href = waUrl;
+    function copia(sp, x, y, s, alfa, foco) {
+      // x, y: ponto da linha de base em pixels do palco
+      const w = sp.w * s, h = sp.h * s, X = x * dpr - sp.folga * s, Y = y * dpr - sp.base * s;
+      if (X > cv.width || Y > cv.height || X + w < 0 || Y + h < 0) return;
+      if (foco < .99) { let n = sp.niveis[0]; for (let i = 1; i < sp.niveis.length; i++) { if (sp.niveis[i].e >= s) n = sp.niveis[i]; } ctx.globalAlpha = alfa * (1 - foco); ctx.drawImage(n.c, X, Y, w, h); }
+      if (foco > .01) { ctx.globalAlpha = alfa * foco; ctx.drawImage(sp.foco, X, Y, w, h); }
     }
 
-    optionButtons.forEach((btn) => {
-      const field = btn.getAttribute('data-sim-field');
-      const value = btn.getAttribute('data-sim-value');
-      const isSelected = state[field] === value;
-      btn.classList.toggle('is-selected', isSelected);
-      btn.setAttribute('aria-pressed', String(isSelected));
-    });
+    function desenha(p, nasce) {
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      const junta = trecho(p, .1, .74), pronta = suave(trecho(p, .7, .76)); let n = 0;
+      for (let i = 0; i < itens.length; i++) {
+        const it = itens[i], t = trecho(junta, it.d * .42, it.d * .42 + .58), m = suave(lim(t * 1.12)), z = suave(trecho(t, .16, 1));
+        if (t > .97) n++;
+        const s = mix(it.s, 1, z), foco = it.b * (1 - suave(trecho(t, .2, .8)));
+        const alfa = mix(it.a, mix(.1, .3, junta), Math.sin(Math.PI * Math.min(1, t)) * .75 + (t >= .5 ? .25 : 0)) * (1 - pronta) * suave(lim(nasce * 1.7 - it.d * .7));
+        if (alfa < .004) continue;
+        // as duas metades andam juntas; no celular a palavra só quebra em duas linhas perto do fim
+        const x = mix(it.x, fim[0].x, m), y = mix(it.y, fim[0].y, m), q = suave(trecho(t, .3, 1)), junto = x + sprites[0].larg / dpr * s;
+        copia(sprites[0], x, y, s, alfa, foco);
+        copia(sprites[1], mix(junto, x + (fim[1].x - fim[0].x) * s, largo ? 0 : q), y + (fim[1].y - fim[0].y) * s * (largo ? 0 : q), s, alfa, foco);
+      }
+      if (pronta > 0) { copia(sprites[0], fim[0].x, fim[0].y, 1, pronta, 0); copia(sprites[1], fim[1].x, fim[1].y, 1, pronta, 0); }
+      ctx.globalAlpha = 1;
+      if (n !== chegou) { chegou = n; num.textContent = Math.max(2, n); }
+    }
+
+    function mostra(el, a, y, centro) { el.style.opacity = a.toFixed(3); el.style.visibility = a < .01 ? 'hidden' : 'visible'; el.style.transform = 'translate3d(0,' + (centro ? 'calc(-50% + ' + y.toFixed(1) + 'px)' : y.toFixed(1) + 'px') + ',0)'; }
+    function pinta(p, nasce) {
+      desenha(p, nasce);
+      const sai = trecho(p, .05, .17); mostra(abre, 1 - sai, -sai * 40, largo);
+      const c = suave(trecho(p, .27, .36)); mostra(conta, c, (1 - c) * 30);
+      const a = suave(trecho(p, .8, .9)); mostra(assina, a, (1 - a) * 24);
+    }
+    const alvo = function () { return lim((parseFloat(getComputedStyle(palco).top) - sec.getBoundingClientRect().top) / Math.max(1, sec.offsetHeight - H)); };
+
+    // Um laço só, que dorme quando não há o que mover.
+    function quadro(agora) {
+      if (!t0) t0 = agora; const nasce = lim((agora - t0) / 1500), t = alvo(); visto += (t - visto) * .22; if (Math.abs(t - visto) < .0005) visto = t;
+      if (visto !== ultimo || nasce < 1) { pinta(visto, nasce); ultimo = visto; }
+      if (visto !== t || nasce < 1) requestAnimationFrame(quadro); else vivo = false;
+    }
+    function acorda() { if (!vivo) { vivo = true; requestAnimationFrame(quadro); } }
+    medir(); visto = alvo(); acorda();
+    addEventListener('scroll', acorda, { passive: true });
+    let larg = innerWidth, alt = innerHeight;
+    addEventListener('resize', function () { if (innerWidth === larg && Math.abs(innerHeight - alt) < 120) return; larg = innerWidth; alt = innerHeight; medir(); acorda(); });
   }
 
-  optionButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const field = btn.getAttribute('data-sim-field');
-      const value = btn.getAttribute('data-sim-value');
-      if (!field || !value) return;
-
-      state[field] = value;
-      state.interacted = true;
-      renderRecommendation();
-
-      // Avança suavemente para a próxima pergunta ao selecionar (nos passos 1 e 2)
-      if (field === 'goal' && state.step === 1) {
-        state.step = 2;
-        renderStep();
-      } else if (field === 'naturality' && state.step === 2) {
-        state.step = 3;
-        renderStep();
-      }
-    });
-  });
-
-  stepTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const targetStep = Number(tab.getAttribute('data-step-jump'));
-      if (targetStep >= 1 && targetStep <= 3) {
-        state.step = targetStep;
-        renderStep();
-      }
-    });
-  });
-
-  if (prevBtn) {
-    prevBtn.addEventListener('click', () => {
-      if (state.step > 1) {
-        state.step -= 1;
-        renderStep();
-      }
-    });
+  function menu() {
+    const b = $('menu'), g = $('gaveta');
+    const abre = function (v) { b.setAttribute('aria-expanded', v); b.setAttribute('aria-label', v ? 'Fechar menu' : 'Abrir menu'); g.hidden = !v; };
+    b.addEventListener('click', function () { abre(g.hidden); });
+    g.addEventListener('click', function (e) { if (e.target.closest('a')) abre(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !g.hidden) { abre(false); b.focus(); } });
   }
 
-  if (nextBtn) {
-    nextBtn.addEventListener('click', () => {
-      if (state.step < 3) {
-        state.step += 1;
-        renderStep();
-      } else if (waBtnEl) {
-        window.open(waBtnEl.href, '_blank', 'noopener,noreferrer');
-      }
-    });
+  /* Quanto você quer que notem: os ecos de "você" se afastam conforme a escolha, e ela vai para a mensagem */
+  function limite() {
+    const r = $('grau'), ecos = Array.from(document.querySelectorAll('#voce span')), msg = $('grau-msg'), bs = Array.from(document.querySelectorAll('.graus button'));
+    const FALAS = ['“Quero que só eu perceba.” Diga isso logo no começo.', '“Quem é de casa pode notar.” Um bom ponto de partida para a conversa.', '“Quero que a mudança apareça.” Vale combinar até onde ir, e quando parar.'];
+    function poe(v) {
+      r.value = v; msg.textContent = FALAS[v]; $('f-grau').value = String(v); compoe();
+      bs.forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.g === v)); });
+      const meio = (ecos.length - 1) / 2, passo = [0, .04, .15][v];
+      ecos.forEach(function (e, i) { const k = i - meio; e.style.transform = 'translate(' + (k * passo) + 'em,' + (k * passo * -.18) + 'em)'; e.style.opacity = k === 0 ? 1 : v ? .34 - Math.abs(k) * .075 : 0; });
+    }
+    r.addEventListener('input', function () { poe(+r.value); });
+    bs.forEach(function (b) { b.addEventListener('click', function () { poe(+b.dataset.g); }); });
+    $('f-grau').addEventListener('change', function () { poe(+$('f-grau').value); });
+    poe(1);
   }
 
-  if (resetBtn) {
-    resetBtn.addEventListener('click', () => {
-      state.step = 1;
-      state.goal = 'linhas';
-      state.naturality = 'sutileza';
-      state.shift = 'Manhã';
-      state.interacted = false;
-      renderStep();
-      renderRecommendation();
-    });
+  function compoe() {
+    const nome = $('f-nome').value.trim(), g = $('f-grau');
+    const t = 'Olá! Vi o site da Dra. Daniela Gabriel.' + (nome ? ' Meu nome é ' + nome + '.' : '') + ' Quero conversar sobre ' + $('f-assunto').value + ' e prefiro que ' + g.options[g.selectedIndex].text + '. Posso ir ' + $('f-turno').value + '. Como agendo uma avaliação?';
+    $('f-enviar').href = ZAP + encodeURIComponent(t);
+  }
+  function frase() {
+    ['f-nome', 'f-assunto', 'f-turno'].forEach(function (i) { $(i).addEventListener('input', compoe); });
+    $('frase').addEventListener('submit', function (e) { e.preventDefault(); $('f-enviar').click(); });
+    document.querySelectorAll('[data-assunto]').forEach(function (a) { a.addEventListener('click', function () { $('f-assunto').value = a.dataset.assunto; compoe(); }); });
   }
 
-  // Botões "Simular este foco" nos cards de protocolos
-  document.querySelectorAll('[data-select-goal]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const goal = btn.getAttribute('data-select-goal');
-      if (goal && GOALS[goal]) {
-        state.goal = goal;
-        state.step = 2;
-        state.interacted = true;
-        renderStep();
-        renderRecommendation();
-
-        const simulatorEl = document.getElementById('simulador');
-        if (simulatorEl) {
-          simulatorEl.scrollIntoView({
-            behavior: prefersReducedMotion ? 'auto' : 'smooth',
-            block: 'start'
-          });
-        }
-      }
-    });
-  });
-
-  renderStep();
-  renderRecommendation();
+  menu(); frase(); limite();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const pronto = document.fonts && document.fonts.load ? Promise.race([document.fonts.load('400 100px "Gilda Display"', 'naturalidade'), new Promise(function (r) { setTimeout(r, 2500); })]) : Promise.resolve();
+    pronto.then(cena, cena);
+  }
 })();
