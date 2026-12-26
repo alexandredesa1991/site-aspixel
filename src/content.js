@@ -144,8 +144,8 @@ export const SHOWCASE_ITEMS = [
     url: 'https://nutrilizi.com.br/',
     image: './previews/preview-eliziani.jpg',
     alt: 'Captura real do site publicado da nutricionista Dra. Eliziani Andrade em nutrilizi.com.br.',
-    summary: 'Site institucional completo com serviços, modalidades presencial e online, modal interativo de agendamento, SEO local e botão direto pro WhatsApp.',
-    metrics: ['4G Ultrarrápido', 'SEO Local', 'Agendamento Interativo', 'WhatsApp Direto'],
+    summary: 'Site institucional completo com serviços, modalidades presencial e online, modal interativo de agendamento, estrutura para aparecer no Google da cidade e botão direto pro WhatsApp.',
+    metrics: ['4G Ultrarrápido', 'Busca Local no Google', 'Agendamento Interativo', 'WhatsApp Direto'],
     cta: 'Abrir nutrilizi.com.br ↗',
   },
   {
@@ -159,7 +159,7 @@ export const SHOWCASE_ITEMS = [
     image: './previews/preview-eduardo.jpg',
     alt: 'Captura real do site publicado da Seibel Engenharia do engenheiro civil Eduardo Seibel em seibelengenharia.com.br.',
     summary: 'Experiência visual em camadas (do terreno à obra pronta) para engenharia civil, com direção de arte sob medida, portfólio técnico e orçamento rápido.',
-    metrics: ['Design Sob Medida', '4G Ultrarrápido', 'SEO Local', 'Orçamento Rápido'],
+    metrics: ['Design Sob Medida', '4G Ultrarrápido', 'Busca Local no Google', 'Orçamento Rápido'],
     cta: 'Abrir seibelengenharia.com.br ↗',
   },
   {
@@ -280,7 +280,7 @@ export const PACKAGES = [
       '<strong>Mapa interativo e horários:</strong> botão "Como chegar" integrado ao Google Maps + links das suas redes sociais',
       '<strong>Ultrarrápido no 4G do celular:</strong> código leve pensado primeiro para telas pequenas, sem travar nem cortar',
       '<strong>1 ano de domínio .com.br grátis + SSL:</strong> registramos no seu nome e deixamos no ar (renovações por conta do cliente)',
-      '<strong>SEO local básico:</strong> título, descrição e estrutura preparados para o Google identificar seu serviço na sua cidade',
+      '<strong>Preparado para o Google:</strong> título, descrição e estrutura que ajudam o Google a identificar seu serviço na sua cidade',
       '<strong>Até 2 rodadas de ajustes:</strong> você revisa a prévia real no celular antes da publicação oficial',
     ],
   },
@@ -305,7 +305,7 @@ export const PACKAGES = [
       '<strong>Formulário inteligente + WhatsApp:</strong> capta pedidos de orçamento com nome e serviço mesmo fora do horário comercial',
       '<strong>Página exclusiva de "Link na Bio":</strong> no seu próprio domínio (substitui Linktree genérico no Instagram)',
       '<strong>Galeria de serviços, equipe ou estrutura:</strong> apresentação visual limpa para gerar confiança antes do primeiro "oi"',
-      '<strong>SEO local avançado por cidade e bairro:</strong> estrutura otimizada para ranquear nas pesquisas da região',
+      '<strong>Otimização para o Google da sua cidade e bairro:</strong> estrutura pensada para ranquear nas pesquisas da região',
       '<strong>Pronto para anúncios (opcional):</strong> instalação de Google Analytics e Pixel do Instagram/Meta inclusa se quiser',
       '<strong>1 ano de domínio .com.br grátis + SSL</strong> (renovações por conta do cliente) + <strong>até 2 rodadas de ajustes</strong>',
     ],
@@ -341,16 +341,16 @@ export const PACKAGES = [
 export const GBP_OFFERS = [
   {
     id: 'gbp-setup',
-    tag: 'ENTREGA ÚNICA · 3 A 5 DIAS',
+    tag: 'ENTREGA ÚNICA · ATÉ 48H ÚTEIS',
     name: 'Setup / Otimização Avulsa',
     priceLabel: 'R$ 290 – R$ 390',
     summary: 'Para colocar sua ficha do Google Maps nos trilhos, corrigir lacunas e aparecer melhor nas buscas do bairro e da cidade.',
     features: [
       'Revisão completa de categorias primária e secundárias',
-      'Padronização de NAP (nome, endereço, telefone e horários)',
-      'Descrição persuasiva com palavras-chave de SEO local',
+      'Padronização de nome, endereço, telefone e horários',
+      'Descrição persuasiva com palavras-chave que seus clientes buscam na cidade',
       'Cadastro estruturado de serviços/produtos com preços e links',
-      'Banco inicial de Perguntas & Respostas (Q&A) e organização de fotos',
+      'Banco inicial de Perguntas & Respostas e organização de fotos',
     ],
     ctaLabel: 'Solicitar Setup no WhatsApp',
     whatsappText: 'Olá, equipe da AS Pixel! Quero informações sobre o Setup / Otimização Avulsa do Google Perfil da Empresa (R$ 290 – R$ 390).',
@@ -359,13 +359,13 @@ export const GBP_OFFERS = [
   {
     id: 'gbp-gestao',
     tag: 'RECORRÊNCIA DEDICADA · SEPARADA DA HOSPEDAGEM',
-    name: 'Gestão Mensal Dedicada de GBP',
+    name: 'Gestão Mensal Dedicada do Google Maps',
     priceLabel: 'Sob diagnóstico',
     summary: 'Acompanhamento contínuo para empresas que querem dominar o topo do Google Maps todo mês e transformar buscas em ligações e rotas.',
     features: [
       'Calendário recorrente de postagens (Updates, ofertas e novidades)',
       'Respostas estratégicas às avaliações positivas, neutras e negativas',
-      'Atualizações frequentes de fotos, serviços, Q&A e feriados',
+      'Atualizações frequentes de fotos, serviços, Perguntas & Respostas e feriados',
       'Monitoramento de concorrência local e sugestões de melhoria',
       'Relatório executivo mensal em PDF (A4) com evolução de cliques e rotas',
     ],
@@ -378,7 +378,7 @@ export const GBP_OFFERS = [
 export const CUSTOM_SYSTEM = {
   eyebrow: 'Frente Especial · Engenharia Sob Medida',
   title: 'Sistemas Web Sob Medida para a operação do seu negócio',
-  body: 'Precisa de painel administrativo, controle de estoque e encomendas, agendamento próprio, CRM interno ou área restrita com login? Projetamos sistemas web rápidos, seguros e feitos exatamente para o seu fluxo — sem mensalidade cara de software engessado.',
+  body: 'Precisa de painel administrativo, controle de estoque e encomendas, agendamento próprio, cadastro de clientes ou área restrita com login? Projetamos sistemas web rápidos, seguros e feitos exatamente para o seu fluxo — sem mensalidade cara de software engessado.',
   useCases: [
     'Painel administrativo & permissões',
     'Controle de estoque e encomendas',
@@ -406,7 +406,7 @@ export const QUOTE_FORMATS = [
     priceLabel: 'R$ 290–390 · Mensal sob diag.',
     priceMin: 290,
     priceMax: 390,
-    delivery: '3 a 5 dias (setup)',
+    delivery: 'Até 48h úteis (setup)',
     mode: 'gbp',
   },
   {

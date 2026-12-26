@@ -10,21 +10,26 @@ Após cada push na branch `main`, o workflow `.github/workflows/deploy.yml` publ
 
 ## Estrutura do projeto
 
-- `index.html` — estrutura semântica da página (Hero, Galeria automática com arraste, 4 passos do processo, Planos & Recorrência, Checkouts, Simulador de Orçamento, FAQ e Rodapé)
-- `src/content.js` — arquivo central de dados (WhatsApp, textos, projetos demonstrativos, pacotes, mensalidades e FAQ)
+- `index.html` — estrutura semântica da página (Hero, Segmentos, Por que vale a pena + calculadora de retorno, Vitrine de projetos e demos, Processo em 4 passos, Raio-X gratuito, Planos + Google Maps + Sistemas, Simulador de Orçamento, FAQ e Rodapé)
+- `src/content.js` — arquivo central de dados (contato, segmentos, vitrine, pacotes, ofertas de Google Maps, mensalidades e FAQ)
 - `src/styles.css` — sistema visual "Faísca & Movimento" (`#0B0C10`, `#F3F0EA`, `#FF4D00`)
-- `src/main.js` — galeria com rolagem contínua + arraste/toque + setas, relógio de Brasília, simulador de orçamento com link para WhatsApp e FAQ
-- `public/media/` — fotos otimizadas dos projetos demonstrativos
+- `src/main.js` — monta as seções a partir do `content.js`: vitrine com filtros, calculadora de retorno, Raio-X, simulador de orçamento com link para WhatsApp e FAQ
+- `src/scroll-engine.js` e `src/scroll-math.js` — rolagem suave (Lenis) e animações de entrada
+- `scripts/scrollshot.mjs` — validação visual em 1440px e 390px (`node scripts/scrollshot.mjs dist`)
+- `public/demos/` — demos navegáveis (Express, Loja e Catálogo WhatsApp)
+- `public/portfolio/` — case Seibel Engenharia
+- `public/previas/` — prévias navegáveis temporárias (`noindex`)
+- `public/previews/` — capturas usadas na vitrine
 - `public/brand/` — arquivos vetoriais SVG da identidade visual AS Pixel
 
-## Como editar seu WhatsApp e conteúdos
+## Como editar contato e conteúdos
 
-Abra `src/content.js` e atualize o bloco `BRAND`:
+Abra `src/content.js` e atualize o bloco `BRAND` (valores atuais):
 
 ```js
 export const BRAND = {
-  whatsappNumber: '5511999999999', // 55 + DDD + número (apenas dígitos)
-  whatsappDisplay: '(11) 99999-9999',
+  whatsappNumber: '5527999197322', // 55 + DDD + número (apenas dígitos)
+  whatsappDisplay: '(27) 99919-7322',
   email: 'contato@aspixel.com.br',
 };
 ```

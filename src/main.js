@@ -402,7 +402,7 @@ function renderPricing() {
           <ul class="systems-stack-list">
             ${CUSTOM_SYSTEM.stack.map((tech) => `<li>${tech}</li>`).join('')}
           </ul>
-          <p class="systems-stack-box__note">Escopo fechado em etapas, banco de dados seguro (RLS) e publicação em infraestrutura rápida.</p>
+          <p class="systems-stack-box__note">Escopo fechado em etapas, banco de dados seguro e publicação em infraestrutura rápida.</p>
         </div>
         <div class="systems-banner__cta">
           <a
@@ -580,7 +580,7 @@ function initConfigurator() {
     } else if (isGbp) {
       setupLabelEl.textContent = 'Setup avulso';
       setupValEl.textContent = `${formatBRL(fmt.priceMin)} – ${formatBRL(fmt.priceMax)}`;
-      monthlyLabelEl.textContent = 'Gestão mensal GBP';
+      monthlyLabelEl.textContent = 'Gestão mensal Google Maps';
       monthlyValEl.textContent = 'Sob diagnóstico';
       deliveryEl.textContent = fmt.delivery;
 
