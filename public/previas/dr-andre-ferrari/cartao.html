@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8" /><meta name="robots" content="noindex" /><title>Cartão</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet" />
+<style>*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;overflow:hidden;position:relative;background:#0B1118;color:#F4ECDF;font-family:'Schibsted Grotesk',sans-serif}
+.foto{position:absolute;left:0;top:-22px;height:652px;-webkit-mask:linear-gradient(90deg,#000 78%,transparent)}canvas{position:absolute;inset:0;width:1200px;height:630px}
+.pe{position:absolute;inset:auto 0 0;padding:190px 56px 40px;background:linear-gradient(transparent,rgba(8,12,18,.86) 55%,#0B1118)}h1{font:500 124px/.9 'Newsreader',serif;letter-spacing:-.03em}p{font-size:30px;margin-top:20px;display:flex;justify-content:space-between}b{font-weight:500;color:#FFB081}</style></head>
+<body><img class="foto" src="./assets/dr-andre.webp" alt="" /><canvas id="cv" width="2400" height="1260"></canvas><div class="pe"><h1>Dr. André Ferrari</h1><p><span>Nenhum rosto se repete.</span><b>Cirurgia da face · Guarapari - ES</b></p></div>
+<div hidden><section id="topo-cena"></section><header id="barra"></header></div><script src="./app.js"></script><script>const {perfil,desenha,NOITE}=window.__rosto,c=document.getElementById('cv').getContext('2d');c.scale(2,2);const P=perfil(4);desenha(c,P.xy,P.mapa,1,{x:640,y:252,s:4.1},NOITE,1,[]);</script></body></html>
