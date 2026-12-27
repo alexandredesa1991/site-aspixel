@@ -4,3 +4,6 @@ dist/
 *.log
 .env
 .env.*
+
+# capturas de teste do scrollshot
+shots/
