@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-formato="Só o Google" data-nome="Trinco Chaveiro">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A ficha antes e depois | Exemplo da AS Pixel</title>
+  <meta name="description" content="Exemplo de como fica a ficha de uma empresa no Google antes e depois da arrumação. Empresa inventada pela AS Pixel." />
+  <meta name="robots" content="noindex" /><meta name="theme-color" content="#B9BDC6" /><link rel="icon" type="image/svg+xml" href="/brand/icon-avatar.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Albert+Sans:wght@400..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./estilo.css" />
+</head>
+<body>
+  <div class="ex-faixa"></div>
+  <main>
+    <section class="duelo" id="duelo" style="--x:50%">
+      <h1 class="so">A mesma empresa no Google, antes e depois</h1>
+      <div class="lado lado--antes"><p class="grito">Parece<br />fechada.</p><p class="tag">Antes</p>
+        <div class="fone"><div class="ficha">
+          <div class="fotos vazia"><span>Sem fotos</span></div>
+          <h2>trinco</h2><p class="linha">Loja</p><p class="ruim">Fechado. Abre segunda</p>
+          <div class="acoes"><span>Rotas</span><span class="off">Ligar</span><span class="off">Site</span></div>
+          <p>Rua das Laranjeiras</p><p class="ruim">Telefone não informado</p>
+          <div class="fala"><b>Uma cliente perguntou</b>Vocês atendem de madrugada?</div><p class="ruim">Sem resposta há 8 meses</p>
+        </div></div>
+      </div>
+      <div class="lado lado--depois"><p class="grito">Está<br />aberta.</p><p class="tag">Depois</p>
+        <div class="fone"><div class="ficha">
+          <div class="fotos"><img src="./fachada.webp" alt="" /><img src="./fechadura.webp" alt="" /><img src="./aberta.webp" alt="" /></div>
+          <h2>Trinco Chaveiro</h2><p class="linha">Chaveiro</p><p class="bom">Aberto agora. Plantão 24 horas</p>
+          <div class="acoes"><span>Rotas</span><span>Ligar</span><span>Site</span></div>
+          <p>Rua das Laranjeiras, 214, Centro</p><p>Abertura de porta, cópia, troca de segredo</p>
+          <div class="fala"><b>Uma cliente perguntou</b>Vocês atendem de madrugada?</div><div class="fala fala--dono"><b>Resposta da Trinco</b>Atendemos. Pode chamar a qualquer hora.</div>
+        </div></div>
+      </div>
+      <div class="puxador" aria-hidden="true"><i></i></div>
+      <input type="range" id="faixa" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois" />
+    </section>
+    <section class="troca">
+      <h2>O que foi arrumado</h2>
+      <ul>
+        <li><b>Nome</b><s>trinco</s><span>Trinco Chaveiro</span></li><li><b>Categoria</b><s>Loja</s><span>Chaveiro</span></li><li><b>Horário</b><s>Sem plantão, fechado no sábado</s><span>Balcão e plantão 24 horas</span></li><li><b>Fotos</b><s>Nenhuma</s><span>Fachada, serviço e equipe</span></li><li><b>Serviços</b><s>Em branco</s><span>Seis serviços, com descrição</span></li><li><b>Contato</b><s>Sem telefone</s><span>Telefone, WhatsApp e link</span></li><li><b>Perguntas</b><s>Sem resposta</s><span>Respondidas em nome da casa</span></li>
+      </ul>
+    </section>
+    <section class="como"><h2>Você só libera o acesso. A gente faz o resto em até 48 horas úteis.</h2><p>A ficha continua sua, no seu e-mail. Quando terminar, você recebe a lista do que mudou e pode tirar o nosso acesso.</p><button type="button" id="quero">Quero arrumar a minha</button><small>O desenho da ficha é ilustrativo, não é uma tela do Google. Arrumar a ficha não garante posição na busca.</small></section>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

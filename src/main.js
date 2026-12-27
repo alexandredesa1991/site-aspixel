@@ -1,4 +1,4 @@
-import { ADICIONAIS, FORMATOS, MENSAIS, RAMOS } from './content.js';
+import { ADICIONAIS, FORMATOS, MENSAIS, NOTA, RAMOS } from './content.js';
 import { faixa, reais, zap } from './paginas.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -26,6 +26,8 @@ function orcamento() {
     const ad = site ? ADICIONAIS.filter((a) => $(`[data-ad="${a.id}"] input`).checked) : [];
     const soma = ad.reduce((s, a) => s + a.preco, 0), total = fmt.min == null ? fmt : { min: fmt.min + soma, max: fmt.max + soma };
     $('#opc-mensal').hidden = $('#opc-ad').hidden = $('#n-sempre').hidden = !site;
+    // As outras telas do exemplo só baixam quando o formato é aberto
+    $$('[data-src], [data-srcset]', $(`#f-${fmt.id}`).parentElement).forEach((x) => { for (const k of ['srcset', 'src']) if (x.dataset[k]) { x[k] = x.dataset[k]; x.removeAttribute(`data-${k}`); } });
     $('#n-nome').textContent = fmt.nome; $('#n-valor').textContent = fmt.min == null ? 'Valor a combinar' : faixa(total); $('#n-prazo').textContent = fmt.prazo;
     $('#n-lin-mensal').hidden = !site; $('#n-mensal').textContent = men.preco ? `${reais(men.preco)}, plano ${men.nome}` : 'sem mensalidade';
     $('#n-lin-ad').hidden = !ad.length; $('#n-ad').textContent = ad.map((a) => a.nome).join(', ');
@@ -57,7 +59,7 @@ function ramos() {
 
 /* ---------- O que muda com a rolagem fora da abertura ---------- */
 const obras = $$('[data-obra]').map((el) => ({ el, trocas: $$('.tela', el).map((t) => $$('[data-troca]', t)) }));
-const etapas = $$('.etapa'), topo = $('#topo'), cena = $('.cena');
+const topo = $('#topo'), cena = $('.cena');
 function rolagem() {
   const vh = innerHeight, viva = raiz.classList.contains('viva');
   const fimCena = cena.getBoundingClientRect().bottom;
@@ -68,20 +70,24 @@ function rolagem() {
     const preso = r.height > vh * 1.5, p = preso ? limitar(-r.top / (r.height - vh)) : limitar((vh * 0.55 - r.top) / (r.height * 0.75));
     o.trocas.forEach((t) => t.forEach((img, i) => { img.style.opacity = limitar((p - (0.24 + i * 0.36)) / 0.12); }));
   }
-  const e0 = etapas[0].parentElement.getBoundingClientRect();
-  if (e0.top < vh && e0.bottom > 0) {
-    const p = limitar((vh * 0.82 - e0.top) / (innerWidth > 900 ? vh * 0.5 : e0.height * 0.95));
-    etapas.forEach((el, i) => el.style.setProperty('--p', limitar(p * 4 - i).toFixed(3)));
-  }
 }
 
 mensagens(); orcamento(); analise(); ramos();
 let marcado = false;
 const pedir = () => { if (!marcado) { marcado = true; requestAnimationFrame(() => { marcado = false; rolagem(); }); } };
 addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir, { passive: true }); rolagem();
-new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { e[0].target.classList.add('visto'); o.disconnect(); } }, { threshold: 0.35 }).observe($('#placar'));
 
 if (raiz.classList.contains('viva')) {
   const parar = () => { raiz.classList.remove('viva'); rolagem(); };
+  import('./cena/etapas.js').then(({ etapas }) => {
+    const marcar = (sec) => { const li = $$('.etapa', sec); let e = -1; return (k) => { if (k !== e) { e = k; li.forEach((x, i) => { x.classList.toggle('na-vez', i === k); x.classList.toggle('ja-foi', i < k); }); } }; };
+    const pg = $('#pagamento'), vezPg = marcar(pg), nt = $('#analise'), vezNt = marcar(nt), soma = NOTA.map((_, i) => NOTA.slice(0, i + 1).reduce((s, x) => s + x.pontos, 0));
+    const c = etapas(pg, { familia: 'pagar:azul', n: 3, giro: -0.4, cores: Array(4).fill('#8FB4FF'), dia: [1, 1, 1, 1], parar, mudar(p, e) { vezPg(e); $('#metades').style.setProperty('--p', limitar(p - 2).toFixed(3)); } });
+    $$('input[name="cor"]').forEach((i) => i.addEventListener('change', () => c.variar(`pagar:${i.value}`)));
+    etapas(nt, { familia: 'vitrine', n: 5, giro: -0.5, cores: ['#14151C', '#191B2A', '#232748', '#2F3A73', '#F2A03A', '#FFC533'], dia: [0, 0.03, 0.1, 0.3, 0.9, 1], parar, mudar(p, e) {
+      vezNt(e); const i = Math.min(4, Math.floor(p)), v = Math.round(soma[i] + (soma[i + 1] - soma[i]) * (p - i));
+      $('#nota-valor').textContent = v; $('#nota-legenda').textContent = v === 94 ? 'de 100 é onde esta loja pode chegar' : 'de 100'; $('#regua').style.transform = `scaleX(${v / 100})`; nt.classList.toggle('clara', p > 3.45);
+    } });
+  }).catch(parar);
   import('./cena/cena.js').then(({ iniciar }) => { const c = iniciar({ inicial: figuraInicial, ramos: RAMOS.map((r) => r.figura), parar }); if (c) aoTrocar = c.trocar; else parar(); }).catch(parar);
 }

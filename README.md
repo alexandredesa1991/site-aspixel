@@ -15,10 +15,12 @@ Após cada push na branch `main`, o workflow `.github/workflows/deploy.yml` publ
 - `src/paginas.js` e `vite.config.js` — transformam o `content.js` em HTML durante o build
 - `src/styles.css` — sistema visual dos cubos (laranja `#FF4D00`, grafite `#14151C`, papel `#F3F0EA`, céu `#8FB4FF`)
 - `src/main.js` — mensagens do WhatsApp, orçamento, análise e o que muda com a rolagem
-- `src/cena/` — a abertura em cubos: `modelos.js` (objetos), `motor.js` (desenho em WebGL2) e `cena.js` (rolagem)
+- `src/cena/` — as cenas em cubos: `modelos.js` (objetos da abertura), `familias.js` (pagamento e loja do Google, por etapas), `motor.js` (desenho em WebGL2), `cena.js` e `etapas.js` (rolagem), `ajudante.js` (monta as etapas sem travar a página)
+- `public/exemplos/` — um exemplo navegável para cada oferta: `chaveiro` (Presença Express), `marcenaria` (Site Profissional), `ceramica` (Loja Virtual), `google` (Só o Google) e `sistema` (Sistema sob medida). `cena3d.js` desenha as peças em 3D e `exemplo.js` traz a faixa e a janela de mensagem
+- `scripts/exemplos.mjs` — gera as fotos das peças e as capas de `public/exemplos/capas/`
 - `scripts/imagens.mjs` — gera as imagens paradas de `public/cena/` e o cartão do link `public/brand/og-2027.jpg`
 - `scripts/scrollshot.mjs` — validação visual em 1440px e 390px (`node scripts/scrollshot.mjs dist`)
-- `public/demos/` — demos navegáveis (Express, Loja e Catálogo WhatsApp)
+- `public/demos/` — demos antigas (Express, Loja e Catálogo WhatsApp), fora da página inicial desde 26/12/2026; os endereços continuam no ar
 - `public/portfolio/` — case Seibel Engenharia
 - `public/previas/` — prévias navegáveis temporárias (`noindex`)
 - `public/trabalhos/` — capturas usadas na página inicial

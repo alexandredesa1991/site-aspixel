@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-formato="Presença Express" data-nome="Trinco Chaveiro">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trinco Chaveiro | Exemplo da AS Pixel</title>
+  <meta name="description" content="Exemplo de site de uma página só, no formato Presença Express. Empresa inventada pela AS Pixel." />
+  <meta name="robots" content="noindex" /><meta name="theme-color" content="#22304A" /><link rel="icon" type="image/svg+xml" href="/brand/icon-avatar.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./estilo.css" />
+</head>
+<body>
+  <div class="ex-faixa"></div>
+  <header class="topo"><a class="marca" href="#inicio">Trinco</a><button class="chamar" data-chamar type="button">Chamar agora</button></header>
+  <main>
+    <section class="porta cena" id="inicio">
+      <div class="porta__palco">
+        <img class="porta__foto" src="./porta.webp" alt="" />
+        <canvas aria-hidden="true"></canvas>
+        <h1><span class="p1">Trancou?</span><span class="p2" aria-hidden="true">Calma.</span><span class="p3">A gente abre.</span></h1>
+        <p class="porta__pe">Chaveiro de plantão, de dia e de madrugada.<br />Role a tela e gire a chave.</p>
+      </div>
+    </section>
+
+    <section class="onde" id="situacao">
+      <h2>O que ficou do lado de dentro?</h2>
+      <form id="form">
+        <fieldset><legend class="so">Situação</legend>
+          <label><input type="radio" name="s" value="0" checked /><span>Eu</span></label>
+          <label><input type="radio" name="s" value="1" /><span>A chave do carro</span></label>
+          <label><input type="radio" name="s" value="2" /><span>A loja inteira</span></label>
+          <label><input type="radio" name="s" value="3" /><span>O cofre</span></label>
+        </fieldset>
+        <svg id="chave" viewBox="0 0 700 190" role="img" aria-label="Uma chave cortada para a situação escolhida"><path id="corte" /><circle cx="105" cy="95" r="36" fill="#FFD04F" /></svg>
+        <div class="resposta" aria-live="polite"><p id="r-texto"></p><dl><div><dt>Chegada</dt><dd id="r-tempo"></dd></div><div><dt>Valor</dt><dd id="r-valor"></dd></div></dl></div>
+        <label class="rua"><span>Rua e ponto de referência</span><input type="text" id="rua" autocomplete="off" /></label>
+        <button type="submit" class="grande">Chamar o Trinco</button>
+      </form>
+    </section>
+
+    <section class="precos" id="servicos">
+      <h2>Preço antes da porta abrir</h2>
+      <ul>
+        <li><b>Cópia de chave comum</b><span>R$ 12</span></li><li><b>Chave tetra</b><span>R$ 35</span></li><li><b>Troca de segredo</b><span>R$ 90</span></li><li><b>Abertura de porta</b><span>desde R$ 80</span></li><li><b>Chave codificada de carro</b><span>desde R$ 280</span></li><li><b>Instalação de fechadura digital</b><span>R$ 180</span></li>
+      </ul>
+      <p>De madrugada, a abertura custa R$ 40 a mais. A gente avisa antes de sair.</p>
+    </section>
+
+    <section class="agora">
+      <p class="relogio"><time id="hora">23:41</time></p>
+      <h2 id="agora-t">Tem gente acordada aqui.</h2>
+      <p>Balcão: segunda a sábado, das 8h às 18h, na Rua das Laranjeiras, 214.<br />Plantão na rua: todos os dias, a qualquer hora, em toda a cidade.</p>
+      <button class="grande" data-chamar type="button">Chamar no WhatsApp</button>
+    </section>
+  </main>
+  <footer>Trinco Chaveiro. Trocamos segredo, guardamos segredo.</footer>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,23 +1,23 @@
 // Modelos feitos de cubos. Cada função "pinta" o espaço: recebe x, y, z inteiros e devolve uma cor ou nada.
 // Nada aqui é arquivo baixado: os objetos nascem do código, no aparelho de quem visita.
 
-const C = {
+export const C = {
   papel: '#F7F3EA', branco: '#FFFFFF', grafite: '#15161D', chumbo: '#2B2D38', cinza: '#9A9CA8', gelo: '#DDE3EC',
   laranja: '#FF4D00', azul: '#2F6BFF', azulClaro: '#8FC0FF', amarelo: '#FFC21A', vermelho: '#E5262B',
   verde: '#28B35A', folha: '#5CCB3F', mata: '#1F7A3F', pao: '#F0A848', paoEscuro: '#D98A2B', carne: '#5B2A17',
   caramelo: '#C9812F', carameloEscuro: '#A5641F', telha: '#B8391B', madeira: '#8A5230', whats: '#20C45A',
 };
 
-const ruido = (x, y, z = 0) => {
+export const ruido = (x, y, z = 0) => {
   const s = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453;
   return s - Math.floor(s);
 };
-const caixa = (x, y, z, cx, cy, cz, a, b, c, r = 0) => {
+export const caixa = (x, y, z, cx, cy, cz, a, b, c, r = 0) => {
   const qx = Math.abs(x - cx) - a + r, qy = Math.abs(y - cy) - b + r, qz = Math.abs(z - cz) - c + r;
   return Math.hypot(Math.max(qx, 0), Math.max(qy, 0), Math.max(qz, 0)) + Math.min(Math.max(qx, qy, qz), 0) - r;
 };
-const elipse = (x, y, z, cx, cy, cz, a, b, c) => Math.hypot((x - cx) / a, (y - cy) / b, (z - cz) / c) - 1;
-const capsula = (x, y, z, a, b, r1, r2 = r1) => {
+export const elipse = (x, y, z, cx, cy, cz, a, b, c) => Math.hypot((x - cx) / a, (y - cy) / b, (z - cz) / c) - 1;
+export const capsula = (x, y, z, a, b, r1, r2 = r1) => {
   const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], p = [x - a[0], y - a[1], z - a[2]];
   const t = Math.min(1, Math.max(0, (p[0] * d[0] + p[1] * d[1] + p[2] * d[2]) / (d[0] ** 2 + d[1] ** 2 + d[2] ** 2)));
   return Math.hypot(p[0] - d[0] * t, p[1] - d[1] * t, p[2] - d[2] * t) - (r1 + (r2 - r1) * t);
@@ -206,9 +206,9 @@ function conversa(x, y, z) {
 }
 
 /* ---------- Do desenho para a lista de cubos ---------- */
-const cor = (h) => [1, 3, 5].map((i) => ((parseInt(h.slice(i, i + 2), 16) / 255) ** 2.2));
+export const cor = (h) => [1, 3, 5].map((i) => ((parseInt(h.slice(i, i + 2), 16) / 255) ** 2.2));
 
-export function montar(pinta, lim = 20) {
+export function montar(pinta, lim = 20, fixo = null) {
   const m = new Map(), k = (x, y, z) => (x + 64) * 16384 + (y + 64) * 128 + (z + 64);
   for (let x = -lim; x <= lim; x++) for (let y = -2; y <= 40; y++) for (let z = -lim; z <= lim; z++) {
     const c = pinta(x, y, z); if (c) m.set(k(x, y, z), c);
@@ -230,9 +230,10 @@ export function montar(pinta, lim = 20) {
       }
       return 1 - Math.min(1, (n / t) * 1.05);
     });
-    const p = [x, y, z]; p.forEach((q, i) => { min[i] = Math.min(min[i], q); max[i] = Math.max(max[i], q); });
-    v.push({ p, c: cor(c), ao });
+    const p = [x, y, z]; if (!fixo) p.forEach((q, i) => { min[i] = Math.min(min[i], q); max[i] = Math.max(max[i], q); });
+    v.push({ p, id: k(x, y, z), c: typeof c === 'string' ? cor(c) : c, ao });
   }
+  if (fixo) { min = fixo[0]; max = fixo[1]; }
   const meio = [(min[0] + max[0]) / 2, 0, (min[2] + max[2]) / 2];
   v.forEach((q) => { q.p = [q.p[0] - meio[0], q.p[1] - min[1] + 0.5, q.p[2] - meio[2]]; });
   v.sort((a, b) => a.p[1] - b.p[1] || Math.atan2(a.p[2], a.p[0]) - Math.atan2(b.p[2], b.p[0]));

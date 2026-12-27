@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-formato="Loja Virtual" data-nome="Três Voltas Cerâmica">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Três Voltas Cerâmica | Exemplo da AS Pixel</title>
+  <meta name="description" content="Exemplo de loja virtual com carrinho, entrega e painel do dono. Empresa inventada pela AS Pixel." />
+  <meta name="robots" content="noindex" /><meta name="theme-color" content="#C7B3EE" /><link rel="icon" type="image/svg+xml" href="/brand/icon-avatar.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..900&family=Figtree:wght@400..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./estilo.css" />
+</head>
+<body>
+  <div class="ex-faixa"></div>
+  <header class="topo"><a class="marca" href="#inicio">três voltas</a><nav><a href="#loja">Loja</a><a href="#dono">Painel do dono</a></nav><button type="button" class="sacola" id="abrir">Sacola <b id="conta">0</b></button></header>
+  <main>
+    <section class="cena" id="inicio"><div class="palco">
+      <p class="g g0" aria-hidden="true">barro</p><p class="g g1" aria-hidden="true">centra</p><p class="g g2" aria-hidden="true">abre</p><p class="g g3" aria-hidden="true">sobe</p><p class="g g4" aria-hidden="true">queima</p>
+      <img src="./p/vaso-azul.webp" alt="" /><canvas aria-hidden="true"></canvas>
+      <div class="fala"><h1>Louça de barro, feita uma por uma no torno.</h1><a class="bt" href="#loja">Ver as peças</a></div>
+      <p class="nota" id="nota" aria-hidden="true"></p>
+    </div></section>
+
+    <section class="loja" id="loja">
+      <div class="loja__cab"><h2>Saiu do forno</h2>
+        <div class="filtros"><label class="busca"><span class="so">Procurar peça</span><input type="search" id="busca" placeholder="Procurar" /></label>
+          <div role="group" aria-label="Categorias"><button type="button" data-tipo="" aria-pressed="true">Tudo</button><button type="button" data-tipo="mesa" aria-pressed="false">Mesa</button><button type="button" data-tipo="flores" aria-pressed="false">Flores</button></div></div>
+      </div>
+      <ul class="prateleiras" id="lista"></ul><p id="vazio" hidden>Nenhuma peça com esse nome. Tente “caneca” ou “vaso”.</p>
+    </section>
+
+    <section class="dono" id="dono">
+      <div><h2>O lado de quem vende</h2><p>Mude um preço ou zere um estoque aqui. A loja acima muda na hora. É assim que o dono cuida da própria vitrine, sem depender de ninguém.</p></div>
+      <table><thead><tr><th scope="col">Peça</th><th scope="col">Preço</th><th scope="col">Estoque</th></tr></thead><tbody id="painel"></tbody></table>
+    </section>
+  </main>
+  <footer><p>Três Voltas Cerâmica. Se chegar quebrado, a gente faz outro.</p></footer>
+
+  <dialog id="peca" aria-labelledby="pc-nome"><div class="peca">
+    <button type="button" class="fechar" aria-label="Fechar">×</button>
+    <div class="peca__tela"><img id="pc-foto" alt="" /><canvas id="pc-tela" aria-hidden="true"></canvas><small id="pc-dica">Arraste para girar</small></div>
+    <div class="peca__txt"><h2 id="pc-nome"></h2><p id="pc-medida"></p><p class="valor" id="pc-preco"></p><fieldset id="pc-cores"><legend>Esmalte</legend></fieldset><button type="button" class="bt" id="pc-por">Pôr na sacola</button><p class="miudo">Pode ir ao forno e ao micro-ondas. Cada peça sai um pouco diferente da outra.</p></div>
+  </div></dialog>
+
+  <dialog id="saco" aria-labelledby="sc-t"><div class="saco">
+    <button type="button" class="fechar" aria-label="Fechar">×</button><h2 id="sc-t">Sua sacola</h2>
+    <ul id="itens"></ul>
+    <form id="fechar"><fieldset><legend>Entrega</legend><label><input type="radio" name="e" value="0" checked /><span>Buscar no ateliê <b>grátis</b></span></label><label><input type="radio" name="e" value="12" /><span>Na cidade <b>R$ 12</b></span></label><label><input type="radio" name="e" value="38" /><span>Correios <b>R$ 38</b></span></label></fieldset>
+      <fieldset><legend>Pagamento</legend><label><input type="radio" name="pg" value="Pix" checked /><span>Pix</span></label><label><input type="radio" name="pg" value="Cartão" /><span>Cartão</span></label><label><input type="radio" name="pg" value="Combinar no WhatsApp" /><span>Combinar no WhatsApp</span></label></fieldset>
+      <p class="total">Total <b id="total"></b></p><button class="bt" type="submit">Fechar pedido</button></form>
+  </div></dialog>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

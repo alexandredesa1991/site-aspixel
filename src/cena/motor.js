@@ -1,5 +1,6 @@
 // Desenha milhares de cubos com luz, sombra e cantos escurecidos. WebGL 2 puro, sem biblioteca.
 import { modelo } from './modelos.js';
+import { familia } from './familias.js';
 
 /* ---------- Contas de matriz (colunas) ---------- */
 const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o; };
@@ -42,7 +43,9 @@ void main(){
   float alvo = clamp(pB.y*uSB/24., 0., 1.);
   float atraso = mix(alvo, rnd, .42);
   float e = clamp(uT*1.75 - atraso*.75, 0., 1.);
-  float s = e*e*(3.-2.*e), m = sin(3.14159*s);
+  float s = e*e*(3.-2.*e);
+  // Cubo que não muda de lugar fica quieto: só o que é novo se mexe
+  float m = sin(3.14159*s)*smoothstep(.02, .2, distance(pA.xyz*uSA, pB.xyz*uSB)+abs(pA.w*uSA-pB.w*uSB));
   vec3 a = ry(uYA)*(pA.xyz*uSA), b = ry(uYB)*(pB.xyz*uSB);
   vec3 c = mix(a, b, s);
   float g = rnd*6.2831;
@@ -74,8 +77,10 @@ float luz(vec3 w, float raio, int n, float vies){
 const FRAG = `#version 300 es
 precision highp float; precision highp int;
 in vec3 vN, vC, vW, vL, vO, vU; in float vM; out vec4 cor;
-uniform vec3 uL, uOlho, uFundo; ${SOMBRA}
+uniform vec3 uL, uOlho, uFundo; uniform float uDia; ${SOMBRA}
 void main(){
+  // Cor acima de 1 é luz acesa
+  float forte = max(vC.r, max(vC.g, vC.b)), acesa = smoothstep(1., 3., forte); vec3 tinta = vC/max(1., forte);
   vec3 n = normalize(vN), v = normalize(uOlho-vW), l = normalize(vL);
   vec3 p = max(l,0.), q = max(-l,0.); p*=p; q*=q;
   float ao = mix(dot(p,vO)+dot(q,vU), 1., vM); ao = .28+.72*ao;
@@ -83,10 +88,10 @@ void main(){
   float s = nl>0. ? luz(vW+n*.35, .0035, 6, .0012) : 0.;
   float chao = smoothstep(0., 7., vW.y);
   vec3 ceu = mix(uFundo*.62*mix(.55,1.,chao), vec3(1.0,1.02,1.08), n.y*.5+.5);
-  vec3 dif = vec3(1.0,.95,.88)*2.05*nl*s + ceu*.86*ao;
-  vec3 h = normalize(uL+v); float sp = pow(max(dot(n,h),0.),42.)*.32*s;
-  float fr = pow(1.-max(dot(n,v),0.),4.)*.16*ao;
-  vec3 c = vC*dif*.68 + sp + fr*ceu;
+  vec3 dif = mix(vec3(.30,.38,.66), vec3(1.0,.95,.88)*2.05, uDia)*nl*s + ceu*mix(vec3(.24,.28,.44), vec3(.86), uDia)*ao;
+  vec3 h = normalize(uL+v); float sp = pow(max(dot(n,h),0.),42.)*.32*s*mix(.25,1.,uDia);
+  float fr = pow(1.-max(dot(n,v),0.),4.)*.16*ao*mix(.35,1.,uDia);
+  vec3 c = tinta*dif*.68 + sp + fr*ceu + tinta*acesa*1.15;
   c = c*(1.+c*.11)/(1.+c*.36);
   cor = vec4(pow(clamp(c,0.,1.), vec3(1./2.2)), 1.);
 }`;
@@ -105,7 +110,7 @@ void main(){
   cor = vec4(uTinta*a, a);
 }`;
 
-export function criarMotor(canvas, { nitidez = 2, sombra = 1536 } = {}) {
+export function criarMotor(canvas, { nitidez = 2, sombra = 1536, max: MAX = 2600 } = {}) {
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: false });
   if (!gl) return null;
   const prog = (v, f) => {
@@ -121,7 +126,7 @@ export function criarMotor(canvas, { nitidez = 2, sombra = 1536 } = {}) {
   };
   const cubos = prog(VERT, FRAG), fundo = prog(VERT, '#version 300 es\nprecision mediump float; void main(){}'), chao = prog(CHAO_V, CHAO_F);
 
-  const g = cubo(), MAX = 2600, CAMPOS = 13;
+  const g = cubo(), CAMPOS = 13;
   const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
   const buf = (d, uso = gl.STATIC_DRAW) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, uso); return b; };
   const attr = (l, n, passo = 0, ini = 0, div = 0) => { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, gl.FLOAT, false, passo, ini); gl.vertexAttribDivisor(l, div); };
@@ -137,8 +142,14 @@ export function criarMotor(canvas, { nitidez = 2, sombra = 1536 } = {}) {
   const quadro = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, quadro); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, mapa, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
 
   const formas = new Map();
+  const receber = (fam, l) => l.forEach((m, i) => formas.set(`${fam}#${i}`, { ...m, esc: 24 / Math.max(m.alt, m.larg * 0.86) }));
   function forma(nome) {
     if (formas.has(nome)) return formas.get(nome);
+    if (nome.includes('#')) {
+      const [fam] = nome.split('#');
+      receber(fam, familia(fam, MAX));
+      return formas.get(nome);
+    }
     const m = modelo(nome), d = new Float32Array(MAX * CAMPOS), n = m.v.length;
     for (let i = 0; i < MAX; i++) {
       // Sobram cubos: eles esperam escondidos dentro de outro, com tamanho zero
@@ -189,7 +200,7 @@ export function criarMotor(canvas, { nitidez = 2, sombra = 1536 } = {}) {
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, mapa);
     comuns(cubos); const u = cubos.u;
     gl.uniformMatrix4fv(u.uVP, false, VP); gl.uniform2fv(u.uNdc, ndc); gl.uniform1i(u.uMapa, 0); gl.uniformMatrix4fv(u.uLuzVP, false, luzVP);
-    gl.uniform3fv(u.uL, L); gl.uniform3fv(u.uOlho, olho); gl.uniform3fv(u.uFundo, e.fundo);
+    gl.uniform3fv(u.uL, L); gl.uniform3fv(u.uOlho, olho); gl.uniform3fv(u.uFundo, e.fundo); gl.uniform1f(u.uDia, e.dia ?? 1);
     gl.drawArraysInstanced(gl.TRIANGLES, 0, g.q, MAX);
     // 3. A sombra no chão, transparente, para cair sobre qualquer cor de página
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.disable(gl.CULL_FACE);
@@ -198,7 +209,7 @@ export function criarMotor(canvas, { nitidez = 2, sombra = 1536 } = {}) {
     gl.uniform2f(c.uPe, mix(fa.larg * fa.esc, fb.larg * fb.esc) * 0.52, mix(fa.prof * fa.esc, fb.prof * fb.esc) * 0.62);
     gl.bindVertexArray(vaoChao); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.depthMask(true); gl.bindVertexArray(null);
   }
-  return { desenhar, forma, linear, reduzir() { fator = Math.max(0.55, fator * 0.8); }, get fator() { return fator; }, gl };
+  return { desenhar, forma, receber, tem: (nome) => formas.has(nome), linear, reduzir() { fator = Math.max(0.55, fator * 0.8); }, get fator() { return fator; }, gl };
 }
 export { linear };
 export { OFICIOS, guardar } from "./modelos.js";

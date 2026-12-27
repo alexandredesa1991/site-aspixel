@@ -1,0 +1,135 @@
+{
+  "target": "dist",
+  "url": "http://127.0.0.1:53782/",
+  "stops": [
+    0,
+    25,
+    50,
+    75,
+    100
+  ],
+  "views": {
+    "desktop": {
+      "viewport": "1440x900",
+      "motion": "no-preference",
+      "shots": [
+        {
+          "stop": "first paint",
+          "file": "C:\\Users\\alexa\\Desktop\\ASPIXEL\\site-aspixel\\shots\\desktop-first-paint.png"
+        },
+        {
+          "stop": "0%",
+          "file": "C:\\Users\\alexa\\Desktop\\ASPIXEL\\site-aspixel\\shots\\desktop-000.png",
+          "scrollY": 0,
+          "sameAsPrevious": false
+        },
+        {
+          "stop": "25%",
+          "file": "C:\\Users\\alexa\\Desktop\\ASPIXEL\\site-aspixel\\shots\\desktop-025.png",
+          "scrollY": 4266,
+          "sameAsPrevious": false
+        },
+        {
+          "stop": "50%",
+          "file": "C:\\Users\\alexa\\Desktop\\ASPIXEL\\site-aspixel\\shots\\desktop-050.png",
+          "scrollY": 8800,
+          "sameAsPrevious": false
+        },
+        {
+          "stop": "75%",
+          "file": "C:\\Users\\alexa\\Desktop\\ASPIXEL\\site-aspixel\\shots\\desktop-075.png",
+          "scrollY": 13343,
+          "sameAsPrevious": false
+        },
+        {
+          "stop": "100%",
+          "file": "C:\\Users\\alexa\\Desktop\\ASPIXEL\\site-aspixel\\shots\\desktop-100.png",
+          "scrollY": 17884,
+          "sameAsPrevious": false
+        }
+      ],
+      "sideways": {
+        "sideways": false,
+        "culprits": []
+      },
+      "title": "AS Pixel | Sites com a cara do seu negócio",
+      "screens": 21.2,
+      "ground": {
+        "html": "rgba(0, 0, 0, 0)",
+        "body": "rgb(243, 240, 234)"
+      },
+      "loadedFonts": [
+        "Special Gothic",
+        "Special Gothic Expanded One"
+      ],
+      "h1": {
+        "text": "Seu negócio tem cara própria. O site também vai ter.",
+        "font": "Special Gothic Expanded One"
+      },
+      "brokenImages": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": []
+    },
+    "mobile": {
+      "viewport": "390x844",
+      "motion": "no-preference",
+      "shots": [
+        {
+          "stop": "0%",
+          "file": "C:\\Users\\alexa\\Desktop\\ASPIXEL\\site-aspixel\\shots\\mobile-000.png",
+          "scrollY": 0,
+          "sameAsPrevious": false
+        },
+        {
+          "stop": "25%",
+          "file": "C:\\Users\\alexa\\Desktop\\ASPIXEL\\site-aspixel\\shots\\mobile-025.png",
+          "scrollY": 4137,
+          "sameAsPrevious": false
+        },
+        {
+          "stop": "50%",
+          "file": "C:\\Users\\alexa\\Desktop\\ASPIXEL\\site-aspixel\\shots\\mobile-050.png",
+          "scrollY": 8495,
+          "sameAsPrevious": false
+        },
+        {
+          "stop": "75%",
+          "file": "C:\\Users\\alexa\\Desktop\\ASPIXEL\\site-aspixel\\shots\\mobile-075.png",
+          "scrollY": 12893,
+          "sameAsPrevious": false
+        },
+        {
+          "stop": "100%",
+          "file": "C:\\Users\\alexa\\Desktop\\ASPIXEL\\site-aspixel\\shots\\mobile-100.png",
+          "scrollY": 17278,
+          "sameAsPrevious": false
+        }
+      ],
+      "sideways": {
+        "sideways": false,
+        "culprits": []
+      },
+      "title": "AS Pixel | Sites com a cara do seu negócio",
+      "screens": 21.8,
+      "ground": {
+        "html": "rgba(0, 0, 0, 0)",
+        "body": "rgb(243, 240, 234)"
+      },
+      "loadedFonts": [
+        "Special Gothic",
+        "Special Gothic Expanded One"
+      ],
+      "h1": {
+        "text": "Seu negócio tem cara própria. O site também vai ter.",
+        "font": "Special Gothic Expanded One"
+      },
+      "brokenImages": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": []
+    }
+  }
+}

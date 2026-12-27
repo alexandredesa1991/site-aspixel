@@ -6,7 +6,6 @@ export const BRAND = {
   whatsappNumber: '5527999197322',
   whatsappDisplay: '(27) 99919-7322',
   email: 'contato@aspixel.com.br',
-  cidade: 'Nova Venécia - ES',
 };
 
 // Ramos da abertura. "figura" é o objeto de cubos em src/cena/modelos.js; "tenho" entra na mensagem do WhatsApp.
@@ -49,40 +48,36 @@ export const TRABALHOS = [
   },
 ];
 
-export const DEMOS = [
-  { id: 'express', nome: 'Brasa & Malte', tipo: 'Cardápio com pedido', url: './demos/express/', texto: 'Escolha os lanches e veja o pedido sair pronto para o WhatsApp.' },
-  { id: 'loja', nome: 'Ateliê Linho & Couro', tipo: 'Loja virtual', url: './demos/loja/', texto: 'Escolha cor e tamanho, use o cupom e simule o pagamento.' },
-  { id: 'catalogo', nome: 'Algodão & Sol', tipo: 'Catálogo de roupas', url: './demos/catalogo-whatsapp/', texto: 'Filtre por idade, monte a sacola e envie o pedido.' },
-];
-
 export const FORMATOS = [
   {
     id: 'express', nome: 'Presença Express', min: 690, max: 990, prazo: '3 a 5 dias', tipo: 'site',
     resumo: 'Uma página só, para quem precisa sair do improviso.',
     itens: ['Uma página com até 5 partes: apresentação, serviços ou cardápio, avaliações e contato', 'Botão de WhatsApp com a mensagem pronta', 'Mapa, horários e redes sociais'],
-    ver: { texto: 'Testar um exemplo', url: './demos/express/' },
+    exemplo: { pasta: 'chaveiro', nome: 'Um chaveiro de plantão', texto: 'Role a tela, gire a chave e a porta abre.' },
   },
   {
     id: 'profissional', nome: 'Site Profissional', min: 1290, max: 1790, prazo: '5 a 7 dias', tipo: 'site',
     resumo: 'O site completo, com a sua empresa arrumada no Google.',
     itens: ['Até 5 páginas ou partes completas: início, sobre, serviços, galeria e contato', 'Perfil da empresa no Google organizado', 'Formulário para pedir orçamento a qualquer hora', 'Página de links para a bio do Instagram, no seu endereço', 'Medição de visitas e de anúncios, se você quiser'],
-    ver: { texto: 'Ver um cliente no ar', url: 'https://nutrilizi.com.br/' },
+    exemplo: { pasta: 'marcenaria', nome: 'Uma marcenaria', texto: 'A pilha de tábuas vira mesa, e o cliente desenha a dele.' },
   },
   {
     id: 'loja', nome: 'Loja Virtual', min: 2190, max: 2990, prazo: '7 a 12 dias', tipo: 'site',
     resumo: 'Sua loja aberta o dia inteiro, com carrinho e pagamento.',
     itens: ['Vitrine, busca, categorias e página de cada produto', 'Até 25 produtos já cadastrados', 'Pix, cartão ou pedido pelo WhatsApp', 'Entrega, frete ou retirada no balcão', 'Painel para você mudar preço e estoque, com vídeo que ensina', 'Perfil da empresa no Google organizado'],
-    ver: { texto: 'Testar uma loja', url: './demos/loja/' },
+    exemplo: { pasta: 'ceramica', nome: 'Um ateliê de cerâmica', texto: 'O barro sobe no torno. Depois, encha a sacola e mude os preços.' },
   },
   {
     id: 'google', nome: 'Só o Google', min: 290, max: 390, prazo: 'até 48 horas úteis, depois do acesso', tipo: 'avulso',
     resumo: 'Para quem ainda não quer site, mas quer a ficha em ordem.',
     itens: ['Nome, endereço, telefone e horários corrigidos', 'Categorias, descrição e serviços', 'Fotos organizadas', 'Acompanhamento mensal separado, com valor definido depois de uma análise'],
+    exemplo: { pasta: 'google', nome: 'A mesma ficha, antes e depois', texto: 'Arraste a divisão e compare.' },
   },
   {
     id: 'sistema', nome: 'Sistema sob medida', min: null, max: null, prazo: 'combinado em etapas', tipo: 'conversa',
     resumo: 'Quando planilha e caderno já não dão conta.',
     itens: ['Agenda própria, estoque, encomendas ou cadastro de clientes', 'Acesso com senha para cada pessoa da equipe', 'Preço fechado por etapa, depois de entender a sua rotina'],
+    exemplo: { pasta: 'sistema', nome: 'O caderno de uma confeiteira', texto: 'As encomendas saem do papel e viram agenda, compras e caixa.' },
   },
 ];
 
@@ -101,8 +96,18 @@ export const ADICIONAIS = [
 export const CAMINHO = [
   { titulo: 'Conversa', tempo: '10 minutos', texto: 'Você manda nome, fotos e serviços em um formulário curto.', paga: 'Metade para começar' },
   { titulo: 'Criação', tempo: '3 a 12 dias', texto: 'O prazo depende do formato. Você recebe um link para abrir no seu celular.' },
-  { titulo: 'Ajustes', tempo: 'até 2 rodadas', texto: 'Você pede as mudanças de texto, foto e cor.' },
-  { titulo: 'No ar', tempo: 'no seu endereço', texto: 'O .com.br é registrado no seu nome. O primeiro ano é por nossa conta.', paga: 'Metade só com o site aprovado' },
+  { titulo: 'Ajustes', tempo: 'até 2 rodadas', texto: 'Você pede as mudanças de texto, foto e cor. Teste aqui:', cores: true },
+  { titulo: 'Aprovado e no ar', tempo: 'no seu endereço', texto: 'O .com.br é registrado no seu nome. O primeiro ano é por nossa conta.', paga: 'Metade só com o site aprovado' },
+];
+
+// Nota no Google: cada etapa acende uma parte da loja. Os pontos somam 50, de 44 a 94.
+export const NOTA = [
+  { pontos: 44, titulo: 'Hoje, a loja está apagada', texto: 'Horário antigo, nenhuma foto e o botão de site vazio. Quem procura passa direto.' },
+  { pontos: 10, titulo: 'Endereço e horário certos', texto: 'A pessoa chega no lugar certo, na hora em que você está aberto.' },
+  { pontos: 10, titulo: 'Fotos de verdade', texto: 'Fachada, produtos e equipe no lugar da imagem vazia.' },
+  { pontos: 10, titulo: 'Serviços descritos', texto: 'O que você faz, na categoria certa e com as palavras do seu cliente.' },
+  { pontos: 8, titulo: 'Avaliações respondidas', texto: 'Quem elogiou e quem reclamou recebem resposta.' },
+  { pontos: 12, titulo: 'Site ligado à ficha', texto: 'O botão do Google abre a sua página, com tudo no lugar.' },
 ];
 
 export const DUVIDAS = [
@@ -112,5 +117,5 @@ export const DUVIDAS = [
   { q: 'Vocês garantem o primeiro lugar no Google?', a: 'Não, e desconfie de quem garante. Deixamos o site e o perfil completos, corretos e fáceis de entender. A posição depende também da concorrência, da distância e das avaliações.' },
   { q: 'E se eu não gostar da primeira versão?', a: 'Você tem até 2 rodadas de ajustes antes de publicar. A segunda metade só é paga quando você aprovar.' },
   { q: 'Dá para receber por Pix e cartão na loja?', a: 'Sim. Usamos o meio de pagamento que fizer sentido para você, como Mercado Pago, Asaas, Stripe ou Yampi. Também dá para fechar o pedido pelo WhatsApp.' },
-  { q: 'Vocês atendem fora de Nova Venécia?', a: 'Sim. O atendimento é online, para todo o Brasil.' },
+  { q: 'Vocês atendem na minha cidade?', a: 'Sim. O atendimento é online, para todo o Brasil.' },
 ];

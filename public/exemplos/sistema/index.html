@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-formato="Sistema sob medida" data-nome="Nair Bolos">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Encomendas da Nair | Exemplo da AS Pixel</title>
+  <meta name="description" content="Exemplo de sistema sob medida para uma confeitaria: encomendas, compras e caixa. Empresa inventada pela AS Pixel." />
+  <meta name="robots" content="noindex" /><meta name="theme-color" content="#FF9DB8" /><link rel="icon" type="image/svg+xml" href="/brand/icon-avatar.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Albert+Sans:wght@400..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./estilo.css" />
+</head>
+<body>
+  <div class="ex-faixa"></div>
+  <main>
+    <section class="caderno" id="caderno">
+      <div class="convite"><h1>O caderno da Nair virou um sistema.</h1><p>Encomenda, lista de compras e dinheiro a receber, tudo da mesma anotação.</p><button type="button" class="bt" id="passar">Passar a limpo</button></div>
+      <div class="folha" aria-hidden="true"><p class="data">semana!!!</p><ul id="rabiscos"></ul><p class="canto">comprar ovo??</p><i class="xicara"></i></div>
+    </section>
+    <section class="app" id="app">
+      <header class="barra"><strong>Nair Bolos</strong><div role="tablist" aria-label="Partes do sistema"><button role="tab" id="t-semana" aria-controls="semana" aria-selected="true">Semana</button><button role="tab" id="t-compras" aria-controls="compras" aria-selected="false" tabindex="-1">Compras</button><button role="tab" id="t-caixa" aria-controls="caixa" aria-selected="false" tabindex="-1">Caixa</button></div><button type="button" class="bt" id="nova" aria-label="Nova encomenda">Nova<span> encomenda</span></button></header>
+      <div role="tabpanel" id="semana" aria-labelledby="t-semana"><div class="dias" id="dias"></div></div>
+      <div role="tabpanel" id="compras" aria-labelledby="t-compras" hidden><h2>Para fazer o que falta, compre isto</h2><p>A conta sai sozinha das encomendas que ainda não foram ao forno.</p><ul class="compras" id="lista"></ul></div>
+      <div role="tabpanel" id="caixa" aria-labelledby="t-caixa" hidden><div class="somas" id="somas"></div><ul class="contas" id="contas"></ul></div>
+    </section>
+    <section class="fecho"><h2>O seu caderno também cabe aqui.</h2><p>Oficina, salão, marcenaria, loja de peças: cada sistema nasce da rotina de quem usa. O preço é fechado por etapa.</p><button type="button" class="bt" id="quero">Contar a minha rotina</button></section>
+  </main>
+  <dialog id="jan" aria-labelledby="j-t"><form id="form" class="jan"><button type="button" class="fechar" aria-label="Fechar">×</button>
+    <div class="jan__bolo" id="previa"></div>
+    <div class="jan__campos"><h2 id="j-t">Nova encomenda</h2>
+      <label class="campo">Para quem<input name="nome" required autocomplete="off" /></label>
+      <div class="dupla"><label class="campo">Dia<select name="dia" id="sel-dia"></select></label><label class="campo">Hora<input type="time" name="hora" value="15:00" required /></label></div>
+      <fieldset><legend>Massa</legend><label><input type="radio" name="massa" value="chocolate" checked /><span>Chocolate</span></label><label><input type="radio" name="massa" value="baunilha" /><span>Baunilha</span></label><label><input type="radio" name="massa" value="cenoura" /><span>Cenoura</span></label></fieldset>
+      <fieldset><legend>Recheio</legend><label><input type="radio" name="recheio" value="brigadeiro" /><span>Brigadeiro</span></label><label><input type="radio" name="recheio" value="ninho" checked /><span>Ninho</span></label><label><input type="radio" name="recheio" value="morango" /><span>Morango</span></label></fieldset>
+      <fieldset><legend>Cobertura</legend><label><input type="radio" name="cob" value="rosa" checked /><span>Rosa</span></label><label><input type="radio" name="cob" value="branca" /><span>Branca</span></label><label><input type="radio" name="cob" value="azul" /><span>Azul</span></label><label><input type="radio" name="cob" value="cacau" /><span>Cacau</span></label></fieldset>
+      <label class="campo">Peso <output id="o-kg"></output><input type="range" name="kg" min="1" max="6" step="0.5" value="2" /></label>
+      <button class="bt" type="submit" id="salvar"></button></div>
+  </form></dialog>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

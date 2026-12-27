@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-formato="Site Profissional" data-nome="Marcenaria Veio">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Marcenaria Veio | Exemplo da AS Pixel</title>
+  <meta name="description" content="Exemplo de site completo, no formato Site Profissional. Empresa inventada pela AS Pixel." />
+  <meta name="robots" content="noindex" /><meta name="theme-color" content="#2D4DA6" /><link rel="icon" type="image/svg+xml" href="/brand/icon-avatar.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hepta+Slab:wght@400..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./estilo.css" />
+</head>
+<body>
+  <div class="ex-faixa"></div>
+  <header class="topo"><a class="marca" href="#inicio">Veio</a><nav><a href="#moveis">Móveis</a><a href="#feito">Como é feito</a><a href="#oficina">A oficina</a></nav><a class="bt" href="#medida">Desenhar a minha</a></header>
+  <main>
+    <section class="cena" id="inicio"><div class="palco">
+      <img src="./mesa-cena.webp" alt="" /><canvas aria-hidden="true"></canvas>
+      <h1 class="f f1">Isto é uma mesa.</h1>
+      <p class="f f2">Só falta medir,<br />cortar e encaixar.</p>
+      <p class="f f3">Pronto. Puxe a cadeira.</p>
+      <p class="sub">Marcenaria sob medida, em madeira maciça, feita por duas pessoas e um cachorro.</p>
+    </div></section>
+
+    <section class="moveis" id="moveis">
+      <h2>Saíram daqui este mês</h2>
+      <div class="lista">
+        <article class="m m1"><img src="./aparador.webp" alt="Aparador de freijó com três portas" loading="lazy" width="1200" height="900" /><div><h3>Aparador Dora</h3><p>Freijó, 150 cm. As três portas saíram da mesma prancha, então o desenho da madeira continua de uma para a outra.</p></div></article>
+        <article class="m m2"><img src="./estante.webp" alt="Estante alta de tauari com livros" loading="lazy" width="900" height="1200" /><div><h3>Estante Rita</h3><p>Tauari, 178 cm. Nichos na medida dos livros de quem pediu.</p></div></article>
+        <article class="m m3"><img src="./banco.webp" alt="Banco comprido de imbuia" loading="lazy" width="1200" height="900" /><div><h3>Banco Tião</h3><p>Imbuia, 120 cm. Encaixe passante, sem um parafuso.</p></div></article>
+      </div>
+    </section>
+
+    <section class="feito" id="feito">
+      <h2>Vinte e um dias, na ponta da trena</h2>
+      <div class="trena" id="trena"><div class="fita"><span style="--d:0"><b>Dia 0</b>A gente vai até a sua casa e mede tudo duas vezes.</span><span style="--d:5"><b>Dia 5</b>Você recebe o desenho e escolhe a prancha.</span><span style="--d:12"><b>Dia 12</b>Corte e encaixe. Mandamos foto da bancada.</span><span style="--d:21"><b>Dia 21</b>Entrega, montagem e a sobra vira uma tábua de pão.</span></div></div>
+    </section>
+
+    <section class="oficina" id="oficina">
+      <h2>O nome vem do risco</h2>
+      <p>Veio é a linha que a madeira guarda de cada ano que viveu. Quem corta sem olhar para ele perde metade da beleza. A gente começa por aí: vira a prancha, molha, espera e só então risca.</p>
+      <p>A oficina fica num galpão com porta azul. Pode entrar, o cachorro é manso.</p>
+    </section>
+
+    <section class="medida" id="medida">
+      <div class="medida__cab"><h2>Desenhe a sua mesa</h2></div>
+      <div class="medida__tela"><img src="./mesa.webp" alt="" /><canvas id="tela2" aria-label="Mesa em três dimensões, na medida escolhida" role="img"></canvas><p id="lugares"></p></div>
+      <form id="form">
+        <label>Comprimento <output id="o-c"></output><input type="range" name="c" min="100" max="260" step="5" value="180" /></label>
+        <label>Largura <output id="o-l"></output><input type="range" name="l" min="60" max="110" step="5" value="85" /></label>
+        <label>Altura <output id="o-a"></output><input type="range" name="a" min="42" max="105" step="1" value="76" /></label>
+        <fieldset><legend>Madeira</legend>
+          <label class="mad"><input type="radio" name="m" value="freijo" checked /><span style="--c:#B77E49;--e:#fff">Freijó</span></label><label class="mad"><input type="radio" name="m" value="imbuia" /><span style="--c:#5F3B22;--e:#fff">Imbuia</span></label><label class="mad"><input type="radio" name="m" value="tauari" /><span style="--c:#E3BD87;--e:#1D2A52">Tauari</span></label></fieldset>
+        <label class="nome">Seu nome<input type="text" name="nome" autocomplete="name" /></label>
+        <button class="bt bt--g" type="submit">Pedir orçamento desta mesa</button>
+      </form>
+    </section>
+  </main>
+  <footer><p>Marcenaria Veio. Segunda a sexta, das 7h às 17h.</p></footer>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

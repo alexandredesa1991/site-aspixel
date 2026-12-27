@@ -17,12 +17,17 @@ const saidas = await p.evaluate(async () => {
   const ler = (i, j) => { const o = ((j * 8 + 4) * N * 8 + i * 8 + 4) * 4; if (px[o + 3] < 128) return null; return cores.map(([h, r, g, b2]) => [Math.hypot(px[o] - r, px[o + 1] - g, px[o + 2] - b2), h]).sort((a, d) => a[0] - d[0])[0][1]; };
   guardar('logo', (X, Y, Z) => { const i = X + 19, j = N - 1 - Y; if (i < 0 || j < 0 || i >= N || j >= N || Z < 0 || Z > 6) return null; const h = ler(i, j); if (!h) return null; if (h === '#FFFFFF' || h === '#3B82F6') return Z <= 5 ? (Z >= 4 ? h : '#23252F') : null; return h === '#FF4D00' ? h : Z <= 3 ? h : null; });
   const t = document.createElement('canvas'); t.style.cssText = 'position:fixed;left:0;top:0;width:1000px;height:1000px'; document.body.append(t);
-  const m = criarMotor(t, { sombra: 2048 }); const out = {};
+  const m = criarMotor(t, { sombra: 2048, max: 3100 }); const out = {};
   const giro = { mapa: -0.62, conversa: -0.4, 'celular:cachorro': -0.42, logo: -0.5 }, fundo = { mapa: '#8FB4FF', conversa: '#F3F0EA', 'celular:cachorro': '#14151C', logo: '#14151C' };
   for (const n of [...Object.keys(OFICIOS), 'celular:cachorro', 'mapa', 'conversa', 'logo']) {
     const f = linear(fundo[n] ?? '#FF4D00');
     m.desenhar({ a: n, b: n, t: 1, giroA: OFICIOS[n]?.giro ?? giro[n], giroB: OFICIOS[n]?.giro ?? giro[n], alto: 0.27, caixa: { x: 0.09, y: 0.09, w: 0.82, h: 0.82 }, fundo: f.map((v) => Math.max(v, 0.05)), tinta: f.map((v) => v * 0.09), sombra: 1 });
     out[n.split(':')[0]] = t.toDataURL('image/webp', 0.86);
+  }
+  for (const [n, g, cor] of [['pagar:azul#3', -0.4, '#8FB4FF'], ['vitrine#5', -0.5, '#FFC533']]) {
+    const f = linear(cor);
+    m.desenhar({ a: n, b: n, t: 1, giroA: g, giroB: g, alto: 0.25, caixa: { x: 0.07, y: 0.07, w: 0.86, h: 0.86 }, fundo: f, tinta: f.map((v) => v * 0.09) });
+    out[n.split(/[:#]/)[0]] = t.toDataURL('image/webp', 0.86);
   }
   return out;
 });
