@@ -70,3 +70,5 @@ html:not(.mov) .palco { height: auto; min-height: 0; padding: 50px var(--m); ove
   .medico { grid-template-columns: 1fr; gap: 26px; } .medico h2, .medico__txt { grid-column: auto; } .medico h2 { font-size: 17.4vw; } .medico__foto { width: 210px; }
   .perguntas h2 { font-size: 14.6vw; } .perguntas details p { padding-right: 0; font-size: 19px; } .marcar { grid-template-columns: 1fr; } .onde__hora { font-size: 18.4vw; } .onde__end { margin-top: 40px; } .levar li { font-size: 19px; }
 }
+/* Janela larga e baixa (notebook): a abertura inteira precisa caber */
+@media (min-width:820px) and (min-aspect-ratio:7/4) and (max-height:800px){.conta__num{margin:10px 0}.bate{font-size:min(38vw,46svh)}}

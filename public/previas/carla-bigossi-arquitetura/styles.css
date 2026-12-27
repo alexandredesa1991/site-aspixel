@@ -114,3 +114,6 @@ summary::after{content:"";flex:none;width:22px;height:22px;border:1.5px solid va
  .pe-pagina{padding-bottom:104px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* Janela larga e baixa (notebook): a abertura inteira precisa caber */
+@media (min-width:820px) and (min-aspect-ratio:7/4) and (max-height:800px){.titulo{top:88px}.titulo h1{font-size:min(9.2vw,16.5svh)}}
+@media (min-width:1101px){.barra{background:var(--cal)}}

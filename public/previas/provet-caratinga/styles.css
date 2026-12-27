@@ -250,3 +250,5 @@ details p{padding:0 44px 22px 0;max-width:40em}
 }
 @media (max-width:360px){.marca span{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* Janela larga e baixa (notebook): a abertura inteira precisa caber */
+@media (min-width:820px) and (min-aspect-ratio:7/4) and (max-height:800px){.fala--1{top:calc(1.25*var(--u) + 24px)}.fala--1 h1{font-size:min(6.2vw,9.6svh)}.fala--1 p:not(.grito){margin-top:12px;font-size:18px;line-height:1.4}.fala--1 .botoes{margin-top:14px}}

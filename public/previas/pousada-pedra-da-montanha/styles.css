@@ -197,3 +197,5 @@ a{color:inherit}
   .js .barra{display:flex;position:fixed;left:14px;right:14px;bottom:12px;z-index:25;transform:translateY(90px);transition:transform .3s;visibility:hidden}.js .barra.sobe{transform:none;visibility:visible}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* Janela larga e baixa (notebook): a abertura inteira precisa caber */
+@media (min-width:820px) and (min-aspect-ratio:7/4) and (max-height:800px){.motion .puxe{left:auto;right:24px;bottom:58px}}

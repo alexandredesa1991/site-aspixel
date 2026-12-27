@@ -106,3 +106,5 @@ summary::after { content: ''; flex: none; width: 26px; height: 30px; background:
 @media (max-width: 480px) { .ficha fieldset { grid-template-columns: 1fr; } }
 @media (max-width: 819px) and (max-height: 720px) { .abre h1 { font-size: 15.500vw; } .abre p { font-size: 17px; margin: 10px 0 14px; } .motion .passo, .motion .p5 { bottom: 84px; font-size: 18px; } .motion .marchas { bottom: 14px; } .selo { gap: 12px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+/* Janela larga e baixa (notebook): a abertura inteira precisa caber */
+@media (min-width:820px){.topo::before{opacity:1}}

@@ -62,3 +62,5 @@ fieldset{border:0;padding:0;display:grid}legend{font-weight:700;padding:0 0 4px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:379px){.marca{font-size:21px;gap:5px}.sel{width:30px;height:33px}.topo{padding:0 14px}}
 @media(min-width:700px) and (max-aspect-ratio:85/100){.abre>div{width:min(560px,66vw);gap:20px}.abre h1{font-size:92px}.abre p{font-size:25px}}
+/* Janela larga e baixa (notebook): a abertura inteira precisa caber */
+@media (min-width:820px) and (min-aspect-ratio:7/4) and (max-height:800px){.abre h1{font-size:min(5.5vw,9svh)}.abre p{font-size:18px}.abre>div{gap:10px}}

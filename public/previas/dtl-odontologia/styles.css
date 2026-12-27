@@ -96,3 +96,5 @@ h1, h2 { font-family: var(--t); font-weight: 700; line-height: .9; letter-spacin
 @media (max-width: 819px) and (max-height: 720px) { .motion .abre-cena h1 { font-size: 60px; } .abre-cena p { font-size: 16.5px; margin: 10px 0 12px; } .motion .assina__frase { display: none; } .motion .assina__nome { font-size: 48px; } .motion .assina__nome span { display: inline; } .motion .assina { padding-bottom: 18px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
 html:not(.js) .fic { transform: translateY(14px); } @media (max-width: 819px) { html:not(.js) .fic { transform: none; } }
+/* Janela larga e baixa (notebook): a abertura inteira precisa caber */
+@media (min-width:820px){.barra{background:#10254E}}

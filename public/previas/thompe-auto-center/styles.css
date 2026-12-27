@@ -141,3 +141,5 @@ img,svg,canvas{display:block;max-width:100%}img{height:auto}a{color:inherit}butt
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 @media (max-width:359px){.faixas b{font-size:38px}}
 @media (max-width:819px),(max-width:1100px) and (orientation:portrait){.motion .fala--b::before,.motion .fala--c::before{inset:-60px -40px -70px;width:auto;background:var(--veu);-webkit-mask-image:linear-gradient(#000 calc(100% - 80px),transparent);mask-image:linear-gradient(#000 calc(100% - 80px),transparent)}}
+/* Janela larga e baixa (notebook): a abertura inteira precisa caber */
+@media (min-width:820px) and (min-aspect-ratio:7/4) and (max-height:800px){.abre h1{font-size:min(10.4vw,18vh)}.abre p{margin-top:16px}.abre__b{margin-top:16px}}

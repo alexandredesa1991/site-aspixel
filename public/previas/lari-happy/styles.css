@@ -161,3 +161,5 @@ details p{padding:0 26px 24px;max-width:40em}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 .cep{white-space:nowrap}
 .sala__foto figcaption::before{content:"";position:absolute;z-index:-1;inset:-18px -26px;border-radius:40px;background:rgba(255,253,246,.62);filter:blur(14px)}.sala__foto figcaption{z-index:1}
+/* Janela larga e baixa (notebook): a abertura inteira precisa caber */
+@media (min-width:820px) and (min-aspect-ratio:7/4) and (max-height:800px){.abre h1{font-size:min(calc(.98 * var(--u)),11.4svh)}}
