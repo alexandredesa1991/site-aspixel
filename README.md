@@ -22,7 +22,7 @@ Após cada push na branch `main`, o workflow `.github/workflows/deploy.yml` publ
 - `scripts/scrollshot.mjs` — validação visual em 1440px e 390px (`node scripts/scrollshot.mjs dist`)
 - `public/demos/` — demos antigas (Express, Loja e Catálogo WhatsApp), fora da página inicial desde 26/12/2026; os endereços continuam no ar
 - `public/portfolio/` — case Seibel Engenharia
-- `public/previas/` — prévias navegáveis temporárias (`noindex`)
+- `public/previas/` — prévias navegáveis temporárias (`noindex`), uma pasta por empresa. Só a página fica aqui: proposta, análise, mensagens e dados de contato internos ficam no repositório privado. Nunca são ligadas à página inicial
 - `public/trabalhos/` — capturas usadas na página inicial
 - `public/previews/` — capturas da página antiga, sem uso hoje
 - `public/brand/` — arquivos vetoriais SVG da identidade visual AS Pixel

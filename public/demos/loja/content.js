@@ -3,7 +3,7 @@ window.LOJA_DATA = {
   demoBanner: {
     label: 'MODELO DEMONSTRATIVO · PACOTE LOJA VIRTUAL / E-COMMERCE (R$ 2.190 – R$ 2.990)',
     backText: 'Voltar para a AS Pixel',
-    backUrl: 'https://aspixel.com.br/#planos',
+    backUrl: 'https://aspixel.com.br/#precos',
   },
   store: {
     name: 'Ateliê Linho & Couro',

@@ -3,7 +3,7 @@ window.CATALOGO_DATA = {
   demoBanner: {
     label: 'MODELO DEMONSTRATIVO · CATÁLOGO COM PEDIDO NO WHATSAPP · AS PIXEL',
     backText: 'Voltar para a AS Pixel',
-    backUrl: 'https://aspixel.com.br/#exemplos',
+    backUrl: 'https://aspixel.com.br/#trabalhos',
   },
   store: {
     name: 'Algodão & Sol · Moda Infantil',
