@@ -1,7 +1,7 @@
 // Arquivo central de edição — troque os dados abaixo para adaptar este modelo a qualquer cliente em minutos.
 window.EXPRESS_DATA = {
   demoBanner: {
-    label: 'MODELO DEMONSTRATIVO · PACOTE PRESENÇA EXPRESS (R$ 690 – R$ 990)',
+    label: 'MODELO DEMONSTRATIVO · PACOTE PRESENÇA EXPRESS (A PARTIR DE R$ 690)',
     backText: 'Voltar para a AS Pixel',
     backUrl: 'https://aspixel.com.br/#precos',
   },

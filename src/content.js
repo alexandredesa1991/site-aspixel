@@ -48,33 +48,38 @@ export const TRABALHOS = [
   },
 ];
 
+// "min" é o valor inicial de cada formato. "sobe" diz o que muda o valor.
 export const FORMATOS = [
   {
-    id: 'express', nome: 'Presença Express', min: 690, max: 990, prazo: '3 a 5 dias', tipo: 'site',
+    id: 'express', nome: 'Presença Express', min: 690, prazo: '3 a 5 dias', tipo: 'site',
     resumo: 'Uma página só, para quem precisa sair do improviso.',
     itens: ['Uma página com até 5 partes: apresentação, serviços ou cardápio, avaliações e contato', 'Botão de WhatsApp com a mensagem pronta', 'Mapa, horários e redes sociais'],
+    sobe: 'O valor muda conforme a quantidade de partes, de textos para escrever e de fotos para arrumar.',
     exemplo: { pasta: 'chaveiro', nome: 'Um chaveiro de plantão', texto: 'Role a tela, gire a chave e a porta abre.' },
   },
   {
-    id: 'profissional', nome: 'Site Profissional', min: 1290, max: 1790, prazo: '5 a 7 dias', tipo: 'site',
+    id: 'profissional', nome: 'Site Profissional', min: 1290, prazo: '5 a 7 dias', tipo: 'site',
     resumo: 'O site completo, com a sua empresa arrumada no Google.',
     itens: ['Até 5 páginas ou partes completas: início, sobre, serviços, galeria e contato', 'Perfil da empresa no Google organizado', 'Formulário para pedir orçamento a qualquer hora', 'Página de links para a bio do Instagram, no seu endereço', 'Medição de visitas e de anúncios, se você quiser'],
+    sobe: 'O valor muda conforme o número de páginas, os textos para escrever e as animações.',
     exemplo: { pasta: 'marcenaria', nome: 'Uma marcenaria', texto: 'A pilha de tábuas vira mesa, e o cliente desenha a dele.' },
   },
   {
-    id: 'loja', nome: 'Loja Virtual', min: 2190, max: 2990, prazo: '7 a 12 dias', tipo: 'site',
+    id: 'loja', nome: 'Loja Virtual', min: 2190, prazo: '7 a 12 dias', tipo: 'site',
     resumo: 'Sua loja aberta o dia inteiro, com carrinho e pagamento.',
     itens: ['Vitrine, busca, categorias e página de cada produto', 'Até 25 produtos já cadastrados', 'Pix, cartão ou pedido pelo WhatsApp', 'Entrega, frete ou retirada no balcão', 'Painel para você mudar preço e estoque, com vídeo que ensina', 'Perfil da empresa no Google organizado'],
+    sobe: 'O valor muda conforme a quantidade de produtos, as formas de entrega e o meio de pagamento.',
     exemplo: { pasta: 'ceramica', nome: 'Um ateliê de cerâmica', texto: 'O barro sobe no torno. Depois, encha a sacola e mude os preços.' },
   },
   {
-    id: 'google', nome: 'Só o Google', min: 290, max: 390, prazo: 'até 48 horas úteis, depois do acesso', tipo: 'avulso',
+    id: 'google', nome: 'Só o Google', min: 290, prazo: 'até 48 horas úteis, depois do acesso', tipo: 'avulso',
     resumo: 'Para quem ainda não quer site, mas quer a ficha em ordem.',
     itens: ['Nome, endereço, telefone e horários corrigidos', 'Categorias, descrição e serviços', 'Fotos organizadas', 'Acompanhamento mensal separado, com valor definido depois de uma análise'],
+    sobe: 'O valor muda conforme o estado da ficha e a quantidade de serviços e fotos.',
     exemplo: { pasta: 'google', nome: 'A mesma ficha, antes e depois', texto: 'Arraste a divisão e compare.' },
   },
   {
-    id: 'sistema', nome: 'Sistema sob medida', min: null, max: null, prazo: 'combinado em etapas', tipo: 'conversa',
+    id: 'sistema', nome: 'Sistema sob medida', min: null, prazo: 'combinado em etapas', tipo: 'conversa',
     resumo: 'Quando planilha e caderno já não dão conta.',
     itens: ['Agenda própria, estoque, encomendas ou cadastro de clientes', 'Acesso com senha para cada pessoa da equipe', 'Preço fechado por etapa, depois de entender a sua rotina'],
     exemplo: { pasta: 'sistema', nome: 'O caderno de uma confeiteira', texto: 'As encomendas saem do papel e viram agenda, compras e caixa.' },
@@ -88,7 +93,7 @@ export const MENSAIS = [
 ];
 
 export const ADICIONAIS = [
-  { id: 'google', nome: 'Perfil no Google organizado', preco: 290, so: ['express'] },
+  { id: 'google', nome: 'Perfil no Google organizado', preco: 290, inicial: true, so: ['express'] },
   { id: 'email', nome: 'E-mail com o nome da empresa', preco: 150 },
   { id: 'agenda', nome: 'Agendamento pelo site', preco: 250 },
 ];

@@ -1,5 +1,5 @@
 import { ADICIONAIS, FORMATOS, MENSAIS, NOTA, RAMOS } from './content.js';
-import { faixa, reais, zap } from './paginas.js';
+import { inicial, reais, zap } from './paginas.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const limitar = (v) => Math.min(1, Math.max(0, v));
@@ -24,16 +24,16 @@ function orcamento() {
       cx.hidden = !vale; cx.style.display = vale ? '' : 'none'; if (!vale) $('input', cx).checked = false;
     });
     const ad = site ? ADICIONAIS.filter((a) => $(`[data-ad="${a.id}"] input`).checked) : [];
-    const soma = ad.reduce((s, a) => s + a.preco, 0), total = fmt.min == null ? fmt : { min: fmt.min + soma, max: fmt.max + soma };
+    const soma = ad.reduce((s, a) => s + a.preco, 0), total = fmt.min == null ? fmt : { min: fmt.min + soma };
     $('#opc-mensal').hidden = $('#opc-ad').hidden = $('#n-sempre').hidden = !site;
     // As outras telas do exemplo só baixam quando o formato é aberto
     $$('[data-src], [data-srcset]', $(`#f-${fmt.id}`).parentElement).forEach((x) => { for (const k of ['srcset', 'src']) if (x.dataset[k]) { x[k] = x.dataset[k]; x.removeAttribute(`data-${k}`); } });
-    $('#n-nome').textContent = fmt.nome; $('#n-valor').textContent = fmt.min == null ? 'Valor a combinar' : faixa(total); $('#n-prazo').textContent = fmt.prazo;
+    $('#n-nome').textContent = fmt.nome; $('#n-valor').innerHTML = fmt.min == null ? 'Valor a combinar' : `<small>A partir de</small> ${reais(total.min).replace(' ', '&nbsp;')}`; $('#n-prazo').textContent = fmt.prazo;
     $('#n-lin-mensal').hidden = !site; $('#n-mensal').textContent = men.preco ? `${reais(men.preco)}, plano ${men.nome}` : 'sem mensalidade';
     $('#n-lin-ad').hidden = !ad.length; $('#n-ad').textContent = ad.map((a) => a.nome).join(', ');
-    const l = fmt.min == null ? ['Olá, equipe da AS Pixel! Quero conversar sobre um sistema sob medida para a minha empresa.'] : ['Olá, equipe da AS Pixel! Montei este orçamento no site:', `Formato: ${fmt.nome} (${faixa(fmt)})`];
+    const l = fmt.min == null ? ['Olá, equipe da AS Pixel! Quero conversar sobre um sistema sob medida para a minha empresa.'] : ['Olá, equipe da AS Pixel! Montei este orçamento no site:', `Formato: ${fmt.nome} (${inicial(fmt)})`];
     if (ad.length) l.push(`Junto: ${ad.map((a) => a.nome).join(', ')}`);
-    if (ad.length && fmt.min != null) l.push(`Total: ${faixa(total)}`);
+    if (ad.length && fmt.min != null) l.push(`Total: ${inicial(total)}`);
     if (site) l.push(`Depois de pronto: ${men.preco ? `plano ${men.nome}, ${reais(men.preco)} por mês` : 'sem mensalidade'}`);
     const nome = $('#n-empresa').value.trim(); if (nome) l.push(`Empresa: ${nome}`);
     $('#n-zap').href = zap(l.join('\n'));

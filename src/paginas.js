@@ -2,7 +2,7 @@
 import { ADICIONAIS, BRAND, CAMINHO, DUVIDAS, FORMATOS, MENSAIS, NOTA, PASSOS, RAMOS, TRABALHOS } from './content.js';
 
 export const reais = (v) => `R$ ${v.toLocaleString('pt-BR')}`;
-export const faixa = (f) => (f.min == null ? 'a combinar' : `${reais(f.min)} a ${reais(f.max)}`);
+export const inicial = (f) => (f.min == null ? 'a combinar' : `a partir de ${reais(f.min)}`);
 export const zap = (t) => `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(t)}`;
 const fora = (u) => (/^https?:/.test(u) ? ' target="_blank" rel="noopener noreferrer"' : ' target="_blank"');
 
@@ -33,18 +33,19 @@ const trabalhos = () => TRABALHOS.map((t) => `
 const formatos = () => FORMATOS.map((f) => `
   <div class="formato">
     <input type="radio" name="formato" id="f-${f.id}" value="${f.id}"${f.id === 'profissional' ? ' checked' : ''} />
-    <label for="f-${f.id}"><span class="formato__nome">${f.nome}</span><span class="formato__preco">${faixa(f)}</span><img class="formato__mini" src="./exemplos/capas/${f.exemplo.pasta}-0.webp" width="1200" height="750" alt="" loading="lazy" decoding="async" /><span class="formato__resumo">${f.resumo}</span></label>
+    <label for="f-${f.id}"><span class="formato__nome">${f.nome}</span><span class="formato__preco">${inicial(f)}</span><img class="formato__mini" src="./exemplos/capas/${f.exemplo.pasta}-0.webp" width="1200" height="750" alt="" loading="lazy" decoding="async" /><span class="formato__resumo">${f.resumo}</span></label>
     <div class="formato__mais"><div>
       <a class="exemplo" href="./exemplos/${f.exemplo.pasta}/" target="_blank">
         <span class="exemplo__telas">${[0, 1, 2].map((i) => `<picture><source media="(max-width: 700px)" ${i ? 'data-' : ''}srcset="./exemplos/capas/${f.exemplo.pasta}-m${i}.webp" /><img ${i ? 'data-' : ''}src="./exemplos/capas/${f.exemplo.pasta}-${i}.webp" width="1200" height="750" alt="" loading="lazy" decoding="async" /></picture>`).join('')}</span>
         <span class="exemplo__texto"><strong>${f.exemplo.nome}</strong><span>${f.exemplo.texto}</span><b>Abrir o exemplo</b></span>
       </a>
-      <ul>${f.itens.map((i) => `<li>${i}</li>`).join('')}</ul>
+      <ul>${f.itens.map((i) => `<li>${i}</li>`).join('')}</ul>${f.sobe ? `
+      <p class="formato__sobe">${f.sobe}</p>` : ''}
     </div></div>
   </div>`).join('');
 
 const mensais = () => MENSAIS.map((m) => `<label class="opcao"><input type="radio" name="mensal" value="${m.id}"${m.id === 'nenhum' ? ' checked' : ''} /><span><b>${m.nome}</b>${m.preco ? `<i>${reais(m.preco)} por mês</i>` : ''}<small>${m.resumo}</small></span></label>`).join('');
-const adicionais = () => ADICIONAIS.map((a) => `<label class="opcao" data-ad="${a.id}"><input type="checkbox" name="ad" value="${a.id}" /><span><b>${a.nome}</b><i>mais ${reais(a.preco)}</i></span></label>`).join('');
+const adicionais = () => ADICIONAIS.map((a) => `<label class="opcao" data-ad="${a.id}"><input type="checkbox" name="ad" value="${a.id}" /><span><b>${a.nome}</b><i>${a.inicial ? 'a partir de' : 'mais'} ${reais(a.preco)}</i></span></label>`).join('');
 
 const cores = `<fieldset class="cores"><legend class="so-leitor">Cor do site de exemplo</legend>${[['azul', 'Azul'], ['verde', 'Verde'], ['vinho', 'Vinho']].map(([v, n], i) => `<label class="cor cor--${v}"><input type="radio" name="cor" value="${v}"${i ? '' : ' checked'} /><span>${n}</span></label>`).join('')}</fieldset>`;
 const caminho = () => CAMINHO.map((c) => `<li class="etapa"><h3>${c.titulo} <small>${c.tempo}</small></h3><p>${c.texto}</p>${c.cores ? cores : ''}</li>`).join('');

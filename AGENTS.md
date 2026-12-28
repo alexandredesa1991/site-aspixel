@@ -13,4 +13,5 @@
   2. Rodar `node scripts/scrollshot.mjs dist` (ou `/qa-entrega`) garantindo zero erros de console/HTTP, zero imagens quebradas e zero overflow horizontal em `1440px` e `390px`.
 - **Exemplos por oferta:** cada formato de `FORMATOS` aponta para uma pasta de `public/exemplos/`. A empresa é inventada, a faixa do topo diz isso e nenhum botão envia nada para ela. Se mudar um exemplo, rode `node scripts/exemplos.mjs` (servidor na porta 5199) para refazer fotos e capas. As demos antigas de `public/demos/` não aparecem mais na página inicial.
 - **Cenas por etapas:** pagamento e nota do Google ficam em `src/cena/familias.js`. Cada etapa é uma função que pinta o espaço; o cubo que não muda de lugar fica parado. Os pontos da nota ficam em `NOTA`, no `content.js`, e somam de 44 a 94.
+- **Preços na página (desde 28/12/2026):** só o valor inicial, com “a partir de”. `content.js` guarda apenas esse valor. Mensalidades e adicionais de preço único continuam com o valor.
 - **Localização:** a página diz apenas “atendimento em todo o Brasil”. Não escrever “estúdio de Nova Venécia”.

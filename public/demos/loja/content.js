@@ -1,7 +1,7 @@
 // Arquivo central da Loja Virtual — edite produtos, preços, cupons e WhatsApp aqui.
 window.LOJA_DATA = {
   demoBanner: {
-    label: 'MODELO DEMONSTRATIVO · PACOTE LOJA VIRTUAL / E-COMMERCE (R$ 2.190 – R$ 2.990)',
+    label: 'MODELO DEMONSTRATIVO · PACOTE LOJA VIRTUAL / E-COMMERCE (A PARTIR DE R$ 2.190)',
     backText: 'Voltar para a AS Pixel',
     backUrl: 'https://aspixel.com.br/#precos',
   },
