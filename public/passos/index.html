@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Passo a passo | AS Pixel</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="/brand/icon-avatar.svg"><link rel="apple-touch-icon" href="icone.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wght@400..700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F3F0EA,#14151C);--ink:light-dark(#14151C,#F3F0EA);--cx:light-dark(#fff,#23252F);--fio:light-dark(#14151c2e,#f3f0ea33);--bt:light-dark(#14151C,#F3F0EA);--btt:light-dark(#fff,#14151C);--lar:#FF4D00;--tit:'Special Gothic Expanded One','Arial Black',sans-serif;--d:6px;
+--degrau:polygon(calc(var(--d)*2) 0,calc(100% - var(--d)*2) 0,calc(100% - var(--d)*2) var(--d),calc(100% - var(--d)) var(--d),calc(100% - var(--d)) calc(var(--d)*2),100% calc(var(--d)*2),100% calc(100% - var(--d)*2),calc(100% - var(--d)) calc(100% - var(--d)*2),calc(100% - var(--d)) calc(100% - var(--d)),calc(100% - var(--d)*2) calc(100% - var(--d)),calc(100% - var(--d)*2) 100%,calc(var(--d)*2) 100%,calc(var(--d)*2) calc(100% - var(--d)),var(--d) calc(100% - var(--d)),var(--d) calc(100% - var(--d)*2),0 calc(100% - var(--d)*2),0 calc(var(--d)*2),var(--d) calc(var(--d)*2),var(--d) var(--d),calc(var(--d)*2) var(--d))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 'Special Gothic',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}p{margin:0}
+.b{padding-inline:max(16px,calc((100% - 1080px)/2))}
+header{background:var(--lar);color:#14151C;padding-block:30px 28px}h1{font-size:clamp(1.9rem,6vw,3.1rem)}
+.prox{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,250px);gap:20px;align-items:end;margin-top:22px}.prox p{font-weight:600}.prox h2{font-size:clamp(1.3rem,3.6vw,2rem);margin:4px 0 16px}.prox img{width:100%;max-height:310px;object-fit:contain;object-position:right bottom;display:block}
+.barra{height:12px;background:#14151c33;margin-top:22px}.barra i{display:block;height:100%;background:#14151C;width:0}#conta{font-weight:600;margin-top:8px}
+nav{position:sticky;top:0;z-index:5;background:#14151C;display:flex;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:none}nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;min-height:44px;padding:10px 15px;background:#2b2d39}nav a[aria-current=page]{background:var(--lar);color:#14151C}
+main{padding-block:30px 80px}main>section>h2{font-size:clamp(1.6rem,4.6vw,2.5rem)}main>section>h2+p{margin:10px 0 6px;max-width:62ch}
+.sem{font-size:1.3rem;margin:44px 0 0;padding-top:18px;border-top:3px solid var(--ink)}
+.it{background:var(--cx);padding:22px 20px;margin-top:18px;clip-path:var(--degrau)}.it.ok{opacity:.55}.it h3{font-size:1.22rem;margin:2px 0 10px}
+.ck{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:600;cursor:pointer}.ck input{appearance:none;flex:none;width:28px;height:28px;margin:0;border:3px solid var(--ink);background:none;cursor:pointer}.ck input:checked{background:var(--lar);border-color:var(--lar);box-shadow:inset 0 0 0 5px var(--cx)}
+.ck b{margin-left:auto;font-weight:600;white-space:nowrap}
+.it ol{margin:0 0 12px;padding-left:22px;max-width:66ch}.it li{padding:3px 0}
+.av{background:#FFC533;color:#14151C;padding:10px 14px;font-weight:600;margin-bottom:12px;max-width:66ch}
+.md{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:10px;margin-bottom:8px}.md figure{flex:0 0 min(210px,56vw);margin:0;scroll-snap-align:start}.md img,.md video{width:100%;display:block;background:#8884}.md .st{flex-basis:min(180px,46vw)}figcaption{font-size:.95rem;padding-top:6px}
+.bts{display:flex;flex-wrap:wrap;gap:8px}button,.bt{font:600 1rem 'Special Gothic',Arial,sans-serif;min-height:46px;padding:10px 17px;border:0;background:var(--bt);color:var(--btt);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}button.s{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}header button{background:#14151C;color:#fff}
+details{margin-top:12px;border-top:1px solid var(--fio)}summary{cursor:pointer;font-weight:600;min-height:44px;padding:10px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:0 0 12px;max-width:66ch}
+.cp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--fio)}.cp pre{margin:0}.cp small{font-size:.95rem;opacity:.75;display:block}
+.dia{display:grid;grid-template-columns:minmax(0,1fr);padding-top:26px}.dia h3{font-size:1.1rem;margin-bottom:4px}.sg{display:flex;gap:12px;align-items:center;border-top:1px solid var(--fio);min-height:58px;padding:8px 0}.sg a{color:inherit;font-weight:650;overflow-wrap:anywhere}.sg span{flex:1}.sg small{display:block;font-size:.95rem;opacity:.8}
+.rot{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:6px 18px;margin-top:14px}.rot dt{font-weight:650;border-top:1px solid var(--fio);padding-top:8px}.rot dd{margin:0;border-top:1px solid var(--fio);padding-top:8px}
+#aviso{position:fixed;inset:auto 16px 18px;margin:auto;width:fit-content;max-width:min(520px,calc(100% - 32px));background:#14151C;color:#fff;box-shadow:0 0 0 2px #FF4D00;padding:12px 18px;z-index:9;font-weight:600}
+.md img,.md .pv{aspect-ratio:4/5;object-fit:cover}.md .st img,.md .rv img,.md .rv video,.md .pv{aspect-ratio:9/16}.md .um img{aspect-ratio:1}
+.pv{padding:0;width:100%;position:relative;display:block;min-height:0}.pv span{position:absolute;left:10px;bottom:10px;background:#FF4D00;color:#14151C;padding:9px 13px}
+#entra{max-width:560px;padding-block:40px 80px}#entra p{margin:10px 0 18px}#entra form{display:flex;flex-wrap:wrap;gap:10px}#entra input{flex:1 1 210px;font:600 1.15rem 'Special Gothic',Arial,sans-serif;min-height:50px;padding:10px 14px;border:3px solid var(--ink);border-radius:0;background:var(--cx);color:var(--ink)}
+:focus-visible{outline:3px solid #3B82F6;outline-offset:2px}
+@media(min-width:900px){.dias{display:grid;grid-template-columns:1fr 1fr;gap:0 50px}}
+@media(max-width:480px){.prox{grid-template-columns:minmax(0,1fr) 112px;gap:12px}.rot{grid-template-columns:minmax(0,1fr)}.rot dd{border:0;padding:0 0 8px}.it{padding:18px 16px}}
+</style></head><body>
+<section id="entra" class="b" hidden><h1>Passo a passo do Instagram</h1><p id="en-p">Digite o código de acesso. Ele fica guardado neste aparelho.</p><form><label for="cod" hidden>Código</label><input id="cod" aria-label="Código de acesso" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" required><button>Entrar</button></form></section>
+<header hidden><div class="b"><h1>Instagram da AS Pixel</h1>
+<div class="prox"><div><p id="px-q">Próximo passo</p><h2 id="px-t">Carregando a lista</h2><button id="px-b">Abrir este passo</button></div><img id="px-i" alt=""></div>
+<div class="barra"><i id="px-f"></i></div><p id="conta"></p></div></header>
+<nav class="b" hidden aria-label="Partes"></nav><main class="b" id="tela"></main><p id="aviso" role="status" hidden></p>
+<script>
+{
+if(location.protocol==='http:'&&!/^(localhost|127\.)/.test(location.hostname))location.replace(location.href.replace('http:','https:'));
+const SAL='aspixel-passos-v1',guardado=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
+const limpa=x=>x.toLowerCase().replace(/[^a-z0-9]/g,'');let CH;
+const abre=async(nome,ch=CH)=>{const r=await fetch('a/'+nome+'.bin');if(!r.ok)throw Error('rede');const b=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},ch,b.subarray(12))};
+const chave=async s=>crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:new TextEncoder().encode(SAL)},await crypto.subtle.importKey('raw',new TextEncoder().encode(s),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['decrypt']);
+const inicia=D=>{
+const $=s=>document.querySelector(s),e=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const K='aspixel-ig-2027-1tri';let F={};try{F=JSON.parse(localStorage.getItem(K))||{}}catch{}
+const guarda=()=>guardado(K,JSON.stringify(F));
+const S=['dom','seg','ter','qua','qui','sex','sáb'],curta=d=>S[new Date(d+'T12:00').getDay()]+' '+d.slice(8)+'/'+d.slice(5,7);
+const agora=new Date(),HOJE=agora.getFullYear()+'-'+String(agora.getMonth()+1).padStart(2,'0')+'-'+String(agora.getDate()).padStart(2,'0');
+const PARTES=[['comecar','Começar'],['janeiro','Janeiro'],['fevereiro','Fevereiro'],['marco','Março'],['seguir','Quem seguir'],['rotina','Rotina']];
+const COMO={
+Carrossel:['Salve as imagens. Elas vão para o rolo da câmera na ordem certa.','No Instagram: + > Post > ícone de seleção múltipla. Toque nas imagens na ordem.','Avance até a legenda e cole o texto.','Publique na hora, ou use Programar nas opções da publicação.'],
+Imagem:['Salve a imagem.','No Instagram: + > Post. Escolha a imagem e confira se ela não foi cortada.','Cole a legenda.','Publique na hora, ou use Programar nas opções da publicação.'],
+Reel:['Salve o vídeo e a capa.','No Instagram: + > Reel. Escolha o vídeo.','Toque na nota musical e escolha uma música. O vídeo vem sem som.','Em Editar capa, escolha a imagem de capa no rolo da câmera.','Cole a legenda e publique.'],
+Stories:['Salve as telas.','No Instagram: + > Story. Escolha a primeira tela.','Toque em Figurinhas e ponha a que está escrita abaixo da imagem.','Publique em Seu story e repita com as próximas.']};
+const ARQ={},URLS={};
+const arquivo=a=>ARQ[a]??=abre(a).then(b=>new Blob([b],{type:a.endsWith('mp4')?'video/mp4':'image/jpeg'})).catch(x=>{delete ARQ[a];throw x});
+const url=async a=>URLS[a]??=URL.createObjectURL(await arquivo(a));
+const olho=new IntersectionObserver(es=>es.forEach(async x=>{if(!x.isIntersecting)return;olho.unobserve(x.target);try{x.target.src=await url(x.target.dataset.a)}catch{olho.observe(x.target)}}),{rootMargin:'500px'});
+const imgs=(p)=>p.m.map(x=>{const v=x.a.endsWith('mp4');return`<figure class="${p.st?'st':p.f==='Reel'?'rv':p.id==='perfil'?'um':''}">${v?`<button class="pv" data-v="${x.a}"><img data-a="${x.capa}" alt=""><span>Ver o vídeo</span></button><figcaption>Vídeo</figcaption>`:`<img data-a="${x.a}" alt="${e(x.alt||'')}">`}${x.r?`<figcaption>${e(x.r)}</figcaption>`:''}${x.link?`<figcaption><button class="s" data-c="${e(x.link)}">Copiar link</button></figcaption>`:''}</figure>`}).join('');
+const campo=(n,t)=>`<div class="cp"><div><small>${e(n)}</small><pre>${e(t)}</pre></div><button data-c="${e(t)}">Copiar</button></div>`;
+const cartao=p=>`<article class="it" id="i-${p.id}" data-i="${p.id}"><label class="ck"><input type="checkbox" id="c-${p.id}" data-id="${p.id}"><span>${p.f?e(p.f)+': já publiquei':'Já fiz'}</span><b>${curta(p.d)}${p.h?', '+p.h:''}</b></label><h3>${e(p.n)}</h3>${p.av?`<p class="av">${e(p.av)}</p>`:''}${p.p?`<ol>${p.p.map(x=>`<li>${e(x)}</li>`).join('')}</ol>`:''}
+${p.m?`<div class="md">${imgs(p)}</div>`:''}<div class="bts">${botoes(p)}${p.t?`<button data-c="${e(p.t)}">Copiar legenda</button>`:''}</div>
+${(p.cp||[]).map(c=>campo(...c)).join('')}${p.t?`<details><summary>Ver a legenda</summary><pre>${e(p.t)}</pre></details>`:''}${p.f?`<details><summary>Como publicar</summary><ol>${COMO[p.f].map(x=>`<li>${x}</li>`).join('')}</ol></details>`:''}</article>`;
+const TOQUE=matchMedia('(pointer:coarse)').matches&&!!navigator.canShare;
+function botoes(p){if(!p.m)return'';const n=p.m.length,b=(q,r)=>`<button data-s="${p.id}" data-q="${q}">${r}</button>`;return p.f==='Reel'?b('0','Salvar o vídeo')+b('1','Salvar a capa'):n===1?b('0','Salvar a imagem'):b(p.m.map((_,i)=>i).join(),`Salvar as ${n} imagens`)}
+const P=D.passos,porId=Object.fromEntries(P.map(p=>[p.id,p]));
+const semanas=m=>{let g='',h='';for(const p of P.filter(p=>p.g===m)){if(p.sem!==g){g=p.sem;h+=`<h3 class="sem">${e(g)}</h3>`}h+=cartao(p)}return h};
+const VER={
+comecar:()=>`<section><h2>Antes do primeiro contato</h2><p>Faça nesta ordem. Até sábado, 02/01, o perfil precisa estar pronto para quem for olhar depois da nossa mensagem.</p>${P.filter(p=>p.g==='comecar').map(cartao).join('')}</section>`,
+janeiro:()=>`<section><h2>Janeiro</h2>${semanas('janeiro')}</section>`,fevereiro:()=>`<section><h2>Fevereiro</h2>${semanas('fevereiro')}</section>`,marco:()=>`<section><h2>Março</h2>${semanas('marco')}</section>`,
+seguir:()=>`<section><h2>Quem seguir</h2><p>Siga os do dia, com calma e sem robô. Onde estiver escrito “só seguir”, não mande mensagem nem comente. Se o perfil estiver parado, pule.</p><div class="dias">${D.seguir.map(d=>`<div class="dia"><h3>${curta(d.d)}</h3>${d.l.map(x=>`<div class="sg"><label class="ck"><input type="checkbox" id="c-f-${e(x.u)}" data-id="f-${e(x.u)}" aria-label="Já segui ${e(x.u)}"></label><span><a href="https://www.instagram.com/${e(x.u)}/" target="_blank" rel="noopener noreferrer">@${e(x.u)}</a><small>${e(x.n)}</small></span></div>`).join('')}</div>`).join('')}</div></section>`,
+rotina:()=>`<section><h2>A rotina da semana</h2><p>Cerca de 10 minutos por dia, mais 20 na segunda.</p><dl class="rot">${D.rotina.map(r=>`<dt>${e(r[0])}</dt><dd>${e(r[1])}</dd>`).join('')}</dl><h3 class="sem">Cuidados</h3><dl class="rot">${D.cuidados.map(r=>`<dt>${e(r[0])}</dt><dd>${e(r[1])}</dd>`).join('')}</dl></section>`};
+let av;function diz(t){const a=$('#aviso');a.textContent=t;a.hidden=false;clearTimeout(av);av=setTimeout(()=>a.hidden=true,3800)}
+function marcas(){document.querySelectorAll('input[data-id]').forEach(i=>{i.checked=!!F[i.dataset.id];i.closest('.it')?.classList.toggle('ok',i.checked)});
+const feitos=P.filter(p=>F[p.id]).length,x=P.find(p=>!F[p.id]);$('#px-f').style.width=feitos/P.length*100+'%';$('#conta').textContent=`${feitos} de ${P.length} passos feitos`;
+if(!x){$('#px-q').textContent='Trimestre completo';$('#px-t').textContent='Tudo publicado até março.';$('#px-b').hidden=true;return}
+$('#px-b').hidden=false;$('#px-q').textContent=(x.d<HOJE?'Ficou para trás: ':x.d===HOJE?'Hoje: ':'Próximo passo: ')+curta(x.d)+(x.h?', '+x.h:'');$('#px-t').textContent=x.n;$('#px-b').dataset.i=x.id;const m=x.m?.[0],a=m?(m.capa||m.a):'avatar.jpg';if($('#px-i').dataset.a!==a){$('#px-i').dataset.a=a;url(a).then(u=>{if($('#px-i').dataset.a===a)$('#px-i').src=u}).catch(()=>{})}}
+function mostra(){const h=location.hash.slice(1),v=VER[h]?h:(()=>{const x=P.find(p=>!F[p.id]);return x?x.g:'comecar'})();$('nav').innerHTML=PARTES.map(([i,n])=>`<a href="#${i}"${i===v?' aria-current="page"':''}>${n}</a>`).join('');$('#tela').innerHTML=VER[v]();document.querySelectorAll('#tela img[data-a]').forEach(i=>olho.observe(i));$('nav [aria-current]').scrollIntoView({block:'nearest',inline:'center'});marcas();return v}
+const baixa=(b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
+const nomeArq=(p,i)=>`${p.d.slice(5)}-${p.id}-${i+1}.${p.m[i].a.split('.').pop()}`;
+const T=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function zip(fs){const partes=[],dir=[];let pos=0;for(const f of fs){let c=~0;for(const b of f.d)c=T[(c^b)&255]^(c>>>8);c=~c>>>0;const n=new TextEncoder().encode(f.n),h=(sig,x)=>{const v=new DataView(new ArrayBuffer(x?46:30));let o=0;const u4=q=>{v.setUint32(o,q,true);o+=4},u2=q=>{v.setUint16(o,q,true);o+=2};u4(sig);if(x)u2(20);u2(20);u2(2048);u2(0);u2(0);u2(0x5A21);u4(c);u4(f.d.length);u4(f.d.length);u2(n.length);u2(0);if(x){u2(0);u2(0);u2(0);u4(0);u4(pos)}return v};partes.push(h(0x04034b50),n,f.d);dir.push(h(0x02014b50,1),n);pos+=30+n.length+f.d.length}
+const td=dir.reduce((s,x)=>s+x.byteLength,0),v=new DataView(new ArrayBuffer(22));v.setUint32(0,0x06054b50,true);v.setUint16(8,fs.length,true);v.setUint16(10,fs.length,true);v.setUint32(12,td,true);v.setUint32(16,pos,true);return new Blob([...partes,...dir,v],{type:'application/zip'})}
+document.addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;
+if(b.id==='px-b'){const p=porId[b.dataset.i];if(location.hash.slice(1)!==p.g){history.replaceState(null,'','#'+p.g);mostra()}document.getElementById('i-'+p.id).scrollIntoView();return}
+if(b.dataset.c!==undefined){const t=b.textContent;try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copiado';setTimeout(()=>b.textContent=t,1500)}catch{const d=b.closest('article')?.querySelector('details');if(d)d.open=true;diz('O aparelho não deixou copiar. Segure o dedo no texto para copiar.')}return}
+if(b.dataset.v){const f=b.closest('figure'),t=b.querySelector('span');t.textContent='Abrindo';try{const v=document.createElement('video');v.controls=v.playsInline=v.muted=true;v.src=await url(b.dataset.v);b.replaceWith(v);v.play().catch(()=>{})}catch{t.textContent='Ver o vídeo';diz('Não abriu. Confira a internet e toque de novo.')}return}
+if(b.dataset.s){const p=porId[b.dataset.s],q=b.dataset.q.split(',').map(Number),t=b.dataset.t??=b.textContent;b.disabled=true;b.textContent='Preparando';
+try{const bl=await Promise.all(q.map(i=>arquivo(p.m[i].a)));
+if(TOQUE){const files=bl.map((x,i)=>new File([x],nomeArq(p,q[i]),{type:x.type}));if(navigator.canShare({files})){b.textContent=t;try{await navigator.share({files})}catch(x){if(x.name==='NotAllowedError'){b.textContent='Pronto, toque de novo'}else if(x.name!=='AbortError')throw x}b.disabled=false;return}}
+if(bl.length===1)baixa(bl[0],nomeArq(p,q[0]));else baixa(zip(await Promise.all(bl.map(async(x,i)=>({n:nomeArq(p,q[i]),d:new Uint8Array(await x.arrayBuffer())})))),`${p.d.slice(5)}-${p.id}.zip`);b.textContent=t}
+catch(x){b.textContent=t;diz('Não consegui salvar. Confira a internet e toque de novo.')}b.disabled=false}});
+document.addEventListener('change',ev=>{const i=ev.target;if(!i.dataset?.id)return;const id=i.dataset.id;if(i.checked)F[id]=1;else delete F[id];guarda();marcas()});
+addEventListener('hashchange',()=>{mostra();scrollTo(0,$('nav').offsetTop)});
+document.querySelectorAll('header,nav').forEach(x=>x.hidden=false);$('#entra').hidden=true;mostra();
+};
+const entra=async c=>{const k=await chave(c);const d=JSON.parse(new TextDecoder().decode(await abre('dados',k)));CH=k;guardado('aspixel-passos',c);inicia(d)};
+const E=document.querySelector('#entra'),pede=t=>{E.hidden=false;if(t)document.querySelector('#en-p').textContent=t};
+const erro=x=>pede(x?.message==='rede'||x instanceof TypeError?'Não abriu. Confira a internet e toque em Entrar de novo.':'O código não confere. Olhe letra por letra e tente de novo.');
+E.querySelector('form').addEventListener('submit',async ev=>{ev.preventDefault();const b=E.querySelector('button');b.disabled=true;b.textContent='Abrindo';try{await entra(limpa(E.querySelector('input').value))}catch(x){erro(x)}b.disabled=false;b.textContent='Entrar'});
+const h=/^#codigo=(.+)/.exec(location.hash),c=h?limpa(decodeURIComponent(h[1])):guardado('aspixel-passos');
+if(h)history.replaceState(null,'',location.pathname);
+if(c){E.querySelector('input').value=c;entra(c).catch(erro)}else pede();
+}
+</script></body></html>
