@@ -2,81 +2,86 @@
   'use strict';
   const $ = function (id) { return document.getElementById(id); };
   const todos = function (s, r) { return Array.from((r || document).querySelectorAll(s)); };
-  const zap = function (m) { return 'https://wa.me/5527998109950?text=' + encodeURIComponent(m); };
   const mov = document.documentElement.classList.contains('motion');
   const tr = function (v, a, b) { return Math.max(0, Math.min(1, (v - a) / (b - a))); };
   const topo = $('topo'), fixo = $('fixo'), palco = $('palco'), sec = $('inicio');
 
-  /* ---------- menu do celular ---------- */
+  /* menu do celular */
   const menu = $('menu'), gaveta = $('gaveta');
-  const fecha = function () { gaveta.hidden = true; menu.setAttribute('aria-expanded', 'false'); menu.setAttribute('aria-label', 'Abrir menu'); };
-  menu.addEventListener('click', function () { const a = gaveta.hidden; if (!a) return fecha(); gaveta.hidden = false; menu.setAttribute('aria-expanded', 'true'); menu.setAttribute('aria-label', 'Fechar menu'); topo.classList.add('solido'); });
+  const fecha = function () { gaveta.hidden = true; menu.setAttribute('aria-expanded', 'false'); menu.setAttribute('aria-label', 'Abrir menu'); barra(); };
+  menu.addEventListener('click', function () { if (!gaveta.hidden) return fecha(); gaveta.hidden = false; menu.setAttribute('aria-expanded', 'true'); menu.setAttribute('aria-label', 'Fechar menu'); topo.classList.add('solido'); });
   gaveta.addEventListener('click', function (e) { if (e.target.closest('a')) fecha(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !gaveta.hidden) { fecha(); menu.focus(); } });
 
-  /* ---------- a balança vista de frente, depois de cima, depois os pratos ---------- */
-  const N = 30, NA = 13;
+  /* o cetim: sobe sobre a foto, fica atrás da frase e cai, mostrando a consulta */
   function cena() {
-    const tela = $('tela'), g = tela.getContext('2d'); let Q = [], pe = null, ult = -1, vivo = false, mostrado = 0;
-    function carrega() {
-      const em = innerWidth <= innerHeight; if (em === pe) return; pe = em; Q = []; ult = -1; const L = pe ? 'p' : 'd', meus = Q;
-      tela.width = pe ? 860 : 1600; tela.height = pe ? 1420 : 900;
-      // primeiro um quadro sim, um não; depois o resto
-      const ordem = []; for (let i = 0; i < N; i += 2) ordem.push(i); for (let i = 1; i < N; i += 2) ordem.push(i);
-      let k = 0; const puxa = function () { if (k >= ordem.length || meus !== Q) return; const i = ordem[k++], im = new Image(); im.onload = function () { (im.decode ? im.decode() : Promise.resolve()).catch(function () {}).then(function () { meus[i] = im; if (meus === Q) { if (i === Math.round(idx(mostrado))) ult = -1; acorda(); } }); puxa(); }; im.onerror = puxa; im.src = 'assets/' + L + String(i).padStart(2, '0') + '.webp'; };
-      for (let j = 0; j < 4; j++) puxa();
-    }
-    const idx = function (p) { return p < .5 ? tr(p, .06, .36) * NA : NA + tr(p, .54, .85) * (N - 1 - NA); };
+    const tela = $('tela'), caixa = $('cetim'), falas = todos('#fala span, #fala cite'), fala = $('fala'), capa = $('capa'), cons = $('cons'), ctx = $('constxt');
+    let pano = null, p = 0, t0 = 0, vivo = false, mx = 0, my = 0, lx = 0, ly = 0, W = 0, H = 0;
+    caixa.classList.add('reserva');
+    // rolagem para tempo do tecido: pausa longa com o pano aberto
+    const q = function (p) { return p < .40 ? .10 + .36 * tr(p, .05, .40) : p < .70 ? .46 + .19 * tr(p, .40, .70) : .65 + .32 * tr(p, .70, .95); };
+    const mede = function () { W = palco.clientWidth; H = palco.clientHeight; const e = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(2.4e6 / (W * H))); tela.width = Math.round(W * e); tela.height = Math.round(H * e); };
+    const suave = function (x) { return x * x * (3 - 2 * x); };
+    const poe = function (e, a, y) { e.style.opacity = a.toFixed(3); e.style.transform = y ? 'translateY(' + y.toFixed(1) + 'px)' : ''; };
     const alvo = function () { return tr(-sec.getBoundingClientRect().top, 0, sec.offsetHeight - palco.clientHeight); };
-    const vis = function (e, a) { const v = a.toFixed(2); if (e.dataset.o === v) return; e.dataset.o = v; e.style.opacity = v; e.style.visibility = a < .02 ? 'hidden' : 'visible'; };
-    const jan = function (p, a, b, c, d) { return Math.min(tr(p, a, b), 1 - tr(p, c, d)); };
-    function desenha(p) {
-      let i = Math.round(idx(p)); if (!Q[i]) { let d = 1; while (d < N && !Q[i - d] && !Q[i + d]) d++; i = Q[i - d] ? i - d : i + d; }
-      if (Q[i] && i !== ult) { ult = i; g.drawImage(Q[i], 0, 0, tela.width, tela.height); }
-      vis($('abre'), 1 - tr(p, .035, .085)); vis($('f1'), jan(p, .105, .14, .22, .25)); vis($('f2'), jan(p, .35, .385, .53, .56));
-      vis($('ra'), jan(p, .36, .39, .52, .545)); vis($('rb'), jan(p, .375, .405, .52, .545));
-      vis($('f3'), tr(p, .84, .875)); vis($('pa'), tr(p, .865, .895)); vis($('pb'), tr(p, .88, .91));
+    function desenha(seg) {
+      const tampa = p > .42 && p < .69;
+      if (pano) pano.pinta(p < .05 || p > .955 ? 0 : q(p), seg, lx, ly);
+      else caixa.style.setProperty('--y', p < .5 ? 1 - suave(tr(p, .06, .38)) : -suave(tr(p, .72, .95)));
+      capa.style.visibility = p < .52 ? 'visible' : 'hidden'; cons.style.visibility = p > .5 ? 'visible' : 'hidden';
+      // as três partes da frase entram uma depois da outra e saem juntas
+      const sai = suave(tr(p, .655, .705)); fala.style.visibility = p > .32 && p < .71 ? 'visible' : 'hidden';
+      falas.forEach(function (e, i) { const a = suave(tr(p, .34 + i * .055, .40 + i * .055)); poe(e, a * (1 - sai), (1 - a) * 22 - sai * 14); });
+      const c = suave(tr(p, .84, .95)); poe(ctx, c, (1 - c) * 26); ctx.inert = p < .8; return tampa;
     }
-    function quadro() { const a = alvo(), d = a - mostrado; mostrado = Math.abs(d) < .0006 ? a : mostrado + d * .2; desenha(mostrado); if (mostrado !== a) requestAnimationFrame(quadro); else vivo = false; }
-    function acorda() { if (!vivo) { vivo = true; requestAnimationFrame(quadro); } }
-    addEventListener('scroll', acorda, { passive: true }); addEventListener('resize', function () { carrega(); ult = -1; acorda(); });
-    mostrado = alvo(); if (document.readyState === 'complete') carrega(); else addEventListener('load', carrega); acorda();
+    function quadro(t) {
+      const dt = Math.min(.05, (t - t0) / 1000 || .016); t0 = t; const a = alvo(), k = 1 - Math.exp(-dt * 7.5);
+      p += (a - p) * k; if (Math.abs(a - p) < .0002) p = a; lx += (mx - lx) * k * .4; ly += (my - ly) * k * .4;
+      desenha(t / 1000); const r = sec.getBoundingClientRect(), dentro = r.bottom > 0 && r.top < innerHeight;
+      if (p !== a || (dentro && p > .05 && p < .955) || document.hidden) requestAnimationFrame(quadro); else vivo = false;
+    }
+    function acorda() { if (!vivo) { vivo = true; t0 = performance.now(); requestAnimationFrame(quadro); } }
+    async function busca() {
+      if (typeof DecompressionStream !== 'function' || !window.Cetim) return;
+      try {
+        const r = await fetch('assets/cetim.bin'); if (!r.ok) return;
+        const d = new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+        // se a pessoa já está no meio da cena, troca só quando não aparece
+        const monta = function () { if (p > .04 && p < .96) return setTimeout(monta, 300); mede(); pano = window.Cetim(tela, d); if (pano) { caixa.classList.remove('reserva'); acorda(); } };
+        monta();
+      } catch (e) { /* fica a imagem do tecido */ }
+    }
+    tela.addEventListener('webglcontextlost', function () { pano = null; caixa.classList.add('reserva'); acorda(); });
+    addEventListener('scroll', acorda, { passive: true });
+    addEventListener('resize', function () { if (pano && (palco.clientWidth !== W || Math.abs(palco.clientHeight - H) > 4)) mede(); acorda(); });
+    if (matchMedia('(pointer:fine)').matches) addEventListener('pointermove', function (e) { mx = e.clientX / innerWidth * 2 - 1; my = 1 - e.clientY / innerHeight * 2; }, { passive: true });
+    p = alvo(); desenha(0); acorda(); if (document.readyState === 'complete') busca(); else addEventListener('load', busca);
   }
-  if (mov) cena();
 
-  /* ---------- topo e botão fixo ---------- */
-  const pesa = $('pesa');
+  /* entradas da página */
+  if (mov) {
+    const alvos = todos('.surge, .janela');
+    if ('IntersectionObserver' in window) { const o = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ve'); o.unobserve(e.target); } }); }, { rootMargin: '0px 0px -12% 0px' }); alvos.forEach(function (e) { o.observe(e); }); } else alvos.forEach(function (e) { e.classList.add('ve'); });
+  }
+
+  /* topo e botão fixo */
+  const conversa = $('conversa');
   function barra() {
-    const fim = sec.getBoundingClientRect().bottom, r = pesa.getBoundingClientRect(), y = scrollY;
-    if (gaveta.hidden) topo.classList.toggle('solido', fim < innerHeight || (!mov && y > 36));
-    fixo.classList.toggle('ve', y > innerHeight * .6 && fim < innerHeight * .9 && !(r.top < innerHeight * .7 && r.bottom > innerHeight * .35));
+    const fim = sec.getBoundingClientRect().bottom, r = conversa.getBoundingClientRect();
+    if (gaveta.hidden) topo.classList.toggle('solido', fim < 70);
+    fixo.classList.toggle('ve', fim < innerHeight * .6 && !(r.top < innerHeight * .7 && r.bottom > innerHeight * .3));
   }
-  addEventListener('scroll', barra, { passive: true }); addEventListener('resize', barra); barra();
+  addEventListener('scroll', barra, { passive: true }); addEventListener('resize', barra);
+  if (mov) cena(); barra();
 
-  /* ---------- o que está pesando ---------- */
-  const ficha = $('ficha'), msg = $('msg'), mandar = $('mandar'), pesos = $('pesos'), bt = $('bt'), bg = bt.getContext('2d');
-  const E = [46.7, 44.97, 43.24, 41.5, 39.76, 38.02, 36.27, 34.53, 32.77], F = []; let pos = 4, meta = 4, laco = 0, pedidos = false;
-  function pedeQuadros() { if (pedidos) return; pedidos = true; for (let i = 0; i < 9; i++) { F[i] = new Image(); F[i].onload = pinta; F[i].src = 'assets/t' + i + '.webp'; } }
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { pedeQuadros(); o.disconnect(); } }, { rootMargin: '700px' }).observe(pesa); else pedeQuadros();
-  const altura = function (v, dir) { const a = Math.max(0, Math.min(8, dir ? 8 - v : v)), i = Math.floor(a), t = a - i; return E[i] + ((E[i + 1] || E[i]) - E[i]) * t; };
-  function pinta() { const i = Math.max(0, Math.min(8, Math.round(pos))), f = F[i]; if (f && f.complete && f.naturalWidth) bg.drawImage(f, 0, 0, 1100, 640); todos('img', pesos).forEach(function (p) { const d = p.dataset.d === '1'; p.style.top = altura(Math.round(pos), d) + 1.2 * +p.dataset.z - (+p.dataset.c || 0) + '%'; }); }
-  const LUG = [[0, 1.5], [-5.2, .4], [5.2, .5], [-2.6, 3.2], [3, 3.1], [-8.2, 1.9], [8.2, 1.8]];
-  function anda() { laco = 0; let mexe = false; const d = meta - pos; if (Math.abs(d) > .03) { pos += mov ? Math.sign(d) * Math.min(Math.abs(d), .16) : d; mexe = true; } else pos = meta; todos('img', pesos).forEach(function (p) { const c = +p.dataset.c || 0; if (c > 0) { p.dataset.c = mov ? Math.max(0, c - 3.2) : 0; mexe = true; } }); pinta(); if (mexe) laco = requestAnimationFrame(anda); }
-  function poe(chave, dir, n) { const im = new Image(); im.src = 'assets/peso.webp'; im.alt = ''; im.dataset.k = chave; im.dataset.d = dir ? '1' : '0'; const l = LUG[n % LUG.length]; im.dataset.z = l[1]; im.dataset.c = mov ? 34 : 0; im.style.left = (dir ? 68.95 : 31.05) + l[0] + '%'; im.style.zIndex = Math.round(l[1] * 10); if (dir) im.style.width = '10.4%'; pesos.append(im); }
-  const lista = function (a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1]; };
-  function monta() {
-    const m = todos('input[name=pesa]:checked', ficha), j = ficha.querySelector('input[name=jeito]:checked');
-    const v = m.map(function (e) { return e.value; }).filter(Boolean), conversa = m.some(function (e) { return e.hasAttribute('data-conversa'); });
-    let t = 'Olá, Dra. Jéssica! Vim pelo site.';
-    if (v.length) t += ' O que está pesando para mim: ' + lista(v) + '.' + (conversa ? ' O resto prefiro contar na conversa.' : '');
-    else if (conversa) t += ' Prefiro contar o motivo na conversa.';
-    t += j ? ' ' + j.value : ''; t += v.length || conversa || j ? ' Como faço para começar?' : ' Quero saber como funciona a consulta.';
-    msg.textContent = t; mandar.href = zap(t);
-    // pesinhos: um para cada escolha; o do outro lado equilibra
-    const tem = {}; todos('img', pesos).forEach(function (p) { tem[p.dataset.k] = p; });
-    todos('input[name=pesa]', ficha).forEach(function (e, n) { const k = 'e' + n; if (e.checked && !tem[k]) poe(k, false, n); if (!e.checked && tem[k]) tem[k].remove(); });
-    if (j && !tem.d) poe('d', true, 0); if (!j && tem.d) tem.d.remove();
-    const n = m.length; meta = j ? (n ? 4 : 7) : 4 - Math.min(4, n * 1.34); meta = Math.round(meta); if (!laco) laco = requestAnimationFrame(anda);
-  }
-  ficha.addEventListener('change', monta); ficha.addEventListener('submit', function (e) { e.preventDefault(); }); monta();
+  /* a frase que vira mensagem */
+  const S = [$('s1'), $('s2'), $('s3')], msg = $('msg'), mandar = $('mandar'), regua = document.createElement('span');
+  regua.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;left:0;top:0'; const cabe = window.CSS && CSS.supports('field-sizing', 'content');
+  const largura = function () { if (cabe) return; const f = S[0].closest('.frase'); f.append(regua); S.forEach(function (s) { regua.textContent = s.selectedOptions[0].text; s.style.width = Math.ceil(regua.getBoundingClientRect().width) + 4 + 'px'; }); regua.remove(); };
+  const monta = function (e) {
+    const a = S[0].value, t = 'Olá, Dra. Jéssica! Vim pelo site. ' + (a ? 'Eu ' + a + ' e quero ' : 'Quero ') + S[1].value + '. Posso falar ' + S[2].value + '.' + (a ? '' : ' O motivo eu prefiro contar na conversa.') + ' Como faço para começar?';
+    if (e) msg.textContent = t; mandar.href = 'https://wa.me/5527998109950?text=' + encodeURIComponent(t); largura();
+  };
+  S.forEach(function (s) { s.addEventListener('change', monta); }); $('ficha').addEventListener('submit', function (e) { e.preventDefault(); });
+  monta(); addEventListener('resize', largura); if (document.fonts) document.fonts.ready.then(largura);
 })();
