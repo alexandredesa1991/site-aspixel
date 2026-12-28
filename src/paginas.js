@@ -57,6 +57,8 @@ export function preencher(html) {
   return html
     .replace(/<!--=(\w+)-->/g, (_, n) => PARTES[n]())
     .replaceAll('%ZAP%', zap('Olá, equipe da AS Pixel! Vim pelo site e quero conversar sobre um site para a minha empresa.'))
+    .replaceAll('%ZAP_BIO%', zap('Olá, equipe da AS Pixel! Vim pelo Instagram e quero conversar sobre um site para a minha empresa.'))
+    .replaceAll('%ZAP_ANALISE%', zap('Olá, equipe da AS Pixel! Vim pelo Instagram e quero a análise grátis da minha empresa no Google.\nEmpresa: \nCidade: '))
     .replaceAll('%FONE%', BRAND.whatsappDisplay)
     .replaceAll('%EMAIL%', BRAND.email)
     .replaceAll('%INSTA%', BRAND.instagram);

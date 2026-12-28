@@ -1,0 +1,34 @@
+/* Página do link da bio: cabe em uma tela do celular, sem rolar. O botão da vez usa o quadradinho do logotipo no canto. */
+:root {
+  --grafite: #14151C; --titulo: 'Special Gothic Expanded One', 'Arial Black', sans-serif; --texto: 'Special Gothic', 'Helvetica Neue', Arial, sans-serif; --d: 6px;
+  --degrau: polygon(calc(var(--d)*2) 0, calc(100% - var(--d)*2) 0, calc(100% - var(--d)*2) var(--d), calc(100% - var(--d)) var(--d), calc(100% - var(--d)) calc(var(--d)*2), 100% calc(var(--d)*2), 100% calc(100% - var(--d)*2), calc(100% - var(--d)) calc(100% - var(--d)*2), calc(100% - var(--d)) calc(100% - var(--d)), calc(100% - var(--d)*2) calc(100% - var(--d)), calc(100% - var(--d)*2) 100%, calc(var(--d)*2) 100%, calc(var(--d)*2) calc(100% - var(--d)), var(--d) calc(100% - var(--d)), var(--d) calc(100% - var(--d)*2), 0 calc(100% - var(--d)*2), 0 calc(var(--d)*2), var(--d) calc(var(--d)*2), var(--d) var(--d), calc(var(--d)*2) var(--d));
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: #FF4D00; }
+body { margin: 0; min-height: 100svh; position: relative; background: var(--fundo, #FF4D00); color: var(--grafite); font: 400 18px/1.4 var(--texto); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+h1, p, ul { margin: 0; padding: 0; } ul { list-style: none; }
+#tela { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .35s; pointer-events: none; }
+#tela.pronta { opacity: 1; } .viva .palco img { display: none; }
+main { position: relative; min-height: 100svh; width: min(100%, 560px); margin-inline: auto; padding: max(18px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
+.marca { display: flex; align-items: center; gap: 9px; font: 400 1.12rem var(--titulo); }
+.ponto { fill: var(--quad, #fff); }
+h1 { font: 400 clamp(1.72rem, 8vw, 2.5rem)/1.04 var(--titulo); letter-spacing: -.015em; text-wrap: balance; margin-top: 14px; }
+.onde { margin-top: 7px; font-weight: 500; }
+.palco { flex: 1 1 0; min-height: 132px; display: grid; place-items: center; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.palco:active { cursor: grabbing; }
+.palco img { width: auto; height: 100%; max-height: 300px; min-height: 0; pointer-events: none; }
+nav { position: relative; } li + li { margin-top: 9px; }
+nav a { display: flex; flex-direction: column; justify-content: center; min-height: 54px; padding: 8px 22px; background: #fff; color: var(--grafite); text-decoration: none; clip-path: var(--degrau); line-height: 1.22; -webkit-tap-highlight-color: transparent; }
+nav b { font-weight: 650; font-size: 1.12rem; }
+nav .forte { min-height: 78px; background: var(--grafite); color: #fff; } .forte b { font-size: 1.3rem; } .forte span { margin-top: 3px; }
+nav a:active { transform: translateY(2px); }
+nav a:focus-visible { outline: 3px solid currentColor; outline-offset: -9px; }
+.quadrado { position: absolute; top: 0; right: -7px; width: 22px; height: 22px; background: var(--quad, #fff); transform: translateY(calc(var(--y, 0px) - 8px)); transition: transform .5s steps(6, end); }
+@media (hover: hover) { nav a:hover { background: #F3F0EA; } nav .forte:hover { background: #343746; } }
+@media (max-height: 600px) { main { padding-block: 14px; } h1 { margin-top: 10px; font-size: 1.6rem; } .palco { min-height: 116px; } nav a { min-height: 48px; } nav .forte { min-height: 68px; } li + li { margin-top: 7px; } }
+@media (min-width: 900px) {
+  main { width: min(100%, 1240px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; gap: 0 70px; padding: 40px 50px; }
+  header { grid-area: 2 / 2; } h1 { font-size: clamp(2.6rem, 4.2vw, 4rem); margin-top: 24px; } .onde { font-size: 1.2rem; margin-top: 14px; }
+  .palco { grid-area: 1 / 1 / 5 / 2; } .palco img { max-height: 70vh; } nav { grid-area: 3 / 2; margin-top: 34px; max-width: 500px; }
+}
+@media (prefers-reduced-motion: reduce) { .quadrado, #tela { transition: none; } }
