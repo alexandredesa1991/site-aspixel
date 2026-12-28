@@ -33,8 +33,8 @@ Abra `src/content.js` e atualize o bloco `BRAND` (valores atuais):
 
 ```js
 export const BRAND = {
-  whatsappNumber: '5527999197322', // 55 + DDD + número (apenas dígitos)
-  whatsappDisplay: '(27) 99919-7322',
+  whatsappNumber: '5527992443205', // 55 + DDD + número (apenas dígitos)
+  whatsappDisplay: '(27) 99244-3205',
   email: 'contato@aspixel.com.br',
 };
 ```

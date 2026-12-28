@@ -3,8 +3,8 @@
 export const BRAND = {
   name: 'AS Pixel',
   instagram: 'aspixeldigital',
-  whatsappNumber: '5527999197322',
-  whatsappDisplay: '(27) 99919-7322',
+  whatsappNumber: '5527992443205',
+  whatsappDisplay: '(27) 99244-3205',
   email: 'contato@aspixel.com.br',
 };
 

@@ -10,8 +10,8 @@ window.CATALOGO_DATA = {
     tagline: 'Roupas confortáveis em algodão e linho · 0 a 10 anos',
     city: 'Atendimento na loja e envio rápido na região',
     // Usando o WhatsApp da AS Pixel na demonstração para testar o envio na hora
-    whatsapp: '5527999197322',
-    whatsappDisplay: '(27) 99919-7322',
+    whatsapp: '5527992443205',
+    whatsappDisplay: '(27) 99244-3205',
     instagram: '@algodaoesolkids.demo',
     pixDiscountPct: 5,
     deliveryFee: 10,
