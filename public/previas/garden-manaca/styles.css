@@ -115,3 +115,9 @@ h2{font-size:clamp(40px,5.6vw,86px)}a{color:inherit}
 }
 @media (max-width:480px){.cartao__pe{grid-template-columns:1fr;gap:10px}.esc span{padding:2px 14px 0}.lugar__fala{min-height:6.6em}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+/* topo no celular pequeno (360 a 389 px) */
+@media (max-width: 389px) {
+  .topo { gap: 8px; }
+  .topo__marca { font-size: 17.5px; }
+  .btn--topo { padding: 2px 12px 0; }
+}

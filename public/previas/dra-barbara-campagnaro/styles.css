@@ -39,7 +39,7 @@ html:not(.leve) .capa { --topo: 0px; height: calc(100svh - 110px); }
 .fio { display: none; } .fio-parado { position: absolute; left: 0; bottom: 172px; width: 100%; height: 120px; }
 .nevoa { display: none; }
 .abre { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; gap: 30px; padding: calc(var(--topo) + clamp(14px, 6svh, 62px)) var(--pad) clamp(26px, 5.6svh, 56px); pointer-events: none; } .abre a { pointer-events: auto; }
-.abre h1 { max-width: 7.4em; font-size: clamp(3rem, min(6.3vw, 11.8svh), 7.4rem); line-height: .94; font-weight: 700; }
+.abre h1 { white-space: nowrap; max-width: 7.4em; font-size: clamp(3rem, min(6.3vw, 11.8svh), 7.4rem); line-height: .94; font-weight: 700; }
 .abre__pe { display: flex; align-items: center; gap: 20px 40px; } .abre__pe p { font-size: 1.08rem; line-height: 1.45; font-weight: 500; } .abre__pe strong { display: block; margin-bottom: 4px; font: 700 1.5rem/1.1 var(--titulo); letter-spacing: -.02em; }
 .mundo { position: relative; height: 86svh; min-height: 420px; overflow: hidden; background: radial-gradient(90% 90% at 62% 48%, #164551, #0d2a33 78%); }
 .parada img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
@@ -149,3 +149,10 @@ details p { padding: 0 50px 22px 0; } .aviso { margin-top: 26px; padding: 18px 2
 }
 @media (min-width: 701px) and (max-aspect-ratio: 21/20) { .nevoa { height: 25%; } .fio-parado { bottom: 150px; } }
 @media (max-width: 700px) and (max-aspect-ratio: 21/20) { .nevoa { height: 42%; background: linear-gradient(0deg, #dde5ea 50%, rgba(221, 229, 234, .86) 66%, rgba(221, 229, 234, 0)); } .fio-parado { bottom: 236px; } }
+/* topo no celular pequeno (360 a 389 px) */
+@media (max-width: 400px) {
+  .marca { font-size: 1.08rem; }
+  .topo .btn { padding: 6px 12px; }
+}
+.selo { padding: 5px 11px; border-radius: 99px; background: rgba(12, 32, 38, .74); color: #fff; }
+@media (max-width: 389px) { .marca { font-size: 1rem; } .marca small { font-size: 13px; } }

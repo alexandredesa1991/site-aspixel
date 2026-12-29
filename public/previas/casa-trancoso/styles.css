@@ -189,3 +189,5 @@ fieldset{border:0;padding:0;min-width:0}legend,.campo label,.regua label{font-we
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media (min-width:900px) and (min-aspect-ratio:11/10) and (max-aspect-ratio:3/2){.fala--marca{top:auto;bottom:26px;margin:0;width:auto;right:var(--lado);display:flex;align-items:center;gap:22px}.letreiro{width:230px}.fala--marca p{font-size:18px}.fala--marca .btn{margin-left:auto}}
+/* o céu ainda está claro quando a frase entra: uma sombra larga e macia segura a leitura */
+.fala--noite::before { content: ""; position: absolute; inset: -34svh -38vw; z-index: -1; background: radial-gradient(closest-side, rgba(27, 20, 62, .6), rgba(27, 20, 62, .5) 22%, rgba(27, 20, 62, .3) 48%, rgba(27, 20, 62, .11) 74%, rgba(27, 20, 62, 0)); pointer-events: none; }

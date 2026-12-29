@@ -117,3 +117,11 @@ summary::after{content:"";flex:none;width:22px;height:22px;border:1.5px solid va
 /* Janela larga e baixa (notebook): a abertura inteira precisa caber */
 @media (min-width:820px) and (min-aspect-ratio:7/4) and (max-height:800px){.titulo{top:88px}.titulo h1{font-size:min(9.2vw,16.5svh)}}
 @media (min-width:1101px){.barra{background:var(--cal)}}
+/* topo no celular pequeno (360 a 389 px) */
+@media (max-width: 400px) {
+  .nome { gap: 7px; }
+  .nome svg { width: 44px; height: 19px; }
+  .nome b { font-size: 18.5px; }
+  .nome small { font-size: 13px; letter-spacing: -.01em; }
+  .barra__zap { padding: 0 10px; }
+}

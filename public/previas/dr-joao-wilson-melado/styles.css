@@ -107,3 +107,8 @@ details { margin-bottom: 10px; border-radius: 22px; background: var(--menta); } 
   .anda .fala { bottom: 72px; max-width: none; font-size: clamp(2.2rem, min(10.4vw, 6.2svh), 3.8rem); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+/* topo no celular pequeno (360 a 389 px) */
+@media (max-width: 389px) {
+  .topo .btn { padding: 6px 12px; }
+}
+@media (max-width: 389px) { .partes button { font-size: 1.12rem; padding: 8px 10px; } }

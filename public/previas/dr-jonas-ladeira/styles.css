@@ -80,3 +80,8 @@ html:not(.mov) .doutor { position: relative; inset: auto; width: min(100%, 560px
 }
 /* Janela larga e baixa (notebook): a abertura inteira precisa caber */
 @media (min-width:820px) and (min-aspect-ratio:7/4) and (max-height:800px){.conta__num{margin:10px 0}.bate{font-size:min(38vw,46svh)}}
+/* topo no celular pequeno (360 a 389 px) */
+@media (max-width: 389px) {
+  .btn--topo { padding: 0 16px; }
+}
+@media (max-width: 389px) { .rodape__marca { font-size: 34px; } }

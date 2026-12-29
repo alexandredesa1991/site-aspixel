@@ -209,3 +209,11 @@ form input:focus-visible+span{outline:3px solid #2BD0CC;outline-offset:2px}
   .barra a+a{background:var(--vinho);color:#fff}
 }
 @media (max-height:740px) and (max-width:760px){.fala h1{font-size:min(10.400vw,6.200svh)}.fala .btn{min-height:48px}.fala .botoes{margin-top:14px}.palco .grito{font-size:min(9.400vw,5.600svh)}}
+/* topo no celular pequeno (360 a 389 px) */
+@media (max-width: 389px) {
+  .marca { gap: 8px; }
+  .marca img { height: 34px; }
+  .marca span { padding-left: 8px; font-size: 13px; }
+  .topo__ligar { padding: 0 13px 0 11px; }
+  .menu { flex: none; }
+}

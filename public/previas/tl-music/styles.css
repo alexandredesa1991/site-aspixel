@@ -176,3 +176,7 @@ fieldset{margin-bottom:30px}legend{font:700 24px/1.2 var(--disp);padding:0;margi
 
 /* no celular o microfone sobe por baixo: a frase do palco fica no alto */
 .motion .alto .passo--palco .frase{bottom:auto;top:96px}
+/* contato sempre à vista no topo do celular */
+.so-p { display: none; }
+@media (max-width:699px) { .so-g { display: none; } .so-p { display: inline; } .topo__bt { display: inline-flex; min-height: 44px; padding: 0 13px; font-size: 15.5px; } }
+@media (max-width:389px) { .marca { font-size: 20px; gap: 8px; } .marca svg { width: 38px; height: 38px; } }

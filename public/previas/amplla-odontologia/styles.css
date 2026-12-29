@@ -131,3 +131,5 @@ html:not(.viva) .linha__fig { display: none; }
 }
 @media (max-width: 400px) { .topo__cta { padding: 8px 13px; font-size: .9rem; } .marca { font-size: 16px; } .marca--g { font-size: 38px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+/* as letras só aparecem depois de medidas: sem isto a abertura troca de arranjo ao carregar */
+.viva .frase:not([aria-label]) { visibility: hidden; }

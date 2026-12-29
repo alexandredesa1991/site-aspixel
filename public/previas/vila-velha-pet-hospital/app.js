@@ -110,7 +110,7 @@
   var CASOS = {
     urgente: { t: 'Ligue agora ou venha direto.', p: 'Tem equipe de plantão neste momento, na Rodovia do Sol, 44.', r: [78, 1.15], n: '27988152225', m: 'Olá! Preciso do plantão agora.', liga: 1 },
     consulta: { t: 'Vamos marcar a consulta.', p: 'Escolha quem vem e mande a mensagem pronta.', r: [170, 0.8], n: '27997072225', m: 'Olá! Vim pelo site e quero marcar uma consulta para {q}.', c: 1 },
-    gato: { t: 'Gato tem ala própria.', p: 'Há especialistas em felinos e internação só para eles.', r: [150, 0.9], n: '27997072225', m: 'Olá! Vim pelo site e quero marcar um atendimento para o meu gato.', c: 2, o: 1 },
+    gato: { t: 'Gato tem ala própria.', p: 'Há atendimento de felinos e internação só para eles.', r: [150, 0.9], n: '27997072225', m: 'Olá! Vim pelo site e quero marcar um atendimento para o meu gato.', c: 2, o: 1 },
     vacina: { t: 'Vacina em dia, coração calmo.', p: 'Conte quem vem e pergunte o melhor horário.', r: [290, 0.55], n: '27997072225', m: 'Olá! Vim pelo site e quero saber sobre vacina para {q}.', c: 1 },
     castracao: { t: 'Tire as dúvidas antes de marcar.', p: 'A equipe explica como funciona a castração.', r: [210, 0.7], n: '27997072225', m: 'Olá! Vim pelo site e quero saber sobre castração para {q}.', c: 1 },
     curso: { t: 'Sua turma começa por aqui.', p: 'O curso de auxiliar veterinário tem um número só dele.', r: [130, 0.85], n: '27995702225', m: 'Olá! Vim pelo site e quero saber sobre o curso de auxiliar veterinário.' }

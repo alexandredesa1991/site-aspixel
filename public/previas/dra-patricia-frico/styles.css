@@ -122,3 +122,5 @@ h1, h2, h3, .marca__nome, .conta, .assina__nome, .pe__nome, .botao__centro, .ond
 }
 @media (max-width: 819px) and (max-height: 720px) { .abre h1 { font-size: 41px; } .abre p { font-size: 15px; margin: 8px 0 10px; } .abre .btn { min-height: 46px; } .motion .abre { padding-bottom: 40px; } .motion .conta { font-size: 66px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+/* o menu passa sobre as luzes da cena: um véu do próprio vinho segura a leitura */
+.topo::after { content: ""; position: absolute; inset: 0 0 -34px; z-index: -1; background: linear-gradient(rgba(42, 7, 12, .72), rgba(42, 7, 12, .5) 55%, rgba(42, 7, 12, 0)); pointer-events: none; }

@@ -26,7 +26,7 @@ a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; 
 
 /* topo */
 .topo { position: sticky; top: 0; z-index: 30; height: 76px; margin-bottom: -76px; padding: 0 var(--lado); display: flex; align-items: center; gap: 30px; color: var(--tinta); transition: color .5s, background .4s; }
-.cena-viva .topo:not(.dia) { color: #F2FBFA; }
+.cena-viva .topo:not(.dia):not(.solto) { color: #F2FBFA; }
 .topo.solto { background: rgba(236, 246, 245, .95); box-shadow: 0 1px 0 rgba(12, 48, 57, .12); }
 .marca { text-decoration: none; display: grid; line-height: 1; margin-right: auto; }
 .marca b { font-weight: 500; font-size: 28px; letter-spacing: .035em; }
@@ -144,7 +144,7 @@ details p { padding: 0 40px 26px 0; max-width: 36em; }
 
 /* onde */
 .onde { position: relative; min-height: 96svh; padding: 90px var(--lado) 80px; background: linear-gradient(#E9F3F3, #BFDCE0 40%, #F6EFE0 63%, #7FB4BA 63.2%, #3E8088); display: grid; align-content: space-between; gap: 40px; overflow: clip; }
-.onde__salas { display: flex; justify-content: space-between; align-items: baseline; font-weight: 300; font-size: clamp(110px, 25vw, 400px); line-height: .8; letter-spacing: -.05em; color: #fff; text-shadow: 0 .02em .08em rgba(10, 74, 84, .28); }
+.onde__salas { display: flex; justify-content: space-between; align-items: baseline; font-weight: 300; font-size: clamp(110px, 25vw, 400px); line-height: .8; letter-spacing: -.05em; color: #2F838D; }
 .onde__salas i { font-style: normal; font-size: .3em; color: var(--tinta); text-shadow: none; }
 .onde__in { background: rgba(243, 250, 249, .95); padding: clamp(26px, 3vw, 44px); border-radius: 6px 60px 6px 6px; max-width: 700px; display: grid; gap: 14px; }
 .onde__in h2 { font-size: clamp(31px, 3vw, 44px); }

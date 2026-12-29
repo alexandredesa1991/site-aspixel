@@ -21,6 +21,9 @@
   const topo = $('#topo'), cena = $('#cena'), palco = $('#palco');
   const cab = () => topo.classList.toggle('solto', raiz.classList.contains('viva') ? cena.getBoundingClientRect().bottom < 70 : scrollY > 40);
   addEventListener('scroll', cab, { passive: true }); cab();
+  const bm = $('#menu'), gav = $('#gaveta'), abreMenu = (v) => { bm.setAttribute('aria-expanded', v); bm.setAttribute('aria-label', v ? 'Fechar menu' : 'Abrir menu'); gav.hidden = !v; topo.classList.toggle('aberto', v); };
+  bm.addEventListener('click', () => abreMenu(gav.hidden)); gav.addEventListener('click', (e) => { if (e.target.closest('a')) abreMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !gav.hidden) { abreMenu(false); bm.focus(); } });
   if (!raiz.classList.contains('viva')) return;
 
   /* ---------- A cena ---------- */
@@ -62,7 +65,7 @@
       A.desenhar({ yaw: m(1) + Math.sin(agora / 2300) * 0.06 + giro, pitch: m(2), dist: m(3), foco: a[4].map((v, k) => mix(v, b[4][k], t)), caixa: cxa, fundo, gengiva, tom: tomV, digital, scan, chao: 1, pecas: Arcada.pecas(A.dentes, s) });
       passos.forEach((el) => { const [e0, e1, s0, s1] = T[el.dataset.passo], en = tr(p, e0, e1), sa = tr(p, s0, s1), o = en * (1 - sa); el.style.opacity = o; el.style.visibility = o < 0.01 ? 'hidden' : 'visible'; el.style.transform = `translate3d(0,${((1 - en) * 30 - sa * 30).toFixed(1)}px,0)`; el.classList.toggle('na-vez', o > 0.5); });
       const sai = tr(p, 0.015, 0.095); doutor.style.opacity = (1 - tr(p, 0.02, 0.062)).toFixed(3); doutor.style.transform = `scale(${(1 + sai * 0.2).toFixed(4)})`; doutor.style.visibility = p > 0.063 ? 'hidden' : 'visible';
-      const esc = claro < 0.22; topo.classList.toggle('escuro', esc); topo.style.setProperty('--cor', esc ? '#fff' : '#07302A');
+      const esc = claro < 0.22; topo.classList.toggle('escuro', esc); topo.style.setProperty('--cor', esc ? '#fff' : '#07302A'); topo.style.setProperty('--fundo', cor);
       tela.classList.add('pronta'); acorda();
     }
     function acorda() { if (!roda && vivo) { roda = true; requestAnimationFrame(quadro); } }

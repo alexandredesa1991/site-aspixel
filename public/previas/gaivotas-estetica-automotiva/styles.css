@@ -96,3 +96,10 @@ fieldset { border: 0; padding: 0; min-width: 0; } legend { font-weight: 700; mar
   .onde { grid-template-columns: 1fr; padding-top: 110px; } .onde::before { height: 48px; background-size: 48px 48px; } .onde h2 { grid-row: auto; } .onde .btn { width: 100%; } .pe div { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+/* topo no celular pequeno (360 a 389 px) */
+@media (max-width: 400px) {
+  .marca { font-size: .8rem; gap: 7px; }
+  .marca img { width: 34px; height: 34px; }
+  .top__cta { padding: 6px 9px; font-size: .88rem; }
+}
+@media (max-width: 389px) { .bateu h2 { font-size: 14.2vw; } }

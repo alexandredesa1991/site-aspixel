@@ -43,6 +43,7 @@ h1,h2,h3{font-family:var(--titulo);font-weight:400;line-height:1;letter-spacing:
 @keyframes asa{0%{background-position:0 0;animation-timing-function:steps(1)}17%{background-position:33.333% 0;animation-timing-function:steps(1)}34%{background-position:66.667% 0;animation-timing-function:steps(1)}50%{background-position:100% 0;animation-timing-function:steps(1)}67%{background-position:66.667% 0;animation-timing-function:steps(1)}84%{background-position:33.333% 0;animation-timing-function:steps(1)}100%{background-position:0 0}}
 .motion .abre{position:absolute;z-index:5;left:0;top:0;min-height:0;padding:clamp(26px,5.6svh,60px) 0 0 var(--lado);width:58%;background:none;will-change:transform}
 .motion .veu{display:block;position:absolute;inset:0;z-index:6;opacity:0;background:var(--marca-f)}
+.motion .cena__pino:not(.viva) .mundo{visibility:hidden}
 .motion .parada{position:absolute;z-index:2;display:block;padding:0}
 .motion .parada__texto{z-index:0;opacity:var(--k,0);transform:translateY(calc((1 - var(--k,0)) * -26px))}
 .motion .boia{transform:translateY(calc(var(--b,0) * 5px)) rotate(calc(var(--b,0) * 2.4deg));filter:drop-shadow(12px 9px 7px rgba(3,40,34,.5))}

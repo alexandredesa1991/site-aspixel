@@ -48,7 +48,7 @@
 
   /* Cena: seções planas viram barras, o pátio chega e a pilha sustenta o nome */
   function cena() {
-    if (parado || !window.Patio) return; const tela = $('aco'), P = window.Patio.criar(tela); if (!P) return;
+    const raiz = document.documentElement; if (parado || !window.Patio) { raiz.classList.remove('motion'); return; } const tela = $('aco'), P = window.Patio.criar(tela); if (!P) { raiz.classList.remove('motion'); return; }
     document.documentElement.classList.add('motion');
     const c = $('cena'), palco = $('palco'), abre = $('abre'), assina = $('assina'), nomes = Array.from(document.querySelectorAll('[data-nome]')), JAN = [[.1, .22], [.24, .34], [.36, .46], [.48, .59], [.63, .76]];
     let mostrado = 0, rodando = false, ultimo = '', H = 0, zonas = null, fator = 1, lentos = 0, antes = 0;

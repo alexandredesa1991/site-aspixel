@@ -87,3 +87,7 @@ input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:46px
 /* sem movimento ou sem JavaScript: a foto da pia, o título e a marca */
 html:not(.motion) .palco{display:grid}html:not(.motion) .quadro{position:relative;aspect-ratio:1440/864;inset:auto!important;width:100%!important;height:auto!important}html:not(.motion) .abre{top:calc(100vw*.028)}html:not(.motion) #adianta{display:none}html:not(.motion) .fim{background:url(./assets/toalha.webp) center/cover;padding:50px 16px;gap:10px}
 @media (max-aspect-ratio:799/1000){html:not(.motion) .quadro{aspect-ratio:720/1200}html:not(.motion) .quadro img{object-fit:cover;object-position:50% 0}html:not(.motion) .abre{top:16px;right:var(--m)}html:not(.motion) .abre p{font-size:17px;line-height:1.35;margin:8px 0 12px}}
+/* contato sempre à vista no topo do celular */
+.so-p { display: none; }
+@media (max-width:699px) { .so-g { display: none; } .so-p { display: inline; } .topo__bt { display: inline-flex; min-height: 44px; padding: 0 11px; font-size: 15px; } .marca { font-size: 19.5px; } }
+@media (max-width:389px) { .marca { font-size: 17px; gap: 6px; } .marca svg { width: 36px; height: 36px; } }

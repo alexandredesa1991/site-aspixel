@@ -72,7 +72,7 @@
     const alvo = function () { return lim(-sec.getBoundingClientRect().top / Math.max(1, sec.offsetHeight - H)); };
     function cabeca() {
       const b = sec.getBoundingClientRect().bottom, alt = innerHeight, ped = $('monte').getBoundingClientRect(), no = ped.top < alt && ped.bottom > alt * .4;
-      topo.classList.toggle('solido', (mov ? b < alt * .96 : sec.getBoundingClientRect().top < -30) || !$('gaveta').hidden); topo.classList.toggle('escuro', mov && mostrado > .52);
+      topo.classList.toggle('solido', (mov ? b < alt * .96 : sec.getBoundingClientRect().top < -30) || !$('gaveta').hidden); topo.classList.toggle('escuro', mov && mostrado > .49);
       fixo.classList.toggle('visivel', b < alt * .6 && !no && $('chegar').getBoundingClientRect().top > alt * .45);
     }
     function quadro() {

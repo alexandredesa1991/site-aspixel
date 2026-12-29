@@ -104,3 +104,6 @@ html:not(.motion) .fundo{position:relative}html:not(.motion) .fundo::after{conte
 @media (max-width:959px){html:not(.motion) .palco{background:#694f62}html:not(.motion) .horas,html:not(.motion) .fecho{background:var(--fundo)}html:not(.motion) .fundo::after{display:none}}
 html:not(.js) .topo{position:relative}html:not(.js) .menu-bt,html:not(.js) .ultima__cab p,html:not(.js) .casos,html:not(.js) .resp,html:not(.js) .pedido{display:none}.semjs{grid-column:1/-1}.semjs p{font-size:21px;max-width:36em;margin-bottom:22px}
 @media (min-width:960px) and (min-aspect-ratio:7/4) and (max-height:800px){.motion .horas{top:15%}.motion .horas h2{font-size:50px}.motion .horas p{margin-top:12px}}
+/* depois da foto, o menu branco passa sobre o rosa: véu ameixa atrás dele */
+.topo::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1;background:linear-gradient(rgba(43,26,39,.62),rgba(43,26,39,.42) 55%,rgba(43,26,39,0));opacity:0;transition:opacity .3s;pointer-events:none}
+.motion .topo:not(.solido):not(.aberto):not(:has(.sobre)):not(:has(.meio))::before{opacity:1}

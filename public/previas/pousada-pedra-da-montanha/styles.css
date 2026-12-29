@@ -199,3 +199,9 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 /* Janela larga e baixa (notebook): a abertura inteira precisa caber */
 @media (min-width:820px) and (min-aspect-ratio:7/4) and (max-height:800px){.motion .puxe{left:auto;right:24px;bottom:58px}}
+/* topo no celular pequeno (360 a 389 px) */
+@media (max-width: 389px) {
+  .marca small, .faixa__por { display: none; }
+  .menu-b { flex: none; }
+}
+@media (max-width: 430px) { .marca small { display: none; } }
