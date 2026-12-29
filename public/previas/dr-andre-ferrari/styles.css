@@ -4,7 +4,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--noite); color: var(--marfim); font: 400 17px/1.55 var(--corpo); overflow-x: clip; -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, ol, dl, blockquote, fieldset { margin: 0; padding: 0; border: 0; }
-h1, h2, h3, .fala, .assina__nome { font-family: var(--titulo); font-weight: 500; font-optical-sizing: auto; letter-spacing: -.022em; line-height: 1; text-wrap: balance; }
+h1, h2, h3, .fala { font-family: var(--titulo); font-weight: 500; font-optical-sizing: auto; letter-spacing: -.022em; line-height: 1; text-wrap: balance; }
 img, canvas, svg { display: block; max-width: 100%; }
 a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
 :focus-visible { outline: 3px solid var(--brasa); outline-offset: 4px; border-radius: 4px; }
@@ -23,25 +23,25 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 .abre { display: none; width: 46px; height: 46px; border: 0; background: none; color: inherit; padding: 12px; margin-right: -12px; } .abre i { display: block; height: 2px; background: currentColor; margin: 6px 0; transition: transform .25s; } .abre[aria-expanded=true] i:first-child { transform: translateY(4px) rotate(45deg); } .abre[aria-expanded=true] i:last-child { transform: translateY(-4px) rotate(-45deg); }
 .gaveta { position: absolute; left: 0; right: 0; top: 100%; background: var(--noite2); padding: 8px var(--lado) 20px; box-shadow: 0 30px 40px rgba(0, 0, 0, .4); } .gaveta a { display: flex; align-items: center; min-height: 52px; font: 500 24px/1 var(--titulo); text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, .1); } .gaveta[hidden] { display: none; }
 
-/* ---- Cena: primeiro parada e completa; .motion acrescenta o movimento ---- */
-.palco { position: relative; background: radial-gradient(60% 70% at 62% 44%, #17212D 0, var(--noite) 100%); overflow: clip; display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 0 4vw; padding: 110px var(--lado) 0; }
+/* ---- Cena: abre com o retrato, com ou sem movimento; .motion acrescenta a linha ---- */
+.palco { position: relative; background: var(--noite); overflow: clip; padding-bottom: 190px; }
 .cena canvas { display: none; }
-.fala h1, p.fala { font-size: clamp(54px, min(8.4vw, 16.4svh), 150px); line-height: .94; } .fala h1 span { display: block; }
-.fala--0 .btn, .fala--0 .texto { font-family: var(--corpo); letter-spacing: 0; line-height: 1.2; }
-.fala--0 p { font-family: var(--corpo); font-weight: 400; letter-spacing: 0; font-size: 20px; line-height: 1.45; max-width: 25em; margin: 28px 0 26px; color: #DDE2E8; }
-.fala--0 { grid-column: 1; } .cena__parada { grid-column: 2; grid-row: 1; width: 100%; max-height: 82svh; object-fit: contain; }
-p.fala { grid-column: 1 / -1; font-size: clamp(34px, 4vw, 60px); line-height: 1.1; padding-top: 6px; } #f1 { padding-top: 60px; } #f4 { color: #FFB081; padding-bottom: 60px; }
-.cena__foto { grid-column: 2; grid-row: 6; align-self: end; height: auto; -webkit-mask: linear-gradient(90deg, #000 74%, transparent); mask: linear-gradient(90deg, #000 74%, transparent); }
-.assina { grid-column: 1; grid-row: 6; } .assina__nome { font-size: clamp(54px, 7.6vw, 128px); line-height: .92; } .assina__quem { margin-top: 20px; font-size: 18px; color: #DDE2E8; }
-.motion .cena { height: 300svh; }
-.motion .palco { position: sticky; top: 0; height: 100svh; display: block; padding: 0; }
+/* a ponta do nariz fica sempre em 46% da largura (0,8284 = lugar dela na altura da foto) */
+.cena__foto { --alt: max(100svh, 57.2vw); position: absolute; top: 0; left: calc(46vw - .8284 * var(--alt)); height: var(--alt); width: auto; max-width: none; }
+.fala h1, p.fala { font-size: clamp(54px, min(8.3vw, 16.2svh), 150px); line-height: .94; } .fala h1 span { display: block; }
+.fala--0 { position: relative; min-height: 100svh; margin-left: 54vw; padding: 72px var(--lado) 34px 0; display: flex; flex-direction: column; justify-content: center; }
+.quem p, .fala--0 .btn, .fala--0 .texto { font-family: var(--corpo); letter-spacing: 0; }
+.quem { margin: clamp(20px, 3.6svh, 34px) 0 clamp(18px, 3.2svh, 30px); } .quem b { display: block; font: 500 clamp(28px, 2.5vw, 42px)/1.1 var(--titulo); letter-spacing: -.018em; } .quem p { font-size: clamp(17px, 1.3vw, 20px); line-height: 1.45; max-width: 23em; margin-top: 8px; color: #DDE2E8; }
+.cena__parada { position: absolute; right: var(--lado); bottom: 40px; width: min(38vw, 520px); height: auto; }
+p.fala { padding: 6px var(--lado); font-size: clamp(34px, 4vw, 60px); line-height: 1.1; } #f1 { padding-top: 210px; } #f4 { color: #FFB081; }
+.motion .cena { height: 460svh; }
+.motion .palco { position: sticky; top: 0; z-index: 1; height: 100svh; padding: 0; }
 .motion .cena__parada { display: none; }
-.motion .cena canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask: linear-gradient(#000 74%, transparent 95%); mask: linear-gradient(#000 74%, transparent 95%); }
-.motion .fala { position: absolute; left: var(--lado); top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; padding-top: 72px; max-width: 58vw; pointer-events: none; will-change: transform, opacity; } .motion .fala a { pointer-events: auto; }
-.motion p.fala { font-size: clamp(46px, min(6.7vw, 15svh), 124px); line-height: .98; visibility: hidden; padding-bottom: 0; color: var(--marfim); } .motion p.fala span { display: block; }
-.motion .cena__foto { position: absolute; max-width: none; opacity: 0; -webkit-mask: linear-gradient(90deg, #000 78%, transparent 99%); mask: linear-gradient(90deg, #000 78%, transparent 99%); }
-.motion .assina { position: absolute; left: 0; right: 0; bottom: 0; padding: 200px var(--lado) 44px; visibility: hidden; background: linear-gradient(transparent, rgba(8, 12, 18, .82) 62%, var(--noite)); will-change: transform, opacity; }
-.motion .assina__nome { font-size: clamp(58px, min(8.6vw, 17svh), 150px); } .motion .assina__nome span { display: inline; }
+.motion .cena__foto { will-change: transform, opacity; }
+.motion .cena canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.motion .fala { position: absolute; left: var(--lado); top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; padding: 72px 0 0; max-width: 58vw; pointer-events: none; will-change: transform, opacity; } .motion .fala a { pointer-events: auto; }
+.motion .fala--0 { left: 54vw; right: var(--lado); margin: 0; min-height: 0; padding-bottom: 34px; }
+.motion p.fala { font-size: clamp(46px, min(6.7vw, 15svh), 124px); line-height: .98; visibility: hidden; color: var(--marfim); } .motion p.fala span { display: block; }
 
 /* ---- Regiões ---- */
 .reg-sec { background: var(--marfim); color: var(--tinta); display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 0 5vw; padding: 0 var(--lado); align-items: center; }
@@ -50,6 +50,9 @@ p.fala { grid-column: 1 / -1; font-size: clamp(34px, 4vw, 60px); line-height: 1.
 .reg { border-top: 1.5px solid rgba(22, 29, 38, .22); } .reg:last-child { border-bottom: 1.5px solid rgba(22, 29, 38, .22); }
 .reg button { all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer; font: 500 clamp(50px, 6.2vw, 98px)/1 var(--titulo); letter-spacing: -.03em; padding: 12px 0 16px; color: #79746C; transition: color .25s; } .reg button:hover { color: var(--tinta); } .reg button:focus-visible { outline: 3px solid var(--brasa-funda); outline-offset: 2px; }
 .reg.is-on button { color: var(--brasa-funda); } .reg__txt { padding: 0 0 18px; max-width: 32em; font-size: 18px; } .reg__txt .texto { margin-top: 6px; } .nota { font-size: 14px; color: #5B5A57; margin-top: 18px; }
+
+/* a cena clareia e entrega o desenho para esta seção, que já está no lugar por baixo */
+.motion .reg-sec { margin-top: -100svh; min-height: 100svh; scroll-margin-top: -84px; background: var(--noite); } .motion .mapa { visibility: hidden; } .motion .reg-sec__lado { position: relative; z-index: 2; opacity: 0; }
 
 html:not(.js) .reg-sec { grid-template-columns: 1fr; } html:not(.js) .mapa { display: none; }
 
@@ -86,14 +89,7 @@ details { border-bottom: 1.5px solid rgba(22, 29, 38, .22); } summary { list-sty
 @media (max-width: 1080px) { .barra nav { display: none; } .abre { display: block; } }
 @media (max-width: 819px) {
   .so-largo, .marca small span { display: none; } .barra { height: 64px; margin-bottom: -64px; gap: 10px; } .marca b { font-size: 22px; } .barra .btn { padding: 0 18px; }
-  .palco { grid-template-columns: 1fr; padding-top: 84px; } .cena__parada { grid-column: 1; grid-row: 1; max-height: 44svh; object-position: 30% 50%; } .fala--0 { grid-row: 2; margin-top: -40px; position: relative; } .assina { grid-row: 9; margin-top: -30px; position: relative; }   .cena__foto { grid-column: 1; grid-row: 8; margin: 0 -20px; width: calc(100% + 40px); max-width: none; } .assina { padding-bottom: 48px; }
-  .fala h1, .motion .fala h1 { font-size: clamp(46px, 14.4vw, 64px); } .fala h1 span { display: inline; } .fala--0 p { font-size: 17.5px; margin: 14px 0 16px; }
-  .motion .fala { left: 0; right: 0; top: auto; bottom: 0; max-width: none; padding: 90px 20px 26px; justify-content: flex-end; background: linear-gradient(transparent, rgba(11, 17, 24, .86) 40%, var(--noite) 78%); } .motion .fala .btn { flex: 1; } .motion .fala--0 { padding-bottom: 50px; }
-  .motion p.fala { font-size: clamp(46px, 13.6vw, 60px); padding-bottom: 56px; }
-  .motion .assina { padding: 130px 20px 34px; } .motion .assina__nome { font-size: clamp(56px, 16.4vw, 74px); } .motion .assina__nome span { display: block; } .assina__quem { font-size: 17px; margin-top: 14px; }
-  .motion .cena__foto { -webkit-mask: linear-gradient(90deg, #000 78%, transparent 99%), linear-gradient(#000 62%, transparent 98%); mask: linear-gradient(90deg, #000 78%, transparent 99%), linear-gradient(#000 62%, transparent 98%); -webkit-mask-composite: source-in; mask-composite: intersect; }
-  .motion .cena canvas { -webkit-mask: linear-gradient(#000 56%, transparent 82%); mask: linear-gradient(#000 56%, transparent 82%); }
-  .reg-sec { grid-template-columns: 1fr; padding-top: 34px; } .mapa { height: 104vw; min-height: 0; max-height: 56svh; } .reg-sec__lado { padding: 6px 0 72px; } .reg button { font-size: 54px; } .reg-sec h2 { font-size: 27px; }
+  .reg-sec { grid-template-columns: 1fr; padding-top: 34px; } .motion .reg-sec { padding-top: 74px; } .mapa { height: 104vw; min-height: 0; max-height: 56svh; } .reg-sec__lado { padding: 6px 0 72px; } .reg button { font-size: 54px; } .reg-sec h2 { font-size: 27px; }
   .doutor { padding: 80px 20px 76px; } .doutor h2 { display: block; font-size: 27vw; line-height: .86; } .parte { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; border-bottom: 1.5px solid rgba(255, 255, 255, .22); padding-bottom: 16px; margin-bottom: 14px; } .parte small { border: 0; padding: 0; margin: 0; font-size: 16px; text-align: right; white-space: nowrap; } .parte:nth-child(2), .parte:nth-child(3) { font-size: 20vw; } .doutor__in { grid-template-columns: 1fr; margin-top: 36px; } .doutor__in > p { font-size: 18px; }
   .caminho { padding: 80px 0 76px; } .caminho__linha { width: 250vw; max-width: none; margin: 8px 0 0 -139vw; } .caminho ol { grid-template-columns: 1fr; gap: 26px; padding-top: 30px; } .caminho li { border-left: 3px solid #1C0D05; padding-left: 18px; } .caminho h3, .caminho .fim h3 { font-size: 30px; margin: 0 0 6px; } .caminho strong { font-size: 38px; }
   .dentes { grid-template-columns: 1fr; padding: 78px 20px; gap: 30px; } .dentes__nota { grid-column: 1; }
@@ -102,5 +98,16 @@ details { border-bottom: 1.5px solid rgba(22, 29, 38, .22); } summary { list-sty
   .onde { display: block; min-height: 0; } .onde img { position: relative; top: 0; transform: none; width: 128vw; max-width: none; margin-left: -14vw; right: auto; -webkit-mask: linear-gradient(transparent, #000 12%, #000 66%, transparent); mask: linear-gradient(transparent, #000 12%, #000 66%, transparent); } .onde__in { padding: 0 20px 64px; margin-top: -70px; }
   .pe { grid-template-columns: 1fr; }
 }
-@media (max-width: 819px) and (max-height: 720px) { .motion .fala h1 { font-size: 46px; } .fala--0 p { font-size: 16.5px; margin: 10px 0 14px; } .motion .fala { padding-bottom: 18px; } .motion .fala--0 { padding-bottom: 50px; } .motion .fala .texto { display: none; } .motion .assina { padding-bottom: 24px; } .motion .assina__nome { font-size: 56px; } }
+/* Abertura em pé: celular e tablet */
+@media (max-width: 819px), (max-aspect-ratio: 1/1) {
+  .cena__foto { --txt: 318px; --alt: min((100svh - var(--txt)) * 1.746, 196vw); top: 12px; left: calc(65vw - .8284 * var(--alt)); -webkit-mask: linear-gradient(transparent, #000 60px, #000 62%, transparent 92%); mask: linear-gradient(transparent, #000 60px, #000 62%, transparent 92%); }
+  .fala h1, .motion .fala h1 { font-size: clamp(44px, min(14vw, 8.2svh), 104px); line-height: .96; } .fala h1 span { display: inline; }
+  .fala--0, .motion .fala--0 { left: 0; right: 0; top: auto; margin: 0; max-width: none; justify-content: flex-end; padding: 80px var(--lado) 54px; background: linear-gradient(transparent, rgba(11, 17, 24, .8) 34%, var(--noite) 70%); }
+  .quem { margin: 16px 0 18px; } .quem b { font-size: 27px; } .quem p { font-size: 17px; line-height: 1.4; margin-top: 5px; } .fala--0 .btn { flex: 1; }
+  .palco { padding-bottom: 60px; } .cena__parada { position: static; width: 78vw; margin: 0 auto; } #f1 { padding-top: 10px; }
+  html:not(.motion) .fala--0 { background: linear-gradient(transparent calc(100% - 400px), rgba(11, 17, 24, .8) calc(100% - 270px), var(--noite) calc(100% - 130px)); }
+  .motion p.fala { left: 0; right: 0; top: auto; max-width: none; justify-content: flex-end; font-size: clamp(46px, 13.6vw, 96px); padding: 90px var(--lado) 56px; }
+}
+@media (max-width: 819px) and (max-height: 720px) { .fala--0 .texto { display: none; } .quem { margin: 11px 0 14px; } .quem b { font-size: 25px; } .quem p { font-size: 16px; } }
+@media (min-width: 700px) and (max-aspect-ratio: 1/1) { .cena__foto { --txt: 470px; } .quem b { font-size: 38px; } .quem p { font-size: 20px; } .fala--0 .btn { flex: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }

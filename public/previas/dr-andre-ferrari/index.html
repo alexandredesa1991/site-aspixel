@@ -11,13 +11,14 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://aspixel.com.br/previas/dr-andre-ferrari/" />
   <meta property="og:title" content="Dr. André Ferrari · Cirurgia da face em Guarapari - ES" />
-  <meta property="og:description" content="Prévia do site: nenhum rosto se repete. Lifting de face, pescoço e papada, e implantes no Centro de Guarapari." />
+  <meta property="og:description" content="Prévia do site do Dr. André Ferrari, cirurgião bucomaxilofacial. Lifting de face, pescoço e papada, e implantes no Centro de Guarapari." />
   <meta property="og:image" content="https://aspixel.com.br/previas/dr-andre-ferrari/assets/cartao-link.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1118'/%3E%3Cpath d='M22 58c7-3 8-9 6-14-5 0-8-1-8-5l1-3-2-2 1-2-1-2 2-2-5-2 5-9c-1-6 2-12 9-13' fill='none' stroke='%23FF8A45' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <script>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
+  <link rel="preload" as="image" type="image/webp" href="./assets/retrato.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet" />
@@ -40,28 +41,24 @@
   <main id="conteudo">
     <section class="cena" id="topo-cena" aria-label="Apresentação">
       <div class="palco" id="palco">
-        <img class="cena__foto" id="foto" src="./assets/dr-andre.webp" width="1080" height="1030" alt="Dr. André Ferrari de perfil, de terno azul, em fundo escuro" />
-        <img class="cena__parada" src="./assets/perfil-linha.webp" width="900" height="1100" alt="" />
+        <img class="cena__foto" id="foto" src="./assets/retrato.webp" width="1800" height="1030" alt="Dr. André Ferrari de perfil, de terno azul e óculos, em fundo escuro" fetchpriority="high" />
         <canvas id="linha" aria-hidden="true"></canvas>
         <div class="fala fala--0" id="f0">
           <h1><span>Nenhum</span> <span>rosto se</span> <span>repete.</span></h1>
-          <p>Lifting de face, pescoço e papada com cirurgião bucomaxilofacial, no Centro de Guarapari.</p>
+          <div class="quem"><b>Dr. André Ferrari</b><p>Cirurgião bucomaxilofacial em Guarapari. Lifting de face, pescoço e papada.</p></div>
           <div class="linha"><a class="btn btn--brasa btn--g" href="https://wa.me/5527998002232?text=Ol%C3%A1%21%20Vi%20o%20site%20do%20Dr.%20Andr%C3%A9%20Ferrari%20e%20quero%20marcar%20uma%20consulta." target="_blank" rel="noopener noreferrer">Marcar pelo WhatsApp</a><a class="texto" href="#cirurgias">Ver as cirurgias</a></div>
         </div>
+        <img class="cena__parada" src="./assets/perfil-linha.webp" width="900" height="1100" alt="" loading="lazy" />
         <p class="fala" id="f1"><span>O nariz veio</span> <span>da sua mãe.</span></p>
         <p class="fala" id="f2"><span>O queixo,</span> <span>do seu avô.</span></p>
         <p class="fala" id="f3"><span>A testa,</span> <span>de tanto</span> <span>pensar.</span></p>
         <p class="fala" id="f4"><span>Cirurgia de rosto</span> <span>não tem molde.</span></p>
-        <div class="assina" id="marca">
-          <p class="assina__nome"><span>Dr. André</span> <span>Ferrari</span></p>
-          <p class="assina__quem">Cirurgião bucomaxilofacial<br />Mestre em Medicina Oral · CRO/ES 3102</p>
-        </div>
       </div>
     </section>
 
     <section class="reg-sec" id="cirurgias">
       <canvas id="mapa" class="mapa" role="img" aria-label="Desenho de um perfil: a região escolhida fica acesa"></canvas>
-      <div class="reg-sec__lado">
+      <div class="reg-sec__lado" id="lado">
         <h2>Toque na parte que incomoda você.</h2>
         <div id="regioes">
           <div class="reg is-on" data-reg="rosto"><h3><button type="button">Rosto</button></h3><div class="reg__txt"><p>O lifting de face reposiciona os tecidos que cederam nas bochechas e no contorno da mandíbula. A consulta serve para ver o que o seu rosto pede, e o que ele não pede.</p><a class="texto" href="#marcar" data-assunto="lifting de face">Falar sobre o rosto</a></div></div>

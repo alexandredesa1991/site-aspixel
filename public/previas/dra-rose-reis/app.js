@@ -28,10 +28,10 @@
   function sync() { topo.classList.toggle('solido', !motion || !gav.hidden || cena.getBoundingClientRect().bottom < innerHeight * .97); }
   sync(); addEventListener('scroll', sync, { passive: true });
   if (!motion) return;
-  const parede = $('#parede'), nit = $('.parede__s'), nid = $('.parede__n'), fio = $('.fio'), traco = $('#fio'), rr = $('#rr'), lam = $('#lamina'), luz = $('#luz'), dente = $('#dente'), veu = $('.veu');
+  const parede = $('#parede'), nit = $('.parede__s'), nid = $('.parede__n'), fio = $('.fio'), traco = $('#fio'), rr = $('#rr'), lam = $('#lamina'), luz = $('#luz'), foto = $('#foto'), retrato = $('#foto img'), painel = $('#painel'), ripas = $('#ripas'), pen = $('#penumbra'), veu = $('.veu');
   const T = [$('#abertura'), $('.m1'), $('.m2'), $('.m3'), $('.m4')], A = 900 / 1210, F = {};
   const R = ['h', ...Array.from({ length: 13 }, (_, i) => 'r' + String(i + 1).padStart(2, '0'))], C = ['r13', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'e0'], Z = ['e3', 'f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7'];
-  let W = 0, H = 0, pr = 1, pt = false, visto = 0, roda = false, novo = false, pedi = false;
+  let W = 0, H = 0, pr = 1, pt = false, vao = 0, livre = 0, visto = 0, antes = 0, roda = false, novo = false, pedi = false;
   const abreImg = async (n, larg) => { const u = `./assets/${n}.webp`; try { const b = await (await fetch(u)).blob(); return await createImageBitmap(b, larg ? { resizeWidth: larg, resizeQuality: 'high' } : undefined); } catch (e) { const i = new Image(); i.src = u; await i.decode(); return i; } };
   const carga = n => abreImg(n, pt ? (n[0] === 'e' ? 820 : 440) : 0).then(i => { F[n] = i; acorda(); }).catch(() => { });
   async function carregar() { if (pedi) return; pedi = true; await Promise.all(['h', 'r04', 'r08', 'r13', 'c4', 'e0'].map(carga)); await Promise.all(['e1', 'e2', 'e3', 'f4', 'f7'].map(carga)); [...R, ...C, ...Z].filter(n => !F[n]).forEach(carga); }
@@ -46,7 +46,15 @@
   let ret = [0, 0, 0, 0];
   const poe = (n, a = 1) => { if (F[n] && a > 0) { g.globalAlpha = a; g.drawImage(F[n], ...ret); g.globalAlpha = 1; } };
   const perto = (S, i) => { while (i > 0 && !F[S[i]]) i--; return S[i]; };
-  function fila(S, u) { const x = u * (S.length - 1), i = Math.min(S.length - 1, Math.floor(x)), a = perto(S, i); poe(a); const b = S[i + 1]; if (b && F[b] && x > i) poe(b, sua(x - i)); }
+  // passa de um quadro ao seguinte sem parada nem fantasma: soma exata dos dois, em ritmo contínuo
+  const mesa = document.createElement('canvas'), mg = mesa.getContext('2d');
+  function fila(S, u) {
+    const x = u * (S.length - 1), i = Math.min(S.length - 1, Math.floor(x)), t = x - i, a = perto(S, i), b = S[i + 1], A1 = F[a], B1 = b && F[b];
+    if (!A1 || !B1 || t < .004) return poe(a);
+    const w = Math.min(A1.width, Math.ceil(ret[2] * pr)), h = Math.round(w / A); if (mesa.width !== w || mesa.height !== h) { mesa.width = w; mesa.height = h; }
+    mg.globalCompositeOperation = 'copy'; mg.globalAlpha = 1 - t; mg.drawImage(A1, 0, 0, w, h); mg.globalCompositeOperation = 'lighter'; mg.globalAlpha = t; mg.drawImage(B1, 0, 0, w, h);
+    g.drawImage(mesa, ...ret);
+  }
   function desce(a, b, u) { // a luz revela o estado seguinte de cima para baixo
     poe(a); if (u <= 0) return; if (u >= 1) return poe(b);
     const y = mix(.2, 1.0, u); const B = F[b]; if (B) { const faixa = (v0, v1, a) => { g.globalAlpha = a; g.drawImage(B, 0, v0 * B.height, B.width, (v1 - v0) * B.height, ret[0], ret[1] + v0 * ret[3], ret[2], (v1 - v0) * ret[3]); }; const f0 = y - .084; faixa(0, f0, 1); for (let i = 0; i < 12; i++) if (f0 + i * .007 < 1) faixa(f0 + i * .007, Math.min(1, f0 + (i + 1) * .007), 1 - (i + .5) / 12); g.globalAlpha = 1; }
@@ -57,33 +65,46 @@
   const ver = (e, a, y = 0) => { e.style.opacity = a.toFixed(3); e.style.visibility = a < .01 ? 'hidden' : 'visible'; e.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`; };
   const jan = (p, a, b, c, d) => { const e = sua(tre(p, a, b)), s = tre(p, c, d); return [e * (1 - s), (1 - e) * 26 - s * 20]; };
   let fim = [1, 0, 0];
-  function desenha(p) {
+  function desenha(q) {
+    // abertura: a parede de nogueira corre como um painel, cobre a foto, sai de foco e o dente acende diante dela
+    const k = sua(tre(q, .015, .235)), acende = sua(tre(q, .07, .24)), p = q < .2 ? .03 : mix(.03, 1, tre(q, .2, 1)), v = -vao * (1 - k);
+    painel.style.transform = pt ? `translate3d(0,${(-v).toFixed(2)}px,0)` : `translate3d(${v.toFixed(2)}px,0,0)`;
+    foto.style.visibility = k >= 1 ? 'hidden' : 'visible'; foto.style.transform = pt ? `translate3d(0,${(-k * vao * .3).toFixed(2)}px,0)` : `translate3d(${(k * vao * .42).toFixed(2)}px,0,0)`; retrato.style.opacity = (1 - .94 * sua(tre(q, .05, .15))).toFixed(3);
+    pen.style.opacity = (mix(1, .8, acende) * (1 - tre(p, .78, .88))).toFixed(3); ripas.style.opacity = (1 - acende).toFixed(3); ripas.style.visibility = acende >= 1 ? 'hidden' : 'visible';
     if (novo) { novo = false; tela.width = Math.round(W * pr); tela.height = Math.round(H * pr); }
     // parede: começa rente às ripas e recua até mostrar o letreiro
     const z = sua(tre(p, .76, .9)), s0 = Math.max(W / 440, H / 281), s = s0 * Math.pow(fim[0] / s0, z), cx = mix(235, (W / 2 - fim[1]) / fim[0], z), cy = mix(218, (H / 2 - fim[2]) / fim[0], z);
     parede.style.transform = `translate3d(${(W / 2 - cx * s).toFixed(2)}px,${(H / 2 - cy * s).toFixed(2)}px,0) scale(${s.toFixed(4)})`; nit.style.opacity = (1 - tre(p, .78, .88)).toFixed(3); nid.style.visibility = p < .77 ? 'hidden' : 'visible'; nit.style.visibility = p > .89 ? 'hidden' : 'visible';
     let [, x, y, h, fy, al] = curva(POS[pt ? 'm' : 'd'], p); if (pt && H < 740) { const k = 1 - tre(p, 0, .13); y += .035 * k; h -= .08 * k; const c = tre(p, .1, .16) * (1 - tre(p, .76, .82)); y -= .05 * c; h *= 1 - .16 * c; } if (pt && p > .82) { const t = sua(tre(p, .82, .905)); y = mix(.42, (fim[2] + 403 * fim[0]) / H, t); }
-    const hh = h * H; ret = [x * W - hh * A / 2, y * H - hh * fy, hh * A, hh];
-    luz.style.transform = `translate3d(${(x * W - W * (pt ? .5 : .68)).toFixed(1)}px,${(y * H - H * .5 - hh * (fy - .42)).toFixed(1)}px,0) scale(${mix(.5, 1.25, lim(h / 1.4)).toFixed(3)})`; luz.style.opacity = mix(.75, 1, tre(p, .4, .6)) * mix(1, pt ? 0 : .8, tre(p, .84, .92));
-    const tem = F.h; dente.style.opacity = tem ? 0 : 1;
+    // com o texto embaixo, no celular, o dente inteiro cabe acima dele
+    if (pt) { const c = sua(tre(p, .3, .38)) * (1 - sua(tre(p, .765, .83))), a0 = 98 / H, b0 = livre / H; if (c > 0) { const h1 = Math.min((b0 - a0) / .86, 1.5 * W / A / H); h = mix(h, h1, c); y = mix(y, (a0 + b0) / 2, c); fy = mix(fy, .5, c); } }
+    al *= Math.min(1, acende * 5); const hh = h * H; ret = [x * W - hh * A / 2, y * H - hh * fy, hh * A, hh];
+    luz.style.transform = `translate3d(${(x * W - W * (pt ? .5 : .68)).toFixed(1)}px,${(y * H - H * .5 - hh * (fy - .42)).toFixed(1)}px,0) scale(${mix(.5, 1.25, lim(h / 1.4)).toFixed(3)})`; luz.style.opacity = mix(.75, 1, tre(p, .4, .6)) * mix(1, pt ? 0 : .8, tre(p, .84, .92)) * sua(tre(q, .08, .2));
     g.setTransform(pr, 0, 0, pr, 0, 0); g.clearRect(0, 0, W, H); g.imageSmoothingQuality = 'high';
     if (al > .01) {
       if (p < .24) fila(R, tre(p, .03, .24)); else if (p < .43) fila(C, tre(p, .25, .4)); else if (p < .545) desce(perto(['r13', 'e0'], 1), 'e1', tre(p, .44, .54)); else if (p < .62) desce(F.e1 ? 'e1' : 'e0', 'e2', tre(p, .55, .61)); else if (p < .755) desce(F.e2 ? 'e2' : 'e0', 'e3', tre(p, .625, .745)); else fila(Z, tre(p, .755, .84));
       if (al < 1) { g.globalCompositeOperation = 'destination-in'; g.fillStyle = `rgba(0,0,0,${al})`; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; }
+      if (acende < 1) { // a luz passa primeiro pelas frestas das ripas e depois abre
+        const n = 9, w = ret[2] / n, ab = .16 + .84 * acende, f = sua(tre(acende, .3, 1)), l = g.createLinearGradient(ret[0], 0, ret[0] + ret[2], 0), cor = v => `rgba(0,0,0,${v.toFixed(3)})`, claro = Math.sqrt(sua(tre(acende, 0, .4))), esc = claro * f;
+        for (let i = 0; i < n; i++) { const m = (i + .5) / n, r = ab / n / 2; l.addColorStop(i / n, cor(esc)); l.addColorStop(m - r, cor(esc)); l.addColorStop(m - r * .55, cor(claro)); l.addColorStop(m + r * .55, cor(claro)); l.addColorStop(Math.min(1, m + r), cor(esc)); }
+        g.globalCompositeOperation = 'destination-in'; g.fillStyle = l; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over';
+        const falta = vao * (1 - k); if (falta > 0) { if (pt) g.clearRect(0, 0, W, falta); else g.clearRect(W - falta, 0, falta, H); } // só acende onde já tem madeira
+      }
     }
-    veu.style.opacity = mix(1, 0, tre(p, .8, .88)).toFixed(3);
-    const q = tre(p, .885, .955); fio.style.opacity = q > 0 ? 1 : 0; traco.style.strokeDashoffset = (1 - sua(q)).toFixed(4); rr.style.opacity = tre(p, .945, .965); lam.setAttribute('width', (tre(p, .94, .985) * 600).toFixed(1));
-    const o = tre(p, .03, .09); ver(T[0], 1 - o, -o * 30); ver(T[1], ...jan(p, .09, .15, .36, .4)); ver(T[2], ...jan(p, .43, .47, .57, .6)); ver(T[3], ...jan(p, .62, .66, .745, .775)); const u = sua(tre(p, .9, .95)); ver(T[4], u, (1 - u) * 24);
+    veu.style.opacity = (mix(1, 0, tre(p, .8, .88)) * sua(tre(q, .13, .26))).toFixed(3);
+    const w = tre(p, .885, .955); fio.style.opacity = w > 0 ? 1 : 0; traco.style.strokeDashoffset = (1 - sua(w)).toFixed(4); rr.style.opacity = tre(p, .945, .965); lam.setAttribute('width', (tre(p, .94, .985) * 600).toFixed(1));
+    const o = sua(tre(q, .015, .1)); ver(T[0], 1 - o, pt ? -o * 60 : -o * 14); ver(T[1], ...jan(p, .075, .14, .36, .4)); ver(T[2], ...jan(p, .43, .47, .57, .6)); ver(T[3], ...jan(p, .62, .66, .745, .775)); const u = sua(tre(p, .9, .95)); ver(T[4], u, (1 - u) * 24);
   }
   function mede() {
     W = palco.clientWidth; H = palco.clientHeight; pt = W / H < .85; pr = Math.min(pt ? 1.5 : 2, devicePixelRatio || 1); novo = true;
     if (pt) { const k = W * .00166; fim = [k, W / 2 - 740 * k, Math.max(0, 0)]; } else { const k = Math.max(W / 1600, H / 900); fim = [k, W / 2 - 740 * k > 0 ? 0 : Math.max(W - 1600 * k, W / 2 - 740 * k), (H - 900 * k) / 2]; }
     if (pt) traco.setAttribute('d', 'M480 330 C 560 205 880 200 807 403 C 807 434 812 449 762 449 C 712 449 717 434 717 403 C 717 372 712 357 762 357 C 812 357 807 372 807 403');
     else { const hh = .46 * H, tx = (.165 * W - hh * A * .12 - fim[1]) / fim[0], ty = (.6 * H + hh * .455 - fim[2]) / fim[0]; traco.setAttribute('d', `M${tx.toFixed(0)} ${ty.toFixed(0)} C ${(tx + 30).toFixed(0)} ${(ty + 70).toFixed(0)} 420 612 640 616 S 1080 640 1068 520 C 1058 420 900 372 807 403 C 807 434 812 449 762 449 C 712 449 717 434 717 403 C 717 372 712 357 762 357 C 812 357 807 372 807 403`); }
+    vao = pt ? foto.offsetHeight - 40 : foto.offsetWidth; livre = Math.min(T[1].offsetTop, T[2].offsetTop, T[3].offsetTop) - 14;
     if (document.readyState === 'complete') carregar();
   }
   const alvo = () => lim(-cena.getBoundingClientRect().top / Math.max(1, cena.offsetHeight - H));
-  function passo() { const r = cena.getBoundingClientRect(), t = alvo(); visto += (t - visto) * .2; if (Math.abs(t - visto) < .0005) visto = t; if (r.bottom > -50) desenha(visto); if (visto !== t) requestAnimationFrame(passo); else roda = false; }
+  function passo(a) { const r = cena.getBoundingClientRect(), t = alvo(), dt = antes ? Math.min(.05, (a - antes) / 1000) : .016; antes = a; visto += (t - visto) * (1 - Math.exp(-dt * 6.5)); if (Math.abs(t - visto) < .0003 || r.bottom < -50) visto = t; if (r.bottom > -50) desenha(visto); if (visto !== t) requestAnimationFrame(passo); else { roda = false; antes = 0; } }
   function acorda() { if (!roda) { roda = true; requestAnimationFrame(passo); } }
   mede(); visto = alvo(); acorda(); addEventListener('scroll', acorda, { passive: true }); addEventListener('resize', () => { mede(); acorda(); });
   if (document.readyState === 'complete') carregar(); else addEventListener('load', carregar);

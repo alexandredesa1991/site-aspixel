@@ -32,8 +32,10 @@
   $('nome').addEventListener('input', escreve);
   escolhe('rosto'); addEventListener('resize', poe); addEventListener('load', poe);
 
-  /* Cena: a lente passeia pela pele, para em três lugares e vira a marca */
-  const cena = $('cena'), palco = $('palco'), pele = $('pele'), lente = $('lente'), vidro = $('vidro'), veu = $('veu'), fim = $('fim'), anel = $('anel');
+  /* Cena: o anel de luz acende em volta do rosto, abre e mostra a pele. A lente passeia, para em três lugares e vira a marca */
+  const cena = $('cena'), palco = $('palco'), pele = $('pele'), lente = $('lente'), vidro = $('vidro'), veu = $('veu'), fim = $('fim'), anel = $('anel'), mundo = $('mundo'), capa = $('capa'), foto = $('foto'), sombra = $('sombra'), abreTxt = $('abre'), aro = $('aro'), topo = document.querySelector('.topo');
+  const barra = () => topo.classList.toggle('solido', !gaveta.hidden || cena.getBoundingClientRect().bottom < topo.offsetHeight + 90);
+  menu.addEventListener('click', barra); gaveta.addEventListener('click', barra); addEventListener('scroll', barra, { passive: true }); barra();
   pele.querySelectorAll('[data-src]').forEach((i) => { const ir = () => { i.src = i.dataset.src; }; if (document.readyState === 'complete') ir(); else addEventListener('load', ir); });
   if (parado) return;
   document.documentElement.classList.add('anda');
@@ -42,11 +44,11 @@
   function macia(m, i) { const c = document.createElement('canvas'); c.width = c.height = 720; const g = c.getContext('2d'); g.drawImage(m, 0, 0); g.globalCompositeOperation = 'destination-in'; const r = g.createRadialGradient(360, 360, 130, 360, 360, 350); r.addColorStop(0, '#000'); r.addColorStop(.5, 'rgba(0,0,0,.55)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 720, 720); c.ok = true; c.nitida = m; img[i] = c; }
   // pontos no mundo da imagem: x, altura e folga de cima da câmera (em unidades da pele)
   const LUGAR = [[6.1, .72], [11.62, .428], [16.9, .53]];
-  let W = 0, H = 0, u = 1, R = 1, largo = true, TOPO = 72, cam = [], visto = 0, ultimo = -1, rodando = false, alturaCena = 1;
+  let W = 0, H = 0, u = 1, R = 1, largo = true, cam = [], visto = 0, ultimo = -1, rodando = false, alturaCena = 1;
   function mede() {
-    W = palco.clientWidth; H = palco.clientHeight; largo = W >= 820; u = H / (largo ? 5 : 4.6); R = lente.offsetWidth / 2; TOPO = parseFloat(getComputedStyle(palco).top); alturaCena = cena.offsetHeight - H;
+    W = palco.clientWidth; H = palco.clientHeight; largo = W >= 820; u = H / (largo ? 5 : 4.6); R = lente.offsetWidth / 2; medeAro(); alturaCena = cena.offsetHeight - H;
     pele.style.height = u * 6.1 + 'px'; pele.style.width = u * 20 + 'px';
-    LUGAR[0][1] = largo ? .72 : .98; const px = largo ? [.69, .64, .67] : [.5, .5, .5], ty = largo ? [.75, .55, .45] : [1.5, 1.2, 1.15], maxT = 6.1 - H / u;
+    LUGAR[0][1] = largo ? .72 : .98; const px = largo ? [.69, .64, .67] : [.5, .5, .5], ty = largo ? [.6, .4, .3] : [.96, .85, .8], maxT = 6.1 - H / u;
     cam = LUGAR.map((l, i) => { const cx = Math.max(0, Math.min(20 - W / u, l[0] - px[i] * W / u)), t = Math.min(maxT, ty[i]); return { cx, t, sx: (l[0] - cx) * u, sy: (4.75 - l[1] - t) * u }; });
     const d = Math.min(2, devicePixelRatio || 1), n = Math.round(R * 2 * .732 * d); if (vidro.width !== n) vidro.width = vidro.height = n; ultimo = -1;
   }
@@ -57,19 +59,47 @@
     for (let i = 0; i < 3; i++) { if (!img[i].ok) continue; const dx = (LUGAR[i][0] - wx) * u, dy = (wv - LUGAR[i][1]) * u, dist = Math.hypot(dx, dy) / R, a = suave(1 - tr(dist, .25, 1.05)); if (a <= 0) continue; const s = n * mix(1.16, 1.0, forca[i]) * 1.14, k = n / (R * 1.44); const x = c - s / 2 + dx * k * 1.6, y = c - s / 2 + dy * k * 1.6; ctx.globalAlpha = a; ctx.drawImage(img[i], x, y, s, s); const b = 1 - suave(tr(dist, .02, .13)); if (b > 0) { ctx.globalAlpha = b; ctx.drawImage(img[i].nitida || img[i], x, y, s, s); } }
     if (cheio > 0) { ctx.globalAlpha = cheio; ctx.fillStyle = '#6f2a2c'; ctx.fillRect(0, 0, n, n); }
   }
-  function pinta(p) {
+  // a abertura ocupa os primeiros 26% da rolagem; o resto é o passeio da lente
+  const ABRE = .26; let AW = 0, AH = 0, ax = 0, ay = 0, ar = 1, chegada = 1, subida = 1; const ga = aro.getContext('2d');
+  function medeAro() { // centro e tamanho do rosto na foto, em pixels da tela
+    const i = foto.querySelector('img'), L = i.offsetWidth, A = i.offsetHeight, pe = matchMedia('(max-width:819px),(max-aspect-ratio:1/1)').matches; let e, x0, y0;
+    if (pe) { e = L / 1067; x0 = i.offsetLeft; y0 = i.offsetTop + 250 * e; } else { e = Math.max(L / 1900, A / 1420); x0 = (L - 1900 * e) * .5 + 650 * e; y0 = (A - 1420 * e) * .08; }
+    ax = x0 + (pe ? 600 : 640) * e; ay = y0 + 590 * e; ar = pe ? Math.min(500 * e, W - ax - 8) : Math.min(500 * e, H * .47);
+    foto.style.transformOrigin = ax.toFixed(0) + 'px ' + ay.toFixed(0) + 'px';
+    const d = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(2.2e6 / (W * H))); AW = Math.round(W * d); AH = Math.round(H * d); if (aro.width !== AW || aro.height !== AH) { aro.width = AW; aro.height = AH; }
+  }
+  function luz(x, y, r, forca, volta) { // o anel: linha branca fina com brilho macio
+    ga.setTransform(1, 0, 0, 1, 0, 0); ga.clearRect(0, 0, AW, AH); if (forca <= 0) return; const e = AW / W; ga.setTransform(e, 0, 0, e, 0, 0);
+    const g = Math.min(W, H) * .16, a = Math.max(0, r - g), b = r + g, G = ga.createRadialGradient(x, y, a, x, y, b), n = (v) => 'rgba(240,245,255,' + (v * forca).toFixed(3) + ')';
+    for (let i = 0; i <= 24; i++) { const t = i / 24, k = Math.abs(t * (b - a) + a - r) / g; G.addColorStop(t, n(.20 * Math.pow(1 - k, 3))); }
+    ga.fillStyle = G; ga.fillRect(x - b, y - b, 2 * b, 2 * b);
+    [[9, .16], [5, .30], [2.4, .95]].forEach((l) => { ga.lineWidth = l[0]; ga.strokeStyle = n(l[1]); ga.beginPath(); ga.arc(x, y, r, 0, 7); ga.stroke(); });
+    if (volta < 1 && ga.createConicGradient) { const c = ga.createConicGradient(-Math.PI / 2, x, y), f = .16, m = volta * (.5 + f); for (let i = 0; i <= 40; i++) { const t = i / 40, k = t < .5 ? t : 1 - t; c.addColorStop(t, 'rgba(0,0,0,' + suave(lim((m - k) / f)).toFixed(3) + ')'); } ga.globalCompositeOperation = 'destination-in'; ga.fillStyle = c; ga.fillRect(0, 0, W, H); ga.globalCompositeOperation = 'source-over'; }
+  }
+  function abertura(s) { // s: 0 no retrato, 1 com a pele inteira na tela
+    const txt = suave(tr(s, .08, .34)), acende = tr(s, .10, .46), o = tr(s, .44, 1), abreO = Math.pow(o, 1.35) * (1.3 - .3 * o), cheio = Math.hypot(Math.max(ax, W - ax), Math.max(ay, H - ay)) + 60;
+    const r = mix(ar * mix(1.05, 1, suave(acende)), cheio, abreO), x = ax, y = ay;
+    mostra(abreTxt, 1 - txt, -txt * 30); abreTxt.inert = txt > .5; capa.style.visibility = s >= 1 ? 'hidden' : 'visible';
+    foto.style.transform = 'scale(' + (1 + .05 * suave(tr(s, 0, .9))).toFixed(4) + ')';
+    sombra.style.opacity = (.30 * suave(tr(s, .40, .62))).toFixed(3); chegada = 1 - sai(tr(s, .49, 1)); subida = 1 - suave(tr(s, .42, .90)); topo.style.setProperty('--n', suave(tr(s, .06, .30)).toFixed(3));
+    if (s <= .44) mundo.style.visibility = 'hidden'; else { mundo.style.visibility = 'visible'; mundo.style.opacity = suave(tr(s, .44, .66)).toFixed(3); mundo.style.clipPath = s >= 1 ? 'none' : 'circle(' + r.toFixed(1) + 'px at ' + x.toFixed(1) + 'px ' + y.toFixed(1) + 'px)'; }
+    if (s >= 1) { if (aro.style.visibility !== 'hidden') aro.style.visibility = 'hidden'; } else { aro.style.visibility = 'visible'; luz(x, y, r, tr(s, .10, .22) * (1 - tr(s, .93, 1)), acende); }
+  }
+  function pinta(rol) {
+    const s = tr(rol, 0, ABRE); abertura(s); if (s <= .44) { lente.style.visibility = 'hidden'; return; } const p = tr(rol, ABRE * .9, 1);
     const m1 = suave(tr(p, .27, .41)), m2 = suave(tr(p, .54, .68)), cresce = tr(p, .80, .92);
     const a = cam[0], b = cam[1], c = cam[2], f = (k) => mix(mix(a[k], b[k], m1), c[k], m2);
     const cx = f('cx'), t = f('t'), arco = Math.sin(m1 * Math.PI) * (m1 < 1 ? 1 : 0) - Math.sin(m2 * Math.PI) * (m2 < 1 ? 1 : 0);
-    const chega = 1 - sai(tr(p, 0, .12));
+    const chega = 1 - sai(tr(p, 0, .12)), sobe = chegada * H * .66, duna = subida * Math.max(H * .03, ay + ar * .42 - (4.75 - 2.14 - a.t) * u); // a pele já entra dentro do anel; a lente vem depois
+    topo.style.setProperty('--n', (1 - tr(rol, ABRE, ABRE + .06)).toFixed(3));
     let sx = f('sx') - (largo ? 0 : 0) + chega * R * .10, sy = f('sy') + arco * R * .16 - chega * R * .06;
     const wx = cx + sx / u, wv = 4.75 - t - sy / u, g = cresce * cresce, q = suave(cresce), esc = 1 + g * (Math.hypot(W, H) / 2 / (R * .70) - 1) * 1.12;
-    pele.style.transform = 'translate3d(' + (-cx * u).toFixed(1) + 'px,' + (-t * u).toFixed(1) + 'px,0)';
+    pele.style.transform = 'translate3d(' + (-cx * u).toFixed(1) + 'px,' + (-t * u + duna).toFixed(1) + 'px,0)';
     sx = mix(sx, W / 2, q); sy = mix(sy, H * .46, q);
-    lente.style.transform = 'translate3d(' + (sx - R).toFixed(1) + 'px,' + (sy - R).toFixed(1) + 'px,0) scale(' + esc.toFixed(3) + ')';
+    lente.style.transform = 'translate3d(' + (sx - R).toFixed(1) + 'px,' + (sy - R + sobe).toFixed(1) + 'px,0) scale(' + esc.toFixed(3) + ')';
     noVidro(wx, wv, [suave(tr(p, .02, .26)), suave(tr(p, .38, .54)), suave(tr(p, .66, .80))], suave(tr(cresce, .45, .92)));
-    const s0 = tr(p, .035, .105); mostra($('f0'), 1 - s0, -s0 * 46); mostra($('abre'), 1 - s0, 0); veu.style.opacity = (1 - s0 * .72).toFixed(3); mostra($('nota'), 1 - tr(p, .78, .82));
-    [[.115, .165, .27, .31], [.36, .41, .54, .58], [.63, .68, .795, .835]].forEach((j, i) => { const e = sai(tr(p, j[0], j[1])), o = tr(p, j[2], j[3]); mostra($('f' + (i + 1)), e * (1 - o), (1 - e) * 34 - o * 34); });
+    mostra($('nota'), tr(s, .93, 1) * (1 - tr(p, .78, .82)));
+    [[.045, .11, .27, .31], [.36, .41, .54, .58], [.63, .68, .795, .835]].forEach((j, i) => { const e = sai(tr(p, j[0], j[1])), o = tr(p, j[2], j[3]); mostra($('f' + (i + 1)), e * (1 - o), (1 - e) * 34 - o * 34); });
     // o anel de luz volta e assenta na marca
     const v = tr(p, .905, .925); mostra(fim, v); lente.style.visibility = v >= 1 ? 'hidden' : 'visible';
     if (v > 0) {
@@ -79,13 +109,14 @@
       const nome = sai(tr(p, .955, .99)); fim.querySelectorAll('p').forEach((el) => { el.style.opacity = nome.toFixed(3); el.style.transform = 'translate3d(0,' + ((1 - nome) * 24).toFixed(1) + 'px,0)'; });
     }
   }
-  const alvo = () => lim((TOPO - cena.getBoundingClientRect().top) / Math.max(1, alturaCena));
-  function passo() {
-    const a = alvo(); visto += (a - visto) * .2; if (Math.abs(a - visto) < .0006) visto = a;
+  const alvo = () => lim(-cena.getBoundingClientRect().top / Math.max(1, alturaCena));
+  let antes = 0;
+  function passo(agora) {
+    const a = alvo(), dt = Math.min(.05, Math.max(.001, (agora - antes) / 1000)); antes = agora; visto += (a - visto) * (1 - Math.exp(-dt * 7.5)); if (Math.abs(a - visto) < .0003) visto = a;
     if (visto !== ultimo) { pinta(visto); ultimo = visto; }
     if (visto !== a) requestAnimationFrame(passo); else rodando = false;
   }
-  function acorda() { if (!rodando) { rodando = true; requestAnimationFrame(passo); } }
+  function acorda() { if (!rodando) { rodando = true; antes = performance.now(); requestAnimationFrame(passo); } }
   fim.querySelectorAll('.r').forEach((r) => { r.setAttribute('pathLength', '1'); });
   mede(); visto = alvo(); pinta(visto); addEventListener('scroll', acorda, { passive: true }); addEventListener('resize', () => { mede(); acorda(); });
   if (document.fonts) document.fonts.ready.then(() => { mede(); acorda(); });

@@ -72,27 +72,31 @@
   const prontos = [];
   function perfil(i) { return prontos[i] || (prontos[i] = achata(Rosto.monta(PERFIS[i]))); }
 
-  const NOITE = { corpo: ['rgba(214,104,48,.34)', 'rgba(110,62,42,.2)', 'rgba(26,38,54,.3)', 'rgba(11,17,24,0)'], rosto: [248, 176, 126, 118, 140, 168], forca: .78, cabelo: ['rgba(246,196,158,', 'rgba(150,168,196,', 'rgba(120,140,172,'], todo: ['#FFF4E4', '#EADDCB', 'rgba(150,162,184,.6)'], traco: 'rgba(255,230,206,' };
-  const PAPEL = { corpo: ['rgba(255,252,246,1)', 'rgba(250,243,232,1)', 'rgba(240,230,214,1)', 'rgba(232,220,202,1)'], rosto: [40, 52, 66, 90, 100, 112], forca: .5, cabelo: ['rgba(40,50,64,', 'rgba(60,72,88,', 'rgba(80,92,108,'], todo: ['#141C26', '#1C2632', 'rgba(40,52,66,.75)'], traco: 'rgba(24,32,44,' };
+  // cores em números, para a noite virar papel sem salto
+  const NOITE = { corpo: [[214, 104, 48, .34], [110, 62, 42, .2], [26, 38, 54, .3], [11, 17, 24, 0]], rosto: [[248, 176, 126], [118, 140, 168]], forca: .78, cabelo: [[246, 196, 158], [150, 168, 196], [120, 140, 172]], todo: [[255, 244, 228, 1], [234, 221, 203, 1], [150, 162, 184, .6]], traco: [255, 230, 206] };
+  const PAPEL = { corpo: [[255, 252, 246, 1], [250, 243, 232, 1], [240, 230, 214, 1], [232, 220, 202, 1]], rosto: [[40, 52, 66], [90, 100, 112]], forca: .5, cabelo: [[40, 50, 64], [60, 72, 88], [80, 92, 108]], todo: [[20, 28, 38, 1], [28, 38, 50, 1], [40, 52, 66, .75]], traco: [24, 32, 44] };
+  const entre = function (a, b, t) { return Array.isArray(a) ? a.map(function (v, i) { return entre(v, b[i], t); }) : a + (b - a) * t; };
+  function paleta(t) { if (t <= 0) return NOITE; if (t >= 1) return PAPEL; const o = {}; Object.keys(NOITE).forEach(function (k) { o[k] = entre(NOITE[k], PAPEL[k], t); }); return o; }
+  const rgba = function (c, a) { return 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + (a * (c[3] == null ? 1 : c[3])).toFixed(3) + ')'; };
   const TRACO = [[.92, 2], [.36, 1], [.42, 1.6], [.66, 1.4], [.62, 1.4], [.2, 1.2]];
 
   /* cam = {x, y, s}: onde fica a ponta do nariz e o tamanho. realce = [de, ate, força] em pontos do contorno */
-  function desenha(c, xy, mapa, h, cam, cor, nasce, realces) {
+  function desenha(c, xy, mapa, h, cam, cor, nasce, realces, contorno) {
     const s = cam.s, ox = cam.x - 1.2 * s, oy = cam.y - 65 * s, lin = Math.max(1, s / 3.4);
     const traca = function (g, de, ate) { let i = (g.de + (de || 0)) * 2; const f = (g.de + (ate == null ? g.n : ate)) * 2; c.beginPath(); c.moveTo(ox + xy[i] * s, oy + xy[i + 1] * s); const salto = passo * 2 * (g.tipo === 'todo' || g.tipo === 'traco' || g.tipo === 'orelha' ? 1 / passo : 1); for (i += salto; i < f; i += salto) c.lineTo(ox + xy[i] * s, oy + xy[i + 1] * s); c.lineTo(ox + xy[f - 2] * s, oy + xy[f - 1] * s); };
-    const grad = function (cs, em) { const g = c.createLinearGradient(ox, oy, ox + 108 * s, oy + 10 * s); cs.forEach(function (k, i) { g.addColorStop(em[i], k); }); return g; };
+    const grad = function (cs, em) { const g = c.createLinearGradient(ox, oy, ox + 108 * s, oy + 10 * s); cs.forEach(function (k, i) { g.addColorStop(em[i], typeof k === 'string' ? k : rgba(k, 1)); }); return g; };
     const todo = mapa[mapa.length - 1];
     c.lineJoin = c.lineCap = 'round';
     c.save();
     traca(todo); c.clip();
     c.globalAlpha = nasce; c.fillStyle = grad(cor.corpo, [0, .24, .6, 1]); c.fill(); c.globalAlpha = 1;
-    const cab = grad([cor.cabelo[0] + .62 * h * nasce + ')', cor.cabelo[1] + .36 * h * nasce + ')', cor.cabelo[2] + .12 * h * nasce + ')'], [0, .42, 1]);
+    const cab = grad([rgba(cor.cabelo[0], .62 * h * nasce), rgba(cor.cabelo[1], .36 * h * nasce), rgba(cor.cabelo[2], .12 * h * nasce)], [0, .42, 1]);
     for (let k = 0; k < mapa.length - 1; k++) {
       const g = mapa[k], t = g.t;
-      if (g.tipo === 'rosto') { const r = cor.rosto; c.strokeStyle = 'rgba(' + (mix(r[0], r[3], t) | 0) + ',' + (mix(r[1], r[4], t) | 0) + ',' + (mix(r[2], r[5], t) | 0) + ',' + ((cor.forca * Math.pow(1 - t, 1.45) + .05) * nasce).toFixed(3) + ')'; c.lineWidth = lin * .8; }
+      if (g.tipo === 'rosto') { c.strokeStyle = rgba(entre(cor.rosto[0], cor.rosto[1], t), (cor.forca * Math.pow(1 - t, 1.45) + .05) * nasce); c.lineWidth = lin * .8; }
       else if (g.tipo === 'cabelo') { c.strokeStyle = cab; c.lineWidth = lin * .8; }
-      else if (g.tipo === 'orelha') { c.strokeStyle = cor.traco + .5 * nasce + ')'; c.lineWidth = lin; }
-      else { c.strokeStyle = cor.traco + TRACO[g.t][0] * nasce + ')'; c.lineWidth = lin * TRACO[g.t][1] * .8; }
+      else if (g.tipo === 'orelha') { c.strokeStyle = rgba(cor.traco, .5 * nasce); c.lineWidth = lin; }
+      else { c.strokeStyle = rgba(cor.traco, TRACO[g.t][0] * nasce); c.lineWidth = lin * TRACO[g.t][1] * .8; }
       traca(g); c.stroke();
     }
     // região escolhida: as mesmas linhas do relevo, em brasa, dentro de uma mancha macia
@@ -107,7 +111,7 @@
     });
     c.restore();
     c.strokeStyle = grad(cor.todo, [0, .5, 1]); c.lineWidth = lin * 2.1;
-    traca(todo, 0, Math.max(2, Math.round(todo.n * solta(nasce)))); c.stroke();
+    c.globalAlpha = contorno == null ? 1 : contorno; traca(todo); c.stroke(); c.globalAlpha = 1;
     realces.forEach(function (r) {
       if (r.a < .01) return;
       [[9, .16], [5, .3], [2.8, 1]].forEach(function (k) { c.strokeStyle = 'rgba(' + (k[1] === 1 ? '255,128,58' : '240,104,40') + ',' + (k[1] * r.a).toFixed(3) + ')'; c.lineWidth = lin * k[0]; traca(todo, r.de, r.ate); c.stroke(); });
@@ -120,54 +124,93 @@
     const c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, w, h); return c;
   }
 
-  /* ===== 2. Cena: a linha muda de rosto e para diante do Dr. André ===== */
-  const PARADAS = [0, .17, .33, .49, .65, .82];
+  /* ===== 2. Cena: a luz corre no perfil do Dr. André, descola da foto, gira e vira outro rosto ===== */
+  // O contorno dele, medido na foto (décimos de pixel, diferença para o ponto anterior), na mesma ordem dos perfis
+  const DELE = [7720,8000,-27,-64,-37,-86,-44,-104,-48,-113,-50,-116,-49,-114,-45,-103,-46,-94,-49,-92,-50,-90,-49,-90,-44,-91,-36,-95,-26,-98,-14,-110,-3,-122,4,-128,9,-125,10,-114,9,-96,5,-70,36,-23,41,-11,41,-15,38,-20,40,-15,42,-11,41,-13,47,-17,46,-17,47,-19,46,-19,45,-20,46,-20,47,-18,42,-16,43,-15,41,-19,40,-22,39,-22,36,-28,29,-35,27,-48,19,-52,10,-54,4,-55,-2,-55,-2,-55,11,-54,6,-13,7,-12,8,-12,8,-11,8,-11,8,-12,9,-12,8,-10,9,-11,8,-11,8,-11,7,-11,5,-13,2,-14,0,-14,0,-15,-1,-14,-2,-14,-1,-15,-2,-14,2,-14,5,-14,9,-11,10,-10,11,-10,9,-10,8,-12,6,-13,5,-11,5,-10,5,-11,4,-11,3,-11,1,-12,-1,-12,-3,-13,-4,-13,-4,-14,-3,-13,-2,-14,-1,-13,0,-14,-1,-18,-1,-18,-3,-18,-2,-17,-1,-18,0,-18,3,-17,23,-14,26,7,27,7,28,-2,28,-4,28,-5,27,-7,27,-12,25,-16,22,-20,17,-24,11,-28,6,-29,0,-30,-1,-30,-6,-29,-9,-28,-11,-28,-12,-27,-12,-27,-11,-28,-11,-27,-12,-26,-13,-25,-13,-26,-13,-26,-14,-25,-14,-25,-17,-28,-17,-28,-17,-29,-17,-28,-17,-28,-18,-28,-14,-30,-8,-24,-6,-25,-4,-26,7,-23,4,-24,0,-26,1,-26,4,-27,8,-26,9,-25,11,-25,13,-24,6,-25,17,-20,21,-38,10,-42,-3,-43,-1,-44,-2,-43,-5,-43,-9,-42,-22,-64,-26,-62,-25,-63,-18,-65,-16,-65,-15,-66,-14,-66,25,-31,36,-43,43,-51,45,-56,39,-58,30,-58,14,-55,-1,-53,-10,-54,-19,-54,-26,-55,-33,-55,-38,-54,-43,-55,-49,-55,-57,-57,-64,-57,-68,-56,-72,-54,-74,-52,-76,-49,-77,-45,-80,-43,-82,-41,-86,-39,-89,-36,-91,-34,-95,-32,-100,-31,-105,-32,-109,-30,-110,-26,-111,-21,-109,-14,-106,-6,-104,2,-105,6,-103,13,-103,20,-99,27,-95,36,-91,46,-88,57,-86,69,-83,78,-79,85,-72,89,-66,91,-56,91,-46,92,-37,95,-30,98,-24,101,-20,103,-17,105,-16,106,-14,110,-11,114,-8,117,-5,118,-2,117,-1,114,1,110,3,107,6,105,8,103,10,101,11,98,11,95,11,91,12,89,12,88,14,85,14,81,14,76,12,69,12,62,12,49,15,37,14,29,13,26,9,28,2,35,-5,46,-14,60,-20,70,-26,77,-30,80,-34,77,-37,73,-39,63,-39,53,-40,47,-42,42,-47,39,-52,38,-60,39,-70,42,-79,44,-85,44,-93,45,-100,45,-107,46,-115,47,-121,49,-141,54,-164,61,-176,64,-174,62,-161,56,-136,48,-98,35];
+  const FOTO = { alt: 1030, nx: 853.3, ny: 430, k: 3.9 }; // altura da foto, ponta do nariz e pixels por unidade do desenho
+  const N = DELE.length / 2, ELE = new Float32Array(N * 2);
+  (function () { let x = 0, y = 0; for (let i = 0; i < N; i++) { x += DELE[i * 2]; y += DELE[i * 2 + 1]; ELE[i * 2] = 1.8 + (FOTO.nx - x / 10) / FOTO.k; ELE[i * 2 + 1] = 66 + (y / 10 - FOTO.ny) / FOTO.k; } })();
+  const R0 = 22, R1 = 162, EIXO = 50; // do pescoço à raiz do cabelo: é o trecho que acende sobre a foto
+  const PARADAS = [.27, .425, .56, .69, .775, .855]; // onde cada rosto está inteiro
+  const janelas = [[-1, -.5, .035, .095], [.275, .325, .385, .425], [.425, .47, .525, .565], [.565, .61, .66, .695], [.7, .75, .815, .855]];
   function cena() {
-    const cx = $('topo-cena'), pin = $('palco'), cv = $('linha');
+    const cx = $('topo-cena'), pin = $('palco'), cv = $('linha'), foto = $('foto'), sec = $('cirurgias'), mapa = $('mapa'), lado = $('lado');
     if (!cx || !pin || !cv) return null;
-    const falas = [$('f0'), $('f1'), $('f2'), $('f3'), $('f4')], foto = $('foto'), marca = $('marca');
-    const janelas = [[-1, -.5, .045, .1], [.135, .18, .26, .3], [.3, .345, .42, .46], [.46, .505, .58, .62], [.62, .665, .73, .77]];
-    let W = 0, H = 0, largo = true, mostrado = 0, nasce = 0, t0 = 0, ultimo = -1, xy = null, ini, fim;
+    const falas = [$('f0'), $('f1'), $('f2'), $('f3'), $('f4')], ECOS = pequeno ? 18 : 30;
+    let W = 0, H = 0, largo = true, p = 0, t0 = 0, luz = 0, chegou = 0, sujo = true, antes = 0, ini, fim, dele, fimLuz, pronto = false; const xy = new Float32Array(perfil(0).xy.length), L = new Float32Array(N * 2), todo0 = perfil(0).mapa[perfil(0).mapa.length - 1].de * 2;
     function medir() {
-      W = pin.clientWidth; H = pin.clientHeight; largo = W >= 820; ultimo = -1;
-      if (largo) {
-        const alt = Math.min(H, W * .66), s = Math.min(H * .0047, W * .0031); // a foto ocupa a esquerda; o perfil para na altura do olhar
-        ini = { x: W * .575, y: H * .5, s: s };
-        foto.style.height = alt + 'px'; foto.style.width = alt * 1080 / 1030 + 'px'; foto.style.left = '0px'; foto.style.top = (H - alt) + 'px';
-        fim = { x: Math.max(alt * 1.0485 * .787 + W * .075, W * .56), y: H - alt + alt * .417, s: Math.min(s, alt * .0047) };
-      } else {
-        const w = Math.min(W * 1.16, (H - 330) * 1.05), topo = 92;
-        ini = { x: W * .16, y: topo + (H - 390) * .56, s: Math.min(W * .0084, (H - 330) * .0072) };
-        foto.style.width = w + 'px'; foto.style.height = w * 1030 / 1080 + 'px'; foto.style.left = (W * .475 - w * .787) + 'px'; foto.style.top = topo + 'px';
-        fim = { x: W * .56, y: topo + w * .9537 * .417, s: w * .0053 };
-      }
+      W = pin.clientWidth; H = pin.clientHeight; largo = W >= 820 && W > H; sujo = true;
+      if (largo) ini = { x: W * .575, y: H * .5, s: Math.min(H * .0047, W * .0031) };
+      else ini = { x: W * .16, y: 92 + (H - 390) * .56, s: Math.min(W * .0074, (H - 330) * .0072) };
+      const e = foto.offsetHeight / FOTO.alt; dele = { x: foto.offsetLeft + FOTO.nx * e, y: foto.offsetTop + FOTO.ny * e, s: FOTO.k * e };
+      // onde o mesmo desenho está na seção seguinte
+      const a = sec.getBoundingClientRect(), r = mapa.getBoundingClientRect(), k = encaixe(r.width, r.height); fim = { x: r.left - a.left + k.x, y: r.top - a.top + k.y, s: k.s };
+      fimLuz = [r.top - a.top + r.height * .8, r.top - a.top + r.height * .99];
     }
-    function mostra(el, a, y) { if (!el) return; el.style.opacity = a.toFixed(3); el.style.visibility = a < .01 ? 'hidden' : 'visible'; el.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)'; }
-    function pinta(p) {
-      let i = 0; while (i < 4 && p > PARADAS[i + 1] - .035) i++;
-      const t = suave(trecho(p, PARADAS[i] + .035, PARADAS[i + 1] - .035)), A = perfil(i), B = t > 0 ? perfil(i + 1) : A;
-      if (!xy) xy = new Float32Array(A.xy.length);
-      for (let k = 0; k < xy.length; k++) xy[k] = A.xy[k] + (B.xy[k] - A.xy[k]) * t;
-      const m = suave(trecho(p, .72, .88)), cam = { x: mix(ini.x, fim.x, m), y: mix(ini.y, fim.y, m), s: mix(ini.s, fim.s, m) };
-      const forca = janelas.map(function (j) { return solta(trecho(p, j[0], j[1])) * (1 - trecho(p, j[2], j[3])); });
-      desenha(tela(cv, W, H), xy, A.mapa, mix(A.h, B.h, t), cam, NOITE, nasce, [{ de: 96, ate: 142, a: forca[1] }, { de: 26, ate: 50, a: forca[2] }, { de: 138, ate: 163, a: forca[3] * .9 }]);
-      falas.forEach(function (f, k) { mostra(f, forca[k], (k && p < (janelas[k][1] + janelas[k][2]) / 2 ? (1 - forca[k]) * 34 : -(1 - forca[k]) * 34)); });
-      const f = suave(trecho(p, .74, .9)), z = solta(trecho(p, .84, .95));
-      foto.style.opacity = f.toFixed(3); mostra(marca, z, (1 - z) * 30);
+    // da noite ao papel passando pela brasa, como um nascer do sol
+    const NO = [11, 17, 24], BR = [172, 92, 52], PA = [244, 236, 223], manha = function (t) { return rgba(t < .5 ? entre(NO, BR, t * 2) : entre(BR, PA, t * 2 - 1), 1); };
+    function mostra(el, a, y) { el.style.opacity = a.toFixed(3); el.style.visibility = a < .01 ? 'hidden' : 'visible'; el.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)'; }
+
+    /* a linha solta no ar: e = 0 encostada na foto, e = 1 no lugar do primeiro desenho. Ela gira como uma cabeça que se vira */
+    function solta3d(e) {
+      const m = suave(trecho(e, .12, .9)), c = -Math.cos(Math.PI * e), z = Math.sin(Math.PI * e), q = perfil(0).xy, s = mix(dele.s, ini.s, e);
+      const X = mix(dele.x - (EIXO - 1.8) * dele.s, ini.x + (EIXO - 1.2) * ini.s, e), Y = mix(dele.y, ini.y + ini.s, e) - z * H * .018;
+      for (let i = 0; i < N * 2; i += 2) { const x = ELE[i] + (q[todo0 + i] - ELE[i]) * m, y = ELE[i + 1] + (q[todo0 + i + 1] - ELE[i + 1]) * m, f = 1 / (1 + (x - EIXO) * z / 230); L[i] = X + (x - EIXO) * c * s * f; L[i + 1] = Y + (y - 66) * s * f; }
+    }
+    function fio(c, de, ate) { c.beginPath(); c.moveTo(L[de * 2], L[de * 2 + 1]); for (let i = de + 1; i < ate; i++) c.lineTo(L[i * 2], L[i * 2 + 1]); }
+    function luzes(c, e, a) {
+      c.lineJoin = c.lineCap = 'round';
+      // rastro: gravura que a linha deixa no ar por onde passa
+      if (e > 0 && e < 1) for (let k = 1; k <= ECOS; k++) { const f = k / (ECOS + 1), d = e - f; if (d <= 0) break; const o = Math.min(1, d / .05) * Math.exp(-d * 3.6) * (1 - suave(trecho(e, .62, 1))) * .4 * (f < .5 ? 1 : suave(trecho(f, .5, .66))); if (o < .004) continue; solta3d(f); fio(c, f < .5 ? R0 : 0, f < .5 ? R1 + 1 : N); c.strokeStyle = 'rgba(' + (mix(255, 170, f) | 0) + ',' + (mix(168, 184, f) | 0) + ',' + (mix(112, 206, f) | 0) + ',' + (o * a).toFixed(3) + ')'; c.lineWidth = 1; c.stroke(); }
+      solta3d(e);
+      const y0 = L[R1 * 2 + 1], y1 = L[R0 * 2 + 1], v = suave(luz), corta = mix(y0, y1 + 40, v), forte = mix(.62, 1, trecho(p, .005, .06)) * a;
+      const cor = function (r, g, b, o) { const G = c.createLinearGradient(0, y0 - 2, 0, y1 + 2), h = y1 - y0 + 4, P = function (y, k) { G.addColorStop(lim((y - y0 + 2) / h), 'rgba(' + r + ',' + g + ',' + b + ',' + (k * o * forte).toFixed(3) + ')'); }; const pe = suave(trecho(e, .5, .8));
+        P(y0 - 2, pe); P(mix(y0, y1, .1), Math.max(pe, v)); const ct = Math.min(corta, y1); P(Math.max(y0 + h * .11, ct - 46), Math.max(pe, luz > 0 ? 1 : 0)); P(Math.max(y0 + h * .12, ct), Math.max(pe, luz < 1 ? 0 : .12)); P(y1 + 2, pe); return G; };
+      c.save(); c.globalCompositeOperation = 'lighter';
+      [[16, .05], [7, .11], [mix(1.5, Math.max(1, ini.s / 3.4) * 2.1, e), .95]].forEach(function (k, i) { fio(c, R0, R1 + 1); c.lineWidth = k[0]; c.strokeStyle = i < 2 ? cor(240, 122, 53, k[1]) : cor(255, 236, 214, k[1]); c.stroke(); });
+      const costas = suave(trecho(e, .5, .8)); // a nuca só se desenha depois da virada, longe do rosto dele
+      if (costas > .01) [[0, R0 + 1], [R1, N]].forEach(function (r) { fio(c, r[0], r[1]); c.lineWidth = mix(1.2, Math.max(1, ini.s / 3.4) * 2.1, e); c.strokeStyle = 'rgba(214,216,220,' + (.7 * costas * a).toFixed(3) + ')'; c.stroke(); });
+      c.restore();
+    }
+
+    function pinta() {
+      const giro = suave(trecho(p, largo ? .03 : .045, .265)), rel = suave(trecho(p, .25, .33)), dia = p > .86 ? 1 : 0, tinta = suave(trecho(p, .893, .922)), vai = suave(trecho(p, .845, .97)), c = tela(cv, W, H);
+      if (rel < 1) luzes(c, giro, 1 - rel);
+      if (rel > 0) {
+        let i = 0; while (i < 5 && p > PARADAS[i + 1] - .012) i++;
+        let A = perfil(i), B = A, t = 0; if (i < 5) { t = suave(trecho(p, PARADAS[i] + (i === 0 ? .1 : .055), PARADAS[i + 1] - .012)); if (t > 0) B = perfil(i + 1); } else { t = suave(trecho(p, .855, .965)); B = perfil(0); }
+        for (let k = 0; k < xy.length; k++) xy[k] = A.xy[k] + (B.xy[k] - A.xy[k]) * t;
+        const f = janelas.map(function (j) { return suave(trecho(p, j[0], j[1])) * (1 - suave(trecho(p, j[2], j[3]))); }), z = ZONAS[escolhida], acende = suave(trecho(p, .92, .99));
+        // o terceiro rosto tem cabelo alto: a câmera recua um pouco para ele não entrar no menu
+        const alto = suave(trecho(p, .47, .56)) * (1 - suave(trecho(p, .69, .775))), falta = Math.max(0, 80 - (ini.y - 98 * ini.s)) * alto;
+        desenha(c, xy, A.mapa, mix(A.h, B.h, t), { x: mix(ini.x, fim.x, vai), y: mix(ini.y, fim.y, vai) + falta * .45, s: mix(ini.s, fim.s, vai) - falta * .55 / 98 }, paleta(tinta), rel, [{ de: 96, ate: 142, a: f[1] }, { de: 26, ate: 50, a: f[2] }, { de: 138, ate: 163, a: f[3] * .9 }, { de: z.de, ate: z.ate, a: acende, c: z.c, zona: z.zona }], rel);
+        // o pescoço some na sombra; o ponto onde some vai até o da próxima seção
+        const f1 = Math.min(H * (largo ? .95 : .82), ini.y + 86 * ini.s), y0 = mix(f1 - H * .24, fimLuz[0], vai), y1 = mix(f1, fimLuz[1], vai), G = c.createLinearGradient(0, y0, 0, y1); G.addColorStop(0, 'rgba(0,0,0,0)'); G.addColorStop(1, '#000'); c.globalCompositeOperation = 'destination-out'; c.fillStyle = G; c.fillRect(0, y0, W, H - y0 + 2); c.globalCompositeOperation = 'source-over';
+      }
+      falas.forEach(function (el, k) { const j = janelas[k], a = suave(trecho(p, j[0], j[1])) * (1 - suave(trecho(p, j[2], j[3]))); mostra(el, a, (k && p < (j[1] + j[2]) / 2 ? 1 : -1) * (1 - a) * 28); });
+      const some = suave(largo ? trecho(p, .085, .235) : trecho(p, .06, .165)); foto.style.opacity = (1 - some).toFixed(3); foto.style.visibility = some >= 1 ? 'hidden' : 'visible'; foto.style.transform = 'translate3d(' + (-W * .035 * giro).toFixed(1) + 'px,0,0)';
+      // amanhece por trás do rosto
+      const dentro = manha(suave(trecho(p, .86, .93))), fora = manha(suave(trecho(p, .885, .96)));
+      pin.style.background = dia > 0 ? 'radial-gradient(75% 90% at ' + (mix(ini.x + 45 * ini.s, fim.x + 45 * fim.s, vai) / W * 100).toFixed(1) + '% 46%,' + dentro + ',' + fora + ')' : ''; sec.style.background = dia > 0 ? fora : '';
+      const l = suave(trecho(p, .925, .995)); lado.style.opacity = l.toFixed(3); lado.inert = l < .5; amanheceu = p > .885;
+      const fica = p > .9995; if (fica !== pronto) { pronto = fica; mapa.style.visibility = fica ? 'visible' : ''; pin.style.visibility = fica ? 'hidden' : '';  }
     }
     const alvo = function () { return lim(-cx.getBoundingClientRect().top / Math.max(1, cx.offsetHeight - H)); };
-    medir(); mostrado = alvo(); if (mostrado > .02) nasce = 1;
+    p = alvo(); if (p > .02) luz = 1;
+    const denovo = function () { medir(); acorda(); }; foto.addEventListener('load', denovo);
+    if (window.ResizeObserver) new ResizeObserver(denovo).observe(sec);
     return {
       medir: medir,
       passo: function (agora) {
-        const r = cx.getBoundingClientRect(); if (r.bottom < -40) return false;
-        const a = alvo(); mostrado += (a - mostrado) * .19; if (Math.abs(a - mostrado) < .0005) mostrado = a;
-        if (nasce < 1) { if (!t0) t0 = agora; nasce = lim((agora - t0) / 1500); }
-        const chave = mostrado + nasce * 10; if (chave !== ultimo) { ultimo = chave; pinta(mostrado); }
-        return mostrado !== a || nasce < 1;
+        const dt = Math.min(.05, (agora - antes) / 1000 || .016); antes = agora;
+        const a = alvo(); if (a === p && luz >= 1 && !sujo) return false;
+        p += (a - p) * (1 - Math.exp(-dt * 7)); if (Math.abs(a - p) < .0003) p = a;
+        if (luz < 1) { if (!t0) t0 = agora + 350; luz = lim((agora - t0) / 2400); }
+        sujo = false; pinta(); return p !== a || luz < 1;
       }
     };
   }
+  let amanheceu = false, escolhida = 'rosto';
 
   /* ===== 3. Toque na região: rosto, papada ou pescoço acendem no desenho ===== */
   const ZONAS = {
@@ -175,12 +218,13 @@
     papada: { de: 14, ate: 38, c: [31, 108, 22], zona: [[2, 94], [34, 94], [56, 80], [72, 100], [64, 134], [2, 126]] },
     pescoco: { de: 1, ate: 20, c: [50, 136, 36], zona: [[-10, 170], [30, 106], [58, 98], [84, 104], [90, 170]] }
   };
+  const encaixe = function (w, h) { const s = Math.min(w / 134, h / 155); return { x: (w - 128 * s) / 2 + 2 * s, y: h - 85 * s, s: s }; };
   function regioes() {
     const cv = $('mapa'), caixa = $('regioes'); if (!cv || !caixa) return null;
     const itens = Array.from(caixa.querySelectorAll('.reg')), nomes = Object.keys(ZONAS), forca = { rosto: 1, papada: 0, pescoco: 0 };
     let atual = 'rosto', sujo = true;
     function escolhe(n, mover) {
-      atual = n; sujo = true;
+      atual = escolhida = n; sujo = true;
       itens.forEach(function (it) { const b = it.querySelector('button'), on = it.dataset.reg === n; b.setAttribute('aria-expanded', on); it.classList.toggle('is-on', on); it.querySelector('.reg__txt').hidden = !on; if (on && mover) b.focus(); });
       acorda();
     }
@@ -196,7 +240,7 @@
         let anda = false;
         nomes.forEach(function (n) { const a = n === atual ? 1 : 0; if (forca[n] !== a) { forca[n] = calmo || Math.abs(a - forca[n]) < .01 ? a : forca[n] + (a - forca[n]) * .16; anda = anda || forca[n] !== a; sujo = true; } });
         const r = cv.getBoundingClientRect(); if (!calmo && (r.top > window.innerHeight + 200 || r.bottom < -200)) return false;
-        if (sujo) { sujo = false; const P = perfil(0), s = Math.min(r.width / 134, r.height / 155); desenha(tela(cv, r.width, r.height), P.xy, P.mapa, 1, { x: (r.width - 128 * s) / 2 + 2 * s, y: r.height - 85 * s, s: s }, PAPEL, 1, nomes.map(function (n) { const z = ZONAS[n]; return { de: z.de, ate: z.ate, a: forca[n], c: z.c, zona: z.zona }; })); }
+        if (sujo) { sujo = false; const P = perfil(0); desenha(tela(cv, r.width, r.height), P.xy, P.mapa, 1, encaixe(r.width, r.height), PAPEL, 1, nomes.map(function (n) { const z = ZONAS[n]; return { de: z.de, ate: z.ate, a: forca[n], c: z.c, zona: z.zona }; })); }
         return anda;
       }
     };
@@ -209,7 +253,7 @@
   }
 
   /* A barra ganha fundo só quando a cena termina */
-  function barra() { const b = $('barra'), cx = $('topo-cena'); return { medir: function () {}, passo: function () { b.classList.toggle('is-solida', calmo ? window.scrollY > 40 : cx.getBoundingClientRect().bottom < window.innerHeight - 24); return false; } }; }
+  function barra() { const b = $('barra'); return { medir: function () {}, passo: function () { b.classList.toggle('is-solida', calmo ? window.scrollY > 40 : amanheceu); return false; } }; }
 
   /* ===== 5. Um único laço, que dorme quando nada precisa mudar ===== */
   const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -240,7 +284,7 @@
 
   document.documentElement.classList.toggle('motion', !calmo);
   partes = [calmo ? null : cena(), regioes(), caminho(), barra()].filter(Boolean);
-  mensagem(); menu(); acorda();
+  partes.forEach(function (p) { p.medir(); }); mensagem(); menu(); acorda();
   window.addEventListener('scroll', acorda, { passive: true });
   window.addEventListener('resize', function () { partes.forEach(function (p) { p.medir(); }); acorda(); });
   // Os outros cinco rostos são calculados aos poucos, sem travar a abertura

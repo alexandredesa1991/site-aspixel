@@ -11,13 +11,14 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://aspixel.com.br/previas/dr-delter-coelho/" />
   <meta property="og:title" content="Dr. Delter Coelho Goldner · Psiquiatra em quatro cidades" />
-  <meta property="og:description" content="Prévia do site: um novelo se desembaraça e vira o caminho entre as quatro cidades de atendimento." />
+  <meta property="og:description" content="Prévia do site: escolha a sua cidade e fale com a clínica em que o Dr. Delter atende." />
   <meta property="og:image" content="https://aspixel.com.br/previas/dr-delter-coelho/assets/cartao-link.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23243543'/%3E%3Cg fill='none' stroke='%23E0A92F' stroke-width='4.5' stroke-linecap='round'%3E%3Ccircle cx='32' cy='28' r='15'/%3E%3Cpath d='M18 24c9-6 20-5 28 3M20 36c5-12 14-19 22-19M33 43c10 0 4 11 18 11'/%3E%3C/g%3E%3C/svg%3E" />
   <script>document.documentElement.classList.add('js'); if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('viva');</script>
+  <link rel="preload" as="image" type="image/webp" href="./assets/delter.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,340..600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -49,13 +50,18 @@
   </header>
 
   <main id="conteudo">
-    <!-- CENA: o novelo rola, se desembaraça e deixa o fio como caminho entre as quatro cidades. Parada, mostra o novelo e a lista. -->
+    <!-- CENA: abre com o Dr. Delter e o fio passando por trás dele. Na rolagem a câmera segue o fio até o novelo, que vira o caminho entre as quatro cidades. -->
     <section class="cena" id="cena" aria-label="Apresentação">
       <div class="palco" id="palco">
+        <div class="luz" id="luz" aria-hidden="true"></div>
+        <div class="clarao" id="clarao" aria-hidden="true"></div>
         <svg class="mapa" id="mapa" aria-hidden="true"><path id="mar" /><path id="rio1" /><path id="rio2" /></svg>
+        <img class="fio-parado" src="./assets/fio-abre.webp" alt="" width="2400" height="80" loading="lazy" />
         <canvas class="fio" id="fio" aria-hidden="true"></canvas>
+        <img class="retrato" id="retrato" src="./assets/delter.webp" alt="Dr. Delter Coelho Goldner, de camisa clara, sorrindo" width="580" height="1056" fetchpriority="high" />
         <div class="abre" id="abre">
           <h1>Psiquiatra em quatro cidades do norte capixaba.</h1>
+          <p class="abre__nome">Dr. Delter Coelho Goldner</p>
           <p>Toque na sua cidade para falar com a clínica.</p>
           <div class="atalhos"><a href="https://wa.me/5527999592980?text=Ol%C3%A1%21%20Quero%20informa%C3%A7%C3%B5es%20para%20marcar%20consulta%20com%20o%20Dr.%20Delter%20Coelho%20em%20Nova%20Ven%C3%A9cia." target="_blank" rel="noopener noreferrer">Nova Venécia</a><a href="https://wa.me/5527995146185?text=Ol%C3%A1%21%20Quero%20informa%C3%A7%C3%B5es%20para%20marcar%20consulta%20com%20o%20Dr.%20Delter%20Coelho%20em%20S%C3%A3o%20Mateus." target="_blank" rel="noopener noreferrer">São Mateus</a><a href="https://wa.me/5527997347502?text=Ol%C3%A1%21%20Quero%20informa%C3%A7%C3%B5es%20para%20marcar%20consulta%20com%20o%20Dr.%20Delter%20Coelho%20em%20Linhares." target="_blank" rel="noopener noreferrer">Linhares</a><a href="https://wa.me/5527996956912?text=Ol%C3%A1%21%20Quero%20informa%C3%A7%C3%B5es%20para%20marcar%20consulta%20com%20o%20Dr.%20Delter%20Coelho%20em%20S%C3%A3o%20Gabriel%20da%20Palha." target="_blank" rel="noopener noreferrer">São Gabriel da Palha</a></div>
         </div>
@@ -85,7 +91,7 @@
     </section>
 
     <section class="medico" id="medico">
-      <img src="./assets/dr-delter.webp" alt="Dr. Delter Coelho Goldner, de camisa clara, sorrindo" width="480" height="1200" />
+      <img src="./assets/delter-blazer.webp" alt="Dr. Delter Coelho Goldner, de blazer escuro e camisa branca" width="705" height="929" loading="lazy" />
       <div class="medico__txt">
         <h2>Delter Coelho Goldner, médico psiquiatra.</h2>
         <p>Atende em quatro clínicas, em Nova Venécia, São Mateus, São Gabriel da Palha e Linhares. Quem consulta em uma cidade encontra o mesmo médico nas outras.</p>

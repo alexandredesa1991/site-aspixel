@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e2f39'/%3E%3Cg fill='none' stroke-linecap='round' stroke-width='5'%3E%3Cpath d='M12 48C24 44 22 20 52 14' stroke='%23a8274b'/%3E%3Cpath d='M20 54C32 48 30 28 56 24' stroke='%23c96b6b'/%3E%3Cpath d='M10 38C18 34 18 14 42 9' stroke='%23f4b65a'/%3E%3C/g%3E%3C/svg%3E" />
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('leve')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Spectral:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -30,7 +30,7 @@
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
 <div class="fita"><span>Prévia para a Dra. Bárbara Campagnaro</span><a href="https://aspixel.com.br/" target="_blank" rel="noopener">AS Pixel ↗</a></div>
 
-<header class="topo" id="cabeca">
+<header class="topo dia" id="cabeca">
   <a class="marca" href="#topo">Dra. Bárbara Campagnaro<small>Medicina da Dor · Aracruz, ES</small></a>
   <nav class="menu" aria-label="Navegação principal"><a href="#consulta">A consulta</a><a href="#tratamento">Tratamento</a><a href="#dor">Sua dor</a><a href="#medica">A médica</a><a href="#onde">Onde fica</a></nav>
   <a class="btn btn--luz" href="https://wa.me/5527999157254?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Dra.%20B%C3%A1rbara%20e%20gostaria%20de%20marcar%20uma%20consulta." target="_blank" rel="noopener">Marcar<span class="largo">&nbsp;consulta</span></a>
@@ -41,18 +41,27 @@
 <main id="conteudo">
 <section class="cena" id="cena" aria-label="Apresentação">
   <div class="palco" id="palco">
-    <picture class="parada" id="parada"><source media="(max-aspect-ratio: 21/20)" srcset="./assets/abre-m.webp" /><img src="./assets/abre-d.webp" alt="Imagem ilustrativa: feixe de fibras de vidro bordô, como um nervo, com pulsos de luz e agulhas de acupuntura ligadas a fios coloridos" width="1600" height="762" fetchpriority="high" /></picture>
+    <div class="capa" id="capa">
+      <span class="claro" id="claro" aria-hidden="true"></span>
+      <canvas class="fio" id="fio" aria-hidden="true"></canvas>
+      <svg class="fio-parado" viewBox="0 0 1600 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="fg" x1="0" x2="1600" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#74142f"/><stop offset=".22" stop-color="#e09a35"/><stop offset=".4" stop-color="#74142f"/><stop offset=".62" stop-color="#74142f"/><stop offset=".8" stop-color="#e09a35"/><stop offset="1" stop-color="#74142f"/></linearGradient></defs><path d="M0 76H262C284 76 292 68 306 68S326 76 336 76C350 76 352 22 366 22S384 102 400 102S418 76 434 76H1182C1204 76 1212 68 1226 68S1246 76 1256 76C1270 76 1272 22 1286 22S1304 102 1320 102S1338 76 1354 76H1600" fill="none" stroke="url(#fg)" stroke-width="2.4"/></svg>
+      <img class="pessoa" id="pessoa" src="./assets/barbara.webp" alt="Dra. Bárbara Campagnaro, de blazer branco, sorrindo" width="700" height="1481" fetchpriority="high" />
+      <span class="nevoa" id="nevoa" aria-hidden="true"></span>
+      <div class="abre" id="abre">
+        <h1>Dor crônica <br />é um alarme <br />que não&nbsp;desliga.</h1>
+        <div class="abre__pe" id="abre-pe"><p><strong>Dra. Bárbara Campagnaro</strong>Médica, CRM-ES 10286.<br />Medicina da Dor em Aracruz e online.</p><a class="btn btn--luz" href="https://wa.me/5527999157254?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Dra.%20B%C3%A1rbara%20e%20gostaria%20de%20marcar%20uma%20consulta." target="_blank" rel="noopener">Marcar no WhatsApp</a></div>
+      </div>
+    </div>
+    <div class="mundo">
+    <picture class="parada" id="parada"><source media="(max-aspect-ratio: 21/20)" srcset="./assets/abre-m.webp" /><img src="./assets/abre-d.webp" alt="Imagem ilustrativa: feixe de fibras de vidro bordô, como um nervo, com pulsos de luz e agulhas de acupuntura ligadas a fios coloridos" width="1600" height="762" /></picture>
     <canvas id="nervo" aria-hidden="true"></canvas>
     <div class="espetos" id="espetos" aria-hidden="true"></div>
-    <div class="abre" id="abre">
-      <h1>Dor crônica é um alarme que não&nbsp;desliga.</h1>
-      <div class="abre__pe" id="abre-pe"><p>Consulta de Medicina da Dor em Aracruz e online. <span class="largo">Começa ouvindo você.</span></p><a class="btn btn--luz" href="https://wa.me/5527999157254?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Dra.%20B%C3%A1rbara%20e%20gostaria%20de%20marcar%20uma%20consulta." target="_blank" rel="noopener">Marcar no WhatsApp</a></div>
+    <p class="selo" id="selo">Imagem ilustrativa</p>
     </div>
     <p class="fala fala--1" id="fala1">O corpo avisa. <span>A dor existe para isso.</span></p>
     <p class="fala fala--2" id="fala2">Às vezes o aviso continua, <span>mesmo depois de&nbsp;meses.</span></p>
     <p class="fala fala--3" id="fala3">A consulta procura saber <span>por que ele ainda&nbsp;toca.</span></p>
     <div class="fecho" id="fecho"><p class="fecho__nome" id="fecho-nome"><span>Dra. Bárbara</span> <span>Campagnaro</span></p><p class="fecho__que">Médica, CRM-ES 10286. Medicina da Dor em Aracruz, ES.</p></div>
-    <p class="selo" id="selo">Imagem ilustrativa</p>
   </div>
 </section>
 
@@ -95,7 +104,7 @@
 </section>
 
 <section class="medica" id="medica">
-  <img src="./assets/retrato.webp" alt="Dra. Bárbara Campagnaro, de branco, sorrindo" width="860" height="1331" loading="lazy" />
+  <img src="./assets/barbara-2.webp" alt="Dra. Bárbara Campagnaro sorrindo, encostada em uma parede branca" width="760" height="800" loading="lazy" />
   <div class="medica__texto">
     <h2>Dezesseis anos de experiência. A&nbsp;dor no centro da conversa.</h2>
     <p class="grande">Dor crônica, fibromialgia, dor de cabeça, bruxismo, dor na coluna.</p>
