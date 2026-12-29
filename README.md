@@ -11,6 +11,7 @@ Após cada push na branch `main`, o workflow `.github/workflows/deploy.yml` publ
 ## Estrutura do projeto
 
 - `index.html` — estrutura da página: abertura em quatro passos, trabalhos, preços com orçamento, caminho do projeto, análise grátis, dúvidas e rodapé
+- `bio/index.html`, `src/bio.css` e `src/bio.js` — página do link da bio do Instagram (https://aspixel.com.br/bio), com quatro botões
 - `src/content.js` — arquivo central de dados (contato, ramos, trabalhos, formatos, mensalidades, adicionais e dúvidas)
 - `src/paginas.js` e `vite.config.js` — transformam o `content.js` em HTML durante o build
 - `src/styles.css` — sistema visual dos cubos (laranja `#FF4D00`, grafite `#14151C`, papel `#F3F0EA`, céu `#8FB4FF`)
@@ -25,6 +26,7 @@ Após cada push na branch `main`, o workflow `.github/workflows/deploy.yml` publ
 - `public/previas/` — prévias navegáveis temporárias (`noindex`), uma pasta por empresa. Só a página fica aqui: proposta, análise, mensagens e dados de contato internos ficam no repositório privado. Nunca são ligadas à página inicial
 - `public/trabalhos/` — capturas usadas na página inicial
 - `public/previews/` — capturas da página antiga, sem uso hoje
+- `public/contatos/` e `public/passos/` — páginas internas, criptografadas e geradas pelo repositório privado. Não editar à mão nem criar link para elas
 - `public/brand/` — arquivos vetoriais SVG da identidade visual AS Pixel
 
 ## Como editar contato e conteúdos
