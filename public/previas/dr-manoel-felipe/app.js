@@ -8,7 +8,7 @@
 
   /* A cena: a terra seca está sempre na tela; uma máscara segue o caminho do rio e revela a imagem com água. */
   function cena() {
-    const secao = $('inicio'), palco = $('palco'), cv = $('rio'), terra = $('terra'), dados = window.RIO;
+    const secao = $('inicio'), dr = $('dr'), palco = $('palco'), cv = $('rio'), terra = $('terra'), dados = window.RIO;
     if (calmo || !dados || !cv.getContext) return;
     raiz.classList.add('motion');
     const c = cv.getContext('2d'), masc = document.createElement('canvas'), m = masc.getContext('2d'), agua = new Image();
@@ -45,8 +45,9 @@
     }
     function texto(el, p, a, b, d, f) { const e = a < 0 ? 1 : suave(trecho(p, a, b)), s = f ? trecho(p, d, f) : 0, o = e * (1 - s); el.style.opacity = o.toFixed(3); el.style.visibility = o < .01 ? 'hidden' : 'visible'; const y = (1 - e) * 34 - s * 34; el.style.transform = 'translate3d(0,' + (largo ? 'calc(-50% + ' + y.toFixed(1) + 'px)' : y.toFixed(1) + 'px') + ',0)'; }
     function mostrar(p) {
-      if (p === visto) return; visto = p; pintar(mix(largo ? .3 : .27, 1.18, trecho(p, 0, .8)));
-      texto($('intro'), p, -1, 0, .07, .14); texto($('d1'), p, .16, .23, .33, .38); texto($('d2'), p, .4, .47, .56, .6); texto($('d3'), p, .62, .69, .77, .81); texto($('assina'), p, .84, .92); $('nevoa').style.opacity = suave(trecho(p, .58, .66)).toFixed(3);
+      if (p === visto) return; visto = p; const vai = trecho(p, .03, .17), z = vai * vai * (3 - 2 * vai) * 104; dr.style.transform = largo ? 'translate3d(' + (z * .56).toFixed(2) + '%,0,0)' : 'translate3d(0,' + z.toFixed(2) + '%,0)'; dr.style.visibility = vai === 1 ? 'hidden' : 'visible'; dr.classList.toggle('parou', vai === 1);
+      pintar(mix(.03, 1.18, trecho(p, .02, .8)));
+      texto($('intro'), p, -1, 0, .06, .125); texto($('d1'), p, .125, .19, .33, .38); texto($('d2'), p, .4, .47, .56, .6); texto($('d3'), p, .62, .69, .77, .81); texto($('assina'), p, .84, .92); $('nevoa').style.opacity = suave(trecho(p, .58, .66)).toFixed(3);
     }
     const alvo = function () { return lim((parseFloat(getComputedStyle(palco).top) - secao.getBoundingClientRect().top) / Math.max(1, secao.offsetHeight - H)); };
     function passo() { const t = alvo(); visivel += (t - visivel) * .2; if (Math.abs(t - visivel) < .0006) visivel = t; mostrar(visivel); if (visivel !== t) requestAnimationFrame(passo); else rodando = false; }

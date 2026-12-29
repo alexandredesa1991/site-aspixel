@@ -57,7 +57,7 @@
 
   function initCena() {
     const cena = $('cena'), palco = $('palco'), tela = $('campo'), x = tela.getContext('2d', { alpha: true });
-    const num = $('num'), valor = $('valor'), antes = $('antes'), depois = $('depois'), conta = $('conta'), quem = $('quemsou'), fim = $('fim');
+    const num = $('num'), valor = $('valor'), antes = $('antes'), depois = $('depois'), conta = $('conta'), quem = $('quemsou'), fim = $('fim'), doutor = $('doutor');
     raiz.classList.add('js', calmo ? 'quieto' : 'mov');
     let W, H, D, larg, fimX, fimY, u1, u0, topo = 0, visto = 0, rodando = false, foto = null, fotoU = 0, medidas = {}, mostrou = '', etapa = -1, livres = [], vagas = 0;
 
@@ -76,7 +76,7 @@
     }
     function cabe(txt) {
       const ch = txt.replace(/\d/g, '8'); if (medidas[ch]) return medidas[ch];
-      const n = ch.length, peso = n > 8 ? 750 : n > 5 ? 820 : 900, esp = n > 5 ? 0.022 : n > 2 ? 0.012 : 0, a = metrica(100, 900), Tw = conta.clientWidth, Th = H * (larg ? 0.47 : 0.33); let best = null;
+      const n = ch.length, peso = n > 8 ? 750 : n > 5 ? 820 : 900, esp = n > 5 ? 0.022 : n > 2 ? 0.012 : 0, a = metrica(100, 900), curto = n <= 3, Tw = conta.clientWidth * (curto && larg ? 0.46 : 1), Th = H * (larg ? (curto ? 0.36 : 0.47) : (curto ? 0.13 : 0.33)); let best = null;
       [50, 62, 75, 88, 100, 115, 130, 150].forEach(function (w) { const css = 'font-weight:' + peso + ';letter-spacing:' + esp + 'em;font-variation-settings:"wdth" ' + w; valor.style.cssText = 'font-size:100px;' + css; valor.textContent = ch; const l = valor.offsetWidth, fs = Math.min(Tw / l * 97, Th / a[0]), area = fs * fs * l; if (!best || area > best.a) best = { a: area, css: css, fs: fs, alt: a[0] * fs, sobe: (a[0] - ((1 - a[1] - a[2]) / 2 + a[1])) * fs }; });
       medidas[ch] = best; return best;
     }
@@ -93,8 +93,8 @@
     // abre uma clareira nos pontos atrás dos textos e escolhe a ordem em que eles acendem
     function limpa() {
       const b = palco.getBoundingClientRect(); livres = [antes, valor, depois, quem, $('legenda')].map(function (el) { const r = el.getBoundingClientRect(); return [r.left - b.left, r.top - b.top, r.right - b.left, r.bottom - b.top, 0]; });
-      const ax = larg ? W * 0.76 : W * 0.66, ay = larg ? H * 0.52 : H * 0.62, d = [];
-      Coracao.pts.forEach(function (p) { const X = W / 2 + (p.x - 0.6) * u0, Y = H / 2 + (p.y + 0.5) * u0; p.o = 1e6; if (X < 12 || Y < 12 || X > W - 12 || Y > H - 12) return; if (livres.some(function (q) { return X > q[0] - 26 && X < q[2] + 26 && Y > q[1] - 26 && Y < q[3] + 26; })) return; d.push([Math.hypot(X - ax, Y - ay), p]); });
+      const ax = larg ? W * 0.56 : W * 0.9, ay = larg ? H * 0.3 : H * 0.4, d = [], f = doutor.getBoundingClientRect(), atras = [[0.24, 0, 0.68, 0.62], [0.1, 0.55, 0.9, 0.75], [0, 0.72, 1, 1.1]].map(function (q) { return [f.left - b.left + q[0] * f.width, f.top - b.top + q[1] * f.height, f.left - b.left + q[2] * f.width, f.top - b.top + q[3] * f.height]; });
+      Coracao.pts.forEach(function (p) { const X = W / 2 + (p.x - 0.6) * u0, Y = H / 2 + (p.y + 0.5) * u0; p.o = 1e6; if (X < 12 || Y < 12 || X > W - 12 || Y > H - 12) return; if (atras.some(function (q) { return X > q[0] && X < q[2] && Y > q[1] && Y < q[3]; })) return; if (livres.some(function (q) { return X > q[0] - 26 && X < q[2] + 26 && Y > q[1] - 26 && Y < q[3] + 26; })) return; d.push([Math.hypot(X - ax, Y - ay), p]); });
       d.sort(function (a, b) { return a[0] - b[0]; }).forEach(function (q, i) { q[1].o = i; }); vagas = d.length;
     }
     function mostra(el, a, y) { el.style.opacity = a.toFixed(3); el.style.visibility = a < 0.01 ? 'hidden' : 'visible'; el.style.transform = 'translate3d(0,' + (y || 0).toFixed(1) + 'px,0)'; }
@@ -113,6 +113,7 @@
       antes.style.opacity = depois.style.opacity = (1 - troca).toFixed(3);
       const s = trecho(p, 0.73, 0.79); mostra(conta, 1 - s, -60 * s);
       const o = trecho(p, 0.04, 0.11); mostra(quem, 1 - o, 30 * o); mostra($('legenda'), vagas > 20 && batidas() <= vagas ? 1 - o : 0, 0);
+      const g = macio(trecho(p, 0.03, 0.17)); doutor.style.transform = 'scale(' + (1 - 0.42 * g).toFixed(4) + ')'; doutor.style.opacity = (1 - trecho(p, 0.09, 0.165)).toFixed(3); doutor.style.visibility = p > 0.165 ? 'hidden' : 'visible';
       const f = sai(trecho(p, 0.8, 0.9)); mostra(fim, f, (1 - f) * 50);
       palco.classList.toggle('longe', p > 0.89);
     }

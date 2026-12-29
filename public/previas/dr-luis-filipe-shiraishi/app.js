@@ -25,7 +25,7 @@
 
   /* ---------- A cena ---------- */
   const parar = () => { raiz.classList.remove('viva'); cab(); };
-  const tela = $('#tela'), passos = $$('.passo'), slider = $('#tom');
+  const doutor = $('#doutor'), tela = $('#tela'), passos = $$('.passo'), slider = $('#tom');
   const HEX = { menta: '#BFE0D6', verde: '#0F6A5D', rosa: '#F6CFC6', noite: '#0B1F1D', gelo: '#E9F0F1' }, rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   // Quando cada texto entra e sai
   const T = { abre: [-1, -0.5, 0.035, 0.065], implante: [0.125, 0.15, 0.235, 0.255], pilar: [0.262, 0.285, 0.36, 0.38], coroa: [0.387, 0.41, 0.485, 0.505], protese: [0.555, 0.58, 0.675, 0.695], camera: [0.735, 0.76, 0.86, 0.88], tom: [0.915, 0.94, 2, 3] };
@@ -61,6 +61,7 @@
       let j = 0; ordem.forEach((o, k) => { if (p >= T[o][0]) j = k; }); const oA = ordem[j], oB = ordem[Math.min(j + 1, ordem.length - 1)], q = oA === oB ? 0 : tr(p, T[oA][2], T[oB][1]), ca = cx[oA], cb = cx[oB], cxa = { x: mix(ca.x, cb.x, q), y: mix(ca.y, cb.y, q), w: mix(ca.w, cb.w, q), h: mix(ca.h, cb.h, q) };
       A.desenhar({ yaw: m(1) + Math.sin(agora / 2300) * 0.06 + giro, pitch: m(2), dist: m(3), foco: a[4].map((v, k) => mix(v, b[4][k], t)), caixa: cxa, fundo, gengiva, tom: tomV, digital, scan, chao: 1, pecas: Arcada.pecas(A.dentes, s) });
       passos.forEach((el) => { const [e0, e1, s0, s1] = T[el.dataset.passo], en = tr(p, e0, e1), sa = tr(p, s0, s1), o = en * (1 - sa); el.style.opacity = o; el.style.visibility = o < 0.01 ? 'hidden' : 'visible'; el.style.transform = `translate3d(0,${((1 - en) * 30 - sa * 30).toFixed(1)}px,0)`; el.classList.toggle('na-vez', o > 0.5); });
+      const sai = tr(p, 0.015, 0.095); doutor.style.opacity = (1 - tr(p, 0.02, 0.062)).toFixed(3); doutor.style.transform = `scale(${(1 + sai * 0.2).toFixed(4)})`; doutor.style.visibility = p > 0.063 ? 'hidden' : 'visible';
       const esc = claro < 0.22; topo.classList.toggle('escuro', esc); topo.style.setProperty('--cor', esc ? '#fff' : '#07302A');
       tela.classList.add('pronta'); acorda();
     }

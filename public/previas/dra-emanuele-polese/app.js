@@ -28,7 +28,7 @@
     if (!cena || !palco) return;
     if (parado) { topo.classList.add('solto-ok'); }
     document.documentElement.classList.toggle('motion', !parado);
-    const e = { lua: $('lua'), estrelas: $('estrelas'), nuvens: $('nuvens'), dia: $('ceu-dia'), alva: $('ceu-alva'), relogio: $('relogio'), luz: $('luz'), rua: $('cidade-dia'), abre: $('abre'), h1: $('h1'), h2: $('h2'), h3: $('h3'), manha: $('manha') };
+    const e = { dra: $('retrato'), lua: $('lua'), estrelas: $('estrelas'), nuvens: $('nuvens'), dia: $('ceu-dia'), alva: $('ceu-alva'), relogio: $('relogio'), luz: $('luz'), rua: $('cidade-dia'), abre: $('abre'), h1: $('h1'), h2: $('h2'), h3: $('h3'), manha: $('manha') };
     const digitos = Array.from(e.relogio.querySelectorAll('b'));
     let W = 0, H = 0, largo = true, D = 0, visto = 0, correndo = false, hora = '', fim = 1;
 
@@ -49,7 +49,8 @@
       const m = minutos(p), n = m / 450, dia = suave(trecho(p, 0.75, 0.88));
       // no hemisfério sul, olhando para o norte, a lua nasce à direita e se põe à esquerda
       const arco = Math.sin(Math.PI * (0.16 + 0.80 * n));
-      const x = largo ? entre(W * 0.80, W * 0.13, n) : entre(W * 0.80, W * 0.16, n), y = largo ? H * 0.60 - arco * H * 0.17 : H * 0.62 - arco * H * 0.17;
+      const sobe = 1 - suave(trecho(p, 0.03, 0.22)); // na abertura a lua fica às costas dela
+      const x = largo ? entre(W * 0.60, W * 0.13, n) : entre(W * 0.76, W * 0.16, n), y = (largo ? H * 0.60 : H * 0.62) - arco * H * 0.17 - sobe * H * (largo ? 0.15 : 0.08);
       e.lua.style.transform = 'translate3d(' + (x - D / 2).toFixed(1) + 'px,' + (y - D / 2).toFixed(1) + 'px,0)';
       e.lua.style.opacity = (1 - trecho(p, 0.72, 0.84)).toFixed(3);
       e.estrelas.style.transform = 'rotate(' + (14 - n * 62).toFixed(2) + 'deg)';
@@ -64,6 +65,7 @@
       e.luz.style.opacity = luz.toFixed(3);
       const t = (23 * 60 + Math.round(m / 2) * 2) % 1440, s = String(Math.floor(t / 60)).padStart(2, '0') + String(t % 60).padStart(2, '0');
       if (s !== hora) { hora = s; digitos.forEach(function (d, i) { if (d.textContent !== s[i]) d.textContent = s[i]; }); }
+      const desce = trecho(p, 0.02, 0.11), dq = desce * desce * (3 - 2 * desce); e.dra.style.transform = 'translate3d(0,' + (dq * 9).toFixed(2) + '%,0)'; e.dra.style.opacity = (1 - suave(desce)).toFixed(3); e.dra.style.visibility = desce === 1 ? 'hidden' : 'visible'; e.relogio.style.opacity = suave(trecho(p, 0.09, 0.17)).toFixed(3);
       const o = trecho(p, 0.05, 0.12); mostra(e.abre, 1 - o, 0, -o * 46);
       frase(e.h1, p, 0.185, 0.235, 0.335, 0.37);
       frase(e.h2, p, 0.395, 0.445, 0.53, 0.565);
