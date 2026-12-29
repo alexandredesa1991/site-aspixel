@@ -50,7 +50,7 @@
     document.documentElement.classList.add('motion');
 
     function medir() {
-      W = palco.clientWidth; H = palco.clientHeight; largo = W >= 820;
+      W = palco.clientWidth; H = palco.clientHeight; largo = W >= 820 && (W > 1120 || W > H);
       const d = Math.min(2, window.devicePixelRatio || 1); tela.width = Math.round(W * d); tela.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0);
       const r = foto.getBoundingClientRect(), p = palco.getBoundingClientRect(); F = { x: r.left - p.left, y: r.top - p.top, w: r.width, h: r.height, s: r.width / 1080 };
       const s = F.s, R1 = Math.min((largo ? 520 : 330) * s, W - (F.x + 478 * s) - 8), R2 = Math.min(W * .47, H * .4), R3 = largo ? Math.min(440 * s, H * .4) : Math.min(R2, 400 * s);

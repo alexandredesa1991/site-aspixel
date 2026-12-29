@@ -189,3 +189,10 @@ html:not(.js) .monta, html:not(.js) .laser__bloco, html:not(.js) .laser label, h
 }
 @media (max-width: 819px) and (max-height: 720px) { .abre p { font-size: 17px; } .abre h1 { font-size: 40px; } .cena-viva .abre { bottom: 62px; } .cena-viva .assina { gap: 10px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+@media (min-width: 820px) and (max-width: 1180px) {
+  .gotas { height: auto; margin: 36px 0 0; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; justify-items: center; row-gap: 14px; }
+  .gota { position: relative; left: auto; right: auto; top: auto; }
+  .gota--1 { width: 432px; height: 416px; padding: 46px 58px 20px; } .gota--1 h3 { font-size: 36px; } .gota--1 p { font-size: 17px; }
+  .gota--2 { width: 332px; height: 318px; padding: 36px 42px 12px; order: 4; } .gota--2 h3 { font-size: 28px; }
+  .gota--3 { order: 3; } .gota--4 { order: 2; }
+}

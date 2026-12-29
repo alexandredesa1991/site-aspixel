@@ -105,7 +105,7 @@ h1, h2, h3, .marca__nome, .conta, .assina__nome, .pe__nome, .botao__centro, .ond
 .pe { background: var(--noite); color: #F0D9CF; padding: 70px var(--mar) 46px; } .pe__nome { font-size: clamp(38px, 9.3vw, 156px); color: var(--papel); white-space: nowrap; margin-left: -.03em; } .pe__linha { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 30px; margin-top: 34px; font-size: 16px; } .pe a { display: inline-block; padding: 4px 0; text-underline-offset: 4px; }
 
 @media (max-width: 1120px) and (min-width: 820px) { .topo__nav { display: none; } .menu-btn { display: block; } }
-@media (max-width: 819px) {
+@media (max-width: 819px), (max-width: 1120px) and (orientation: portrait) {
   .so-largo, .topo__nav { display: none; } .menu-btn { display: block; margin-right: -10px; } .topo { gap: 8px; height: 64px; margin-bottom: -64px; } .marca__nome { font-size: 21px; } .topo__zap { padding: 8px 18px; }
   .foto { height: 74svh; top: 26px; left: 50%; } .motion .foto { height: 74svh; } .foto__fundo { top: -12%; height: 114%; }
   .veu { background: linear-gradient(180deg, rgba(42, 7, 12, .5), rgba(42, 7, 12, 0) 15%, rgba(74, 12, 21, 0) 52%, rgba(74, 12, 21, .86) 69%, #4A0C15 78%); }
