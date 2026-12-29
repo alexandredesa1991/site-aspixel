@@ -112,8 +112,8 @@
       const troca = Math.max.apply(null, A.map(function (a) { const m = mix(a[0], a[1], 0.5); return 1 - lim(Math.abs(p - m) / ((a[1] - a[0]) * 0.42)); }));
       antes.style.opacity = depois.style.opacity = (1 - troca).toFixed(3);
       const s = trecho(p, 0.73, 0.79); mostra(conta, 1 - s, -60 * s);
-      const o = trecho(p, 0.04, 0.11); mostra(quem, 1 - o, 30 * o); mostra($('legenda'), vagas > 20 && batidas() <= vagas ? 1 - o : 0, 0);
-      const g = macio(trecho(p, 0.03, 0.17)); doutor.style.transform = 'scale(' + (1 - 0.42 * g).toFixed(4) + ')'; doutor.style.opacity = (1 - trecho(p, 0.09, 0.165)).toFixed(3); doutor.style.visibility = p > 0.165 ? 'hidden' : 'visible';
+      const o = trecho(p, 0.035, 0.085); mostra(quem, 1 - o, 30 * o); mostra($('legenda'), vagas > 20 && batidas() <= vagas ? 1 - o : 0, 0);
+      const g = macio(trecho(p, 0.03, 0.17)); doutor.style.transform = 'translateY(' + (larg ? 0 : 92 * macio(trecho(p, 0.008, 0.055))).toFixed(1) + 'px) scale(' + (1 - 0.42 * g).toFixed(4) + ')'; doutor.style.opacity = (1 - trecho(p, 0.09, 0.165)).toFixed(3); doutor.style.visibility = p > 0.165 ? 'hidden' : 'visible';
       const f = sai(trecho(p, 0.8, 0.9)); mostra(fim, f, (1 - f) * 50);
       palco.classList.toggle('longe', p > 0.89);
     }
