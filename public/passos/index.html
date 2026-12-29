@@ -16,8 +16,8 @@ nav{position:sticky;top:0;z-index:5;background:#14151C;display:flex;gap:6px;over
 main{padding-block:30px 80px}main>section>h2{font-size:clamp(1.6rem,4.6vw,2.5rem)}main>section>h2+p{margin:10px 0 6px;max-width:62ch}
 .sem{font-size:1.3rem;margin:44px 0 0;padding-top:18px;border-top:3px solid var(--ink)}
 .it{background:var(--cx);padding:22px 20px;margin-top:18px;clip-path:var(--degrau)}.it.ok{opacity:.55}.it h3{font-size:1.22rem;margin:2px 0 10px}
-.ck{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:600;cursor:pointer}.ck input{appearance:none;flex:none;width:28px;height:28px;margin:0;border:3px solid var(--ink);background:none;cursor:pointer}.ck input:checked{background:var(--lar);border-color:var(--lar);box-shadow:inset 0 0 0 5px var(--cx)}
-.ck b{margin-left:auto;font-weight:600;white-space:nowrap}
+.ck{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;cursor:pointer}.ck input{appearance:none;flex:none;width:28px;height:28px;margin:0;border:3px solid var(--ink);background:none;cursor:pointer}.ck input:checked{background:var(--lar);border-color:var(--lar);box-shadow:inset 0 0 0 5px var(--cx)}
+.ck span{min-width:0}.ck b{flex:none;margin-left:auto;font-weight:600;font-size:.94em;letter-spacing:-.01em;white-space:nowrap}
 .it ol{margin:0 0 12px;padding-left:22px;max-width:66ch}.it li{padding:3px 0}
 .av{background:#FFC533;color:#14151C;padding:10px 14px;font-weight:600;margin-bottom:12px;max-width:66ch}
 .md{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:10px;margin-bottom:8px}.md figure{flex:0 0 min(210px,56vw);margin:0;scroll-snap-align:start}.md img,.md video{width:100%;display:block;background:#8884}.md .st{flex-basis:min(180px,46vw)}figcaption{font-size:.95rem;padding-top:6px}
@@ -72,7 +72,7 @@ function botoes(p){if(!p.m)return'';const n=p.m.length,b=(q,r)=>`<button data-s=
 const P=D.passos,porId=Object.fromEntries(P.map(p=>[p.id,p]));
 const semanas=m=>{let g='',h='';for(const p of P.filter(p=>p.g===m)){if(p.sem!==g){g=p.sem;h+=`<h3 class="sem">${e(g)}</h3>`}h+=cartao(p)}return h};
 const VER={
-comecar:()=>`<section><h2>Antes do primeiro contato</h2><p>Faça nesta ordem. Até sábado, 02/01, o perfil precisa estar pronto para quem for olhar depois da nossa mensagem.</p>${P.filter(p=>p.g==='comecar').map(cartao).join('')}</section>`,
+comecar:()=>`<section><h2>Começar</h2><p>${e(D.comecar)}</p>${P.filter(p=>p.g==='comecar').map(cartao).join('')}</section>`,
 janeiro:()=>`<section><h2>Janeiro</h2>${semanas('janeiro')}</section>`,fevereiro:()=>`<section><h2>Fevereiro</h2>${semanas('fevereiro')}</section>`,marco:()=>`<section><h2>Março</h2>${semanas('marco')}</section>`,
 seguir:()=>`<section><h2>Quem seguir</h2><p>Siga os do dia, com calma e sem robô. Onde estiver escrito “só seguir”, não mande mensagem nem comente. Se o perfil estiver parado, pule.</p><div class="dias">${D.seguir.map(d=>`<div class="dia"><h3>${curta(d.d)}</h3>${d.l.map(x=>`<div class="sg"><label class="ck"><input type="checkbox" id="c-f-${e(x.u)}" data-id="f-${e(x.u)}" aria-label="Já segui ${e(x.u)}"></label><span><a href="https://www.instagram.com/${e(x.u)}/" target="_blank" rel="noopener noreferrer">@${e(x.u)}</a><small>${e(x.n)}</small></span></div>`).join('')}</div>`).join('')}</div></section>`,
 rotina:()=>`<section><h2>A rotina da semana</h2><p>Cerca de 10 minutos por dia, mais 20 na segunda.</p><dl class="rot">${D.rotina.map(r=>`<dt>${e(r[0])}</dt><dd>${e(r[1])}</dd>`).join('')}</dl><h3 class="sem">Cuidados</h3><dl class="rot">${D.cuidados.map(r=>`<dt>${e(r[0])}</dt><dd>${e(r[1])}</dd>`).join('')}</dl></section>`};
