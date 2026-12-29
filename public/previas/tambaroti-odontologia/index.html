@@ -100,21 +100,23 @@
   </header>
 
   <main id="conteudo-principal">
-    <!-- CENA: duas metades de um dente se unem e formam a marca. Sem movimento, vira abertura comum. -->
+    <!-- CENA: o Dr. Arthur abre a página; ele sai de foco, as duas metades do dente se unem na frente e o foco volta para ele. Sem movimento, fica só a abertura. -->
     <section class="scene" id="hero" aria-label="Apresentação">
       <div class="scene__pin">
+        <div class="doc" id="doc"><img class="doc__soft" id="doc-soft" src="./assets/pessoa-fundo.webp" alt="" width="420" height="460" /><picture><source media="(max-width: 819px)" srcset="./assets/pessoa-m.webp" /><img class="doc__sharp" id="doc-sharp" src="./assets/pessoa.webp" alt="Dr. Arthur Tambaroti Gouveia, de blazer claro, camisa azul e óculos" width="1073" height="1073" fetchpriority="high" /></picture></div>
         <h1 class="w w--title" id="w-title"><span>Dentista.</span><span>E técnico</span><span>em prótese.</span></h1>
         <p class="w w--left" id="w-left"><span>O dentista</span><span>ouve você.</span></p>
         <p class="w w--right" id="w-right"><span>O técnico</span><span>entende</span><span>da peça.</span></p>
-        <div class="tooth" id="tooth"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/dente/g/39.webp" /><source media="(max-width: 819px)" srcset="./assets/dente/p/00.webp" /><img src="./assets/dente/g/00.webp" alt="" width="900" height="900" fetchpriority="high" /></picture><canvas id="tooth-canvas" aria-hidden="true"></canvas></div>
+        <div class="tooth" id="tooth" aria-hidden="true"><canvas id="tooth-l"></canvas><canvas id="tooth-r"></canvas></div>
         <p class="w w--one" id="w-one"><span>Aqui, são a</span> <span>mesma pessoa.</span></p>
         <div class="intro" id="intro">
-          <p><span class="more">O Dr. Arthur tem as duas formações: a do consultório e a do laboratório. </span>Próteses, resina e avaliação no Centro de Nova Venécia.</p>
+          <p class="intro__who"><strong>Dr. Arthur Tambaroti Gouveia</strong><span>CRO-ES 9.080</span></p>
+          <p class="more">Próteses, resina e avaliação no Centro de Nova Venécia.</p>
           <div class="row"><a class="btn btn--light" href="https://wa.me/5527998534026?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Tambaroti%20Odontologia%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20com%20o%20Dr.%20Arthur." target="_blank" rel="noopener noreferrer">Agendar no WhatsApp</a><a class="link" href="#dentadura">Uso dentadura</a></div>
         </div>
         <div class="sign" id="sign">
           <p class="sign__name">Tambaroti<small>Odontologia</small></p>
-          <p class="sign__who">Dr. Arthur Tambaroti Gouveia<br />Cirurgião-dentista e técnico em prótese dentária</p>
+          <p class="sign__who">Dr. Arthur Tambaroti Gouveia<br />Cirurgião-dentista e técnico em&nbsp;prótese&nbsp;dentária</p>
         </div>
       </div>
     </section>

@@ -59,21 +59,23 @@ h3 { font-size: clamp(1.7rem, 2.6vw, 2.4rem); line-height: 1; letter-spacing: -.
 /* Cena: o dente se une no palco azul e vira a marca */
 .scene { background: var(--blue); color: #fff; --mark: #fff; }
 .scene :focus-visible { outline-color: #fff; }
-.scene__pin { position: relative; height: calc(100svh - 76px); min-height: 540px; overflow: hidden; background: radial-gradient(circle at var(--gx, 70%) 46%, #4465e6 0, rgba(68, 101, 230, 0) 46%) var(--blue); }
+.scene__pin { position: relative; height: calc(100svh - 76px); min-height: 540px; overflow: hidden; background: radial-gradient(circle at var(--gx, 76%) 40%, #4465e6 0, rgba(68, 101, 230, 0) 46%) var(--blue); }
 .w { position: absolute; will-change: transform, opacity; }
 .w--title { left: calc(var(--pad) - .04em); top: 7%; font-size: clamp(3.6rem, min(11vw, 20.5svh), 11rem); line-height: .86; font-weight: 800; }
 .w--left, .w--right, .w--one { visibility: hidden; font-size: clamp(2.7rem, min(6.4vw, 13svh), 6.6rem); line-height: .9; }
 .w--left { left: var(--pad); top: 20%; } .w--right { right: var(--pad); bottom: 18%; text-align: right; }
-.w--one { left: 0; right: 0; bottom: 7%; text-align: center; font-size: clamp(3rem, 6.6vw, 7rem); } .w--one span { display: inline; }
-.tooth { position: absolute; left: 0; top: 0; width: min(56vw, calc((100svh - 76px) * 1.04)); aspect-ratio: 1; transform: translate(calc(70vw - 50%), calc((100svh - 76px) * .5 - 50%)); will-change: transform; pointer-events: none; filter: drop-shadow(0 34px 40px rgba(9, 20, 80, .38)); }
-.tooth img, .tooth canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.tooth.is-live img { visibility: hidden; }
-.intro { position: absolute; left: var(--pad); bottom: 7%; width: min(410px, 36vw); } .intro p { margin-bottom: 20px; }
+.w--one { left: var(--pad); bottom: 9%; font-size: clamp(3rem, min(6.4vw, 12svh), 7rem); }
+.doc { position: absolute; right: 0; bottom: 0; width: min(60vw, calc((100svh - 76px) * .97)); aspect-ratio: 1; will-change: transform, opacity; transform-origin: 60% 100%; }
+.doc img { position: absolute; left: 0; width: 100%; } .doc__sharp { top: 0; height: 100%; will-change: opacity; } .doc__soft { bottom: 0; height: auto; visibility: hidden; }
+.tooth { display: none; position: absolute; left: 0; top: 0; width: min(56vw, calc((100svh - 76px) * 1.04)); aspect-ratio: 1; will-change: transform; pointer-events: none; filter: drop-shadow(0 34px 40px rgba(9, 20, 80, .38)); }
+.motion .tooth { display: block; }
+.tooth canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.intro { position: absolute; left: var(--pad); bottom: 7%; width: min(410px, 36vw); } .intro p { margin-bottom: 20px; text-wrap: balance; } .intro .intro__who { margin-bottom: 6px; } .intro__who strong { display: block; font-size: 1.22em; line-height: 1.25; } .intro__who span { font-size: .94em; }
 .sign { position: absolute; left: 0; right: 0; bottom: 6%; text-align: center; visibility: hidden; }
 .sign__name { font: 500 clamp(2.6rem, min(8.4vw, 15svh), 8rem)/1 'Montserrat', var(--text); letter-spacing: .02em; text-transform: uppercase; }
 .sign__name small { display: block; margin: .5em -.5em 0 0; font-size: .27em; font-weight: 400; letter-spacing: .5em; }
-.sign__who { margin-top: 24px; }
-.motion .scene { height: 280svh; }
+.sign__who { margin-top: 24px; text-wrap: balance; }
+.motion .scene { height: 340svh; }
 .motion .scene__pin { position: sticky; top: 76px; }
 
 /* Texto sobre a foto de um trabalho da clínica (parada, em tamanho próximo do real) */
@@ -164,11 +166,12 @@ h3 { font-size: clamp(1.7rem, 2.6vw, 2.4rem); line-height: 1; letter-spacing: -.
   .wide { display: none; }
   .top { gap: 6px; height: 68px; } .brand { gap: 8px; } .brand__name { font-size: 1.16rem; } .symbol { width: 38px; height: 42px; } .symbol img { left: -37px; top: -5px; width: 113px; height: 113px; }
   .scene__pin { height: calc(100svh - 68px); --gx: 50%; } .motion .scene__pin { top: 68px; }
-  .tooth { width: min(108vw, 50svh); transform: translate(calc(50vw - 50%), calc((100svh - 68px) * .24 - 50%)); } .w--one span { display: block; }
-  .w--title { top: auto; bottom: 226px; font-size: clamp(3.3rem, min(19vw, 11.5svh), 6.4rem); }
-  .intro { width: auto; right: var(--pad); bottom: 50px; } .intro .row { flex-wrap: nowrap; gap: 12px; font-size: 1.04rem; } .intro .btn { padding: 10px 13px; white-space: nowrap; } .intro .link { white-space: nowrap; } .intro p { margin-bottom: 14px; font-size: 1.06rem; line-height: 1.42; }
+  .doc { --s: max(103vw, 56svh); width: var(--s); right: auto; bottom: auto; left: calc(50% - var(--s) * .49); top: 6px; transform-origin: 50% 40%; -webkit-mask-image: linear-gradient(#000 50%, rgba(0, 0, 0, .34) 66%, transparent 82%); mask-image: linear-gradient(#000 50%, rgba(0, 0, 0, .34) 66%, transparent 82%); }
+  .tooth { width: min(108vw, 50svh); }
+  .w--title { top: auto; bottom: 242px; font-size: clamp(3.3rem, min(18.4vw, 11svh), 6.4rem); }
+  .intro { width: auto; right: var(--pad); bottom: 46px; } .intro .row { flex-wrap: nowrap; gap: 12px; font-size: 1.04rem; } .intro .btn { padding: 10px 13px; white-space: nowrap; } .intro .link { white-space: nowrap; } .intro p { margin-bottom: 14px; font-size: 1.06rem; line-height: 1.42; }
   .w--left, .w--right { font-size: clamp(2.7rem, 14.4vw, 5.6rem); } .w--left { top: 5%; } .w--right { bottom: 4%; }
-  .w--one { bottom: 9%; font-size: clamp(3rem, 15.4vw, 6.4rem); }
+  .w--one { right: 0; left: 0; text-align: center; bottom: 7%; font-size: clamp(3rem, 15.4vw, 6.4rem); }
   .sign { bottom: 13%; } .sign__name { font-size: clamp(2.6rem, 13.4vw, 5.4rem); } .sign__who { padding: 0 var(--pad); }
   .final { align-items: flex-end; padding-bottom: 86px; background: linear-gradient(180deg, transparent 18%, #0c0c0e 50%), #0c0c0e url(./assets/protocolo-real.jpg) 50% 0 / auto 50% no-repeat; }
   .final h2 { font-size: clamp(3rem, 15.6vw, 6.4rem); } .final p { margin: 16px 0 20px; } .final .credit { left: var(--pad); right: auto; bottom: 20px; padding: 0; background: none; font-size: .86rem; }
@@ -185,5 +188,7 @@ h3 { font-size: clamp(1.7rem, 2.6vw, 2.4rem); line-height: 1; letter-spacing: -.
   .mobile-sticky-bar.is-visible { visibility: visible; transform: none; transition: transform .35s var(--out); }
   .mobile-sticky-bar a { display: grid; place-items: center; min-height: 50px; border-radius: 6px; font-weight: 700; text-decoration: none; background: var(--blue); color: #fff; } .mobile-sticky-bar a + a { background: none; color: var(--graphite); border: 2px solid var(--graphite); }
 }
-@media (max-width: 819px) and (max-height: 740px) { .more { display: none; } .w--title { bottom: 192px; font-size: clamp(3.1rem, 10svh, 4.4rem); } .tooth { width: 39svh; } .w--right { bottom: 2%; font-size: 3rem; } .w--left { top: 3%; font-size: 3rem; } .w--one { bottom: 5%; } .sign { bottom: 8%; } }
+@media (max-width: 819px) and (max-height: 740px) { .more { display: none; } .w--title { bottom: 178px; font-size: clamp(3.1rem, 9.6svh, 4.4rem); } .tooth { width: 44svh; } .w--right { bottom: 2%; font-size: 3rem; } .w--left { top: 3%; font-size: 3rem; } .w--one { bottom: 5%; } .sign { bottom: 8%; } }
+@media (min-width: 820px) and (max-height: 760px) { .w--title { top: 6%; font-size: min(10vw, 16.4svh); } .intro p { margin-bottom: 14px; } }
+@media (min-width: 820px) and (max-aspect-ratio: 1/1) { .doc { width: 70vw; } .w--title { font-size: 13.5vw; } .w--left { top: 8%; font-size: 9vw; } .w--right { font-size: 8vw; } .w--one { font-size: 5.8vw; } .scene__pin { --gx: 66%; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }

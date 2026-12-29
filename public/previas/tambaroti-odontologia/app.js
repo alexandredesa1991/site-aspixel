@@ -223,7 +223,7 @@
   }
 
   /* ========================================================================
-     5. Cena de abertura: duas metades que se unem e viram janela
+     5. Cena de abertura: o dentista, as duas metades que se unem e a marca
      ======================================================================== */
   const clamp = function (v) { return Math.max(0, Math.min(1, v)); };
   const range = function (v, a, b) { return clamp((v - a) / (b - a)); };
@@ -236,16 +236,16 @@
   function initScene() {
     const $ = function (id) { return document.getElementById(id); };
     const scene = $('hero'), pin = scene && scene.querySelector('.scene__pin');
-    const tooth = $('tooth'), canvas = $('tooth-canvas'), arch = $('fit-arch'), fit = $('fit');
-    if (!scene || !pin || !tooth || !canvas) return;
+    const tooth = $('tooth'), cL = $('tooth-l'), cR = $('tooth-r'), doc = $('doc'), sharp = $('doc-sharp'), soft = $('doc-soft'), arch = $('fit-arch'), fit = $('fit');
+    if (!scene || !pin || !tooth || !cL || !doc) return;
     const motion = !prefersReducedMotion;
     document.documentElement.classList.toggle('motion', motion);
 
     let W = 0, H = 0, wide = true, shown = 0, running = false, drawn = -1;
     const frames = [];
     const small = window.innerWidth < 820;
-    const ctx = canvas.getContext('2d');
-    canvas.width = canvas.height = small ? 600 : 900;
+    const N = small ? 600 : 900, gL = cL.getContext('2d'), gR = cR.getContext('2d');
+    cL.width = cL.height = cR.width = cR.height = N;
 
     function measure() { W = pin.clientWidth; H = pin.clientHeight; wide = W >= 820; }
 
@@ -265,9 +265,11 @@
       let i = Math.round(want);
       for (let d = 0; d < FRAMES; d++) { if (frames[i - d]) { i -= d; break; } if (frames[i + d]) { i += d; break; } }
       if (!frames[i] || i === drawn) return;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(frames[i], 0, 0, canvas.width, canvas.height);
-      if (drawn < 0) tooth.classList.add('is-live');
+      // Até o quadro 21 há vão entre as metades: cada uma fica na sua tela e pode chegar de um lado.
+      const cut = i < 22 ? Math.round(N * 0.495) : N;
+      gL.clearRect(0, 0, N, N); gR.clearRect(0, 0, N, N);
+      gL.drawImage(frames[i], 0, 0, cut, N, 0, 0, cut, N);
+      if (cut < N) gR.drawImage(frames[i], cut, 0, N - cut, N, cut, 0, N - cut, N);
       drawn = i;
     }
 
@@ -279,23 +281,41 @@
     }
 
     function render(p) {
-      const move = smooth(range(p, 0.05, 0.24)), join = smooth(range(p, 0.1, 0.52)), lift = smooth(range(p, 0.52, 0.62)), turn = range(p, 0.58, 0.98), rise = smooth(range(p, 0.74, 0.9));
+      // 1. ele abre a tela; 2. sai de foco e as metades chegam; 3. elas se unem; 4. o foco volta para ele; 5. a marca.
+      const come = ease(range(p, 0.06, 0.3)), join = smooth(range(p, 0.14, 0.5)), back = smooth(range(p, 0.52, 0.64)), rise = smooth(range(p, 0.78, 0.9)), turn = range(p, 0.54, 0.98);
       draw(join < 1 ? join * JOINED : JOINED + turn * (FRAMES - 1 - JOINED));
-      const D = tooth.offsetWidth;
-      const x = lerp(W * (wide ? 0.7 : 0.5), W * 0.5, move);
-      const y = lerp(lerp(lerp(H * (wide ? 0.5 : 0.24), H * (wide ? 0.5 : 0.47), move), H * (wide ? 0.42 : 0.4), lift), H * 0.34, rise);
-      tooth.style.transform = 'translate3d(' + (x - D / 2).toFixed(1) + 'px,' + (y - D / 2).toFixed(1) + 'px,0) scale(' + lerp(lerp(1, wide ? 0.9 : 0.96, lift), wide ? 0.7 : 0.84, rise).toFixed(3) + ')';
+      const D = tooth.offsetWidth, off = 1 - come;
+      const x = lerp(lerp(W * (wide ? 0.52 : 0.5), W * (wide ? 0.22 : 0.5), back), W * 0.5, rise);
+      const tall = H > W, low = H < 640; // no celular e no tablet em pé o dente fica abaixo do queixo
+      const beside = wide ? (tall ? 0.3 : 0.33) * H : Math.max(H * 0.56, 6 + doc.offsetWidth * 0.6 + D * 0.215);
+      const y = lerp(lerp(H * (wide ? 0.5 : 0.47), beside, back), H * (wide && low ? 0.29 : 0.34), rise);
+      const s = lerp(lerp(wide ? 0.96 : 1, wide ? 0.66 : 0.56, back), wide ? (low ? 0.6 : 0.7) : 0.84, rise);
+      tooth.style.transform = 'translate3d(' + (x - D / 2).toFixed(1) + 'px,' + (y - D / 2).toFixed(1) + 'px,0) scale(' + s.toFixed(3) + ')';
+      // sobem de fora da tela, sólidas e com folga entre elas, sem cruzar os textos
+      const under = (H - y) + D * 0.42;
+      cL.style.transform = 'translate3d(' + (-off * D * 0.1).toFixed(1) + 'px,' + (off * under / s).toFixed(1) + 'px,0)';
+      cR.style.transform = 'translate3d(' + (off * D * 0.1).toFixed(1) + 'px,' + (off * under * 1.35 / s).toFixed(1) + 'px,0)';
+      tooth.style.visibility = p < 0.055 ? 'hidden' : 'visible';
 
-      const outT = range(p, 0.06, 0.16), dx = wide ? 90 : 44;
+      const blur = smooth(range(p, 0.05, 0.17)) * (1 - back), dim = smooth(range(p, 0.07, 0.24)) * (1 - back), gone = smooth(range(p, 0.75, 0.84));
+      const alpha = lerp(1, wide ? 0.3 : 0.2, dim) * (1 - gone);
+      sharp.style.opacity = (1 - blur).toFixed(3);
+      soft.style.visibility = blur > 0.01 ? 'visible' : 'hidden';
+      soft.style.opacity = Math.min(1, blur * 1.3).toFixed(3);
+      doc.style.opacity = alpha.toFixed(3);
+      doc.style.visibility = alpha < 0.01 ? 'hidden' : 'visible';
+      doc.style.transform = 'scale(' + (1 + 0.05 * dim + 0.03 * gone).toFixed(4) + ')';
+
+      const outT = range(p, 0.04, 0.13), dx = wide ? 90 : 44;
       show($('w-title'), 1 - outT, 0, -outT * 60);
-      show($('intro'), 1 - range(p, 0.04, 0.12), 0, 0);
-      const l = ease(range(p, 0.22, 0.3)), r = ease(range(p, 0.32, 0.4)), out = range(p, 0.5, 0.56);
-      show($('w-left'), l * (1 - out), (l - 1) * dx + out * dx * 0.6, 0);
-      show($('w-right'), r * (1 - out), (1 - r) * dx - out * dx * 0.6, 0);
-      const one = ease(range(p, 0.56, 0.63)), oneOut = range(p, 0.72, 0.77);
+      show($('intro'), 1 - range(p, 0.03, 0.1), 0, 0);
+      const l = ease(range(p, wide ? 0.27 : 0.18, wide ? 0.34 : 0.26)), r = ease(range(p, 0.33, 0.4)), out = range(p, 0.48, 0.54);
+      show($('w-left'), l * (1 - out), (l - 1) * dx - out * dx * 0.6, 0);
+      show($('w-right'), r * (1 - out), (1 - r) * dx + out * dx * 0.6, 0);
+      const one = ease(range(p, 0.58, 0.66)), oneOut = range(p, 0.75, 0.8);
       show($('w-one'), one * (1 - oneOut), 0, (1 - one) * 36 - oneOut * 24);
-      const s = ease(range(p, 0.8, 0.9));
-      show($('sign'), s, 0, (1 - s) * 40);
+      const g = ease(range(p, 0.83, 0.92));
+      show($('sign'), g, 0, (1 - g) * 40);
     }
 
     function target() { return clamp((parseFloat(getComputedStyle(pin).top) - scene.getBoundingClientRect().top) / Math.max(1, scene.offsetHeight - H)); }
