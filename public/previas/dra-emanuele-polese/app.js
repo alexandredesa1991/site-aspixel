@@ -48,10 +48,10 @@
 
     function desenha(p) {
       const m = minutos(p), n = m / 450, dia = suave(trecho(p, 0.75, 0.88));
-      // no hemisfério sul, olhando para o norte, a lua nasce à direita e se põe à esquerda
-      const arco = Math.sin(Math.PI * (0.16 + 0.80 * n));
-      const sobe = 1 - suave(trecho(p, 0.10, 0.22)); // no começo da noite a lua fica acima do relógio
-      const x = largo ? entre(W * 0.60, W * 0.13, n) : entre(W * 0.76, W * 0.16, n), y = (largo ? H * 0.60 : H * 0.62) - arco * H * 0.17 - sobe * H * (largo ? 0.23 : 0.15);
+      // no hemisfério sul, olhando para o norte, a lua nasce à direita e se põe à esquerda.
+      // um arco só, no ritmo da rolagem e não no do relógio: sobe até o meio da noite e desce até clarear
+      const c = trecho(p, 0, 0.82), arco = Math.sin(Math.PI * (0.06 + 0.88 * c));
+      const x = W * (largo ? entre(0.66, 0.13, c) : entre(0.78, 0.16, c)), y = H * ((largo ? 0.62 : 0.64) - arco * (largo ? 0.19 : 0.20));
       e.lua.style.transform = 'translate3d(' + (x - D / 2).toFixed(1) + 'px,' + (y - D / 2).toFixed(1) + 'px,0)';
       // a lua só aparece depois que a foto da abertura saiu da tela
       e.lua.style.opacity = ((1 - trecho(p, 0.72, 0.84)) * (1 - suave(trecho((pe - window.scrollY) / H, 0.10, 0.30)))).toFixed(3);
