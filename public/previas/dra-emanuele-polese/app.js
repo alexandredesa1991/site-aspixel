@@ -17,7 +17,7 @@
 
   /* ===== 1. A noite: um laço só, que dorme quando não há o que mover ===== */
   // [progresso, minutos depois das 23:00]: o tempo corre entre as frases e desacelera nelas
-  const TEMPO = [[0, 0], [0.05, 0], [0.19, 145], [0.34, 185], [0.41, 250], [0.53, 278], [0.60, 362], [0.71, 384], [0.83, 450], [1, 450]];
+  const TEMPO = [[0, 0], [0.02, 0], [0.18, 145], [0.34, 185], [0.41, 250], [0.53, 278], [0.60, 362], [0.71, 384], [0.83, 450], [1, 450]];
   function minutos(p) {
     for (let i = 1; i < TEMPO.length; i++) if (p <= TEMPO[i][0]) return entre(TEMPO[i - 1][1], TEMPO[i][1], trecho(p, TEMPO[i - 1][0], TEMPO[i][0]));
     return 450;
@@ -28,15 +28,16 @@
     if (!cena || !palco) return;
     if (parado) { topo.classList.add('solto-ok'); }
     document.documentElement.classList.toggle('motion', !parado);
-    const e = { dra: $('retrato'), lua: $('lua'), estrelas: $('estrelas'), nuvens: $('nuvens'), dia: $('ceu-dia'), alva: $('ceu-alva'), relogio: $('relogio'), luz: $('luz'), rua: $('cidade-dia'), abre: $('abre'), h1: $('h1'), h2: $('h2'), h3: $('h3'), manha: $('manha') };
+    const e = { lua: $('lua'), estrelas: $('estrelas'), nuvens: $('nuvens'), dia: $('ceu-dia'), alva: $('ceu-alva'), relogio: $('relogio'), luz: $('luz'), rua: $('cidade-dia'), h1: $('h1'), h2: $('h2'), h3: $('h3'), manha: $('manha') };
     const digitos = Array.from(e.relogio.querySelectorAll('b'));
-    let W = 0, H = 0, largo = true, D = 0, visto = 0, correndo = false, hora = '', fim = 1;
+    let W = 0, H = 0, pe = 0, peTexto = 0, largo = true, D = 0, visto = 0, correndo = false, hora = '', fim = 1;
 
     function medir() {
       W = palco.clientWidth; H = palco.clientHeight; largo = W >= 820;
       D = largo ? Math.min(W * 0.2, H * 0.34) : Math.min(W * 0.34, H * 0.17);
       palco.style.setProperty('--lua', D.toFixed(0) + 'px');
       fim = Math.max(1, cena.offsetHeight - H);
+      pe = $('abertura').getBoundingClientRect().bottom + window.scrollY; peTexto = $('abre').getBoundingClientRect().bottom + window.scrollY;
     }
     function mostra(el, a, x, y) {
       el.style.opacity = a.toFixed(3);
@@ -49,10 +50,11 @@
       const m = minutos(p), n = m / 450, dia = suave(trecho(p, 0.75, 0.88));
       // no hemisfério sul, olhando para o norte, a lua nasce à direita e se põe à esquerda
       const arco = Math.sin(Math.PI * (0.16 + 0.80 * n));
-      const sobe = 1 - suave(trecho(p, 0.03, 0.22)); // na abertura a lua fica às costas dela
-      const x = largo ? entre(W * 0.60, W * 0.13, n) : entre(W * 0.76, W * 0.16, n), y = (largo ? H * 0.60 : H * 0.62) - arco * H * 0.17 - sobe * H * (largo ? 0.15 : 0.08);
+      const sobe = 1 - suave(trecho(p, 0.10, 0.22)); // no começo da noite a lua fica acima do relógio
+      const x = largo ? entre(W * 0.60, W * 0.13, n) : entre(W * 0.76, W * 0.16, n), y = (largo ? H * 0.60 : H * 0.62) - arco * H * 0.17 - sobe * H * (largo ? 0.23 : 0.15);
       e.lua.style.transform = 'translate3d(' + (x - D / 2).toFixed(1) + 'px,' + (y - D / 2).toFixed(1) + 'px,0)';
-      e.lua.style.opacity = (1 - trecho(p, 0.72, 0.84)).toFixed(3);
+      // a lua só aparece depois que a foto da abertura saiu da tela
+      e.lua.style.opacity = ((1 - trecho(p, 0.72, 0.84)) * (1 - suave(trecho((pe - window.scrollY) / H, 0.10, 0.30)))).toFixed(3);
       e.estrelas.style.transform = 'rotate(' + (14 - n * 62).toFixed(2) + 'deg)';
       e.estrelas.style.opacity = (1 - trecho(p, 0.68, 0.78)).toFixed(3);
       e.nuvens.style.transform = 'translate3d(' + ((0.5 - n) * W * 0.34).toFixed(1) + 'px,0,0)';
@@ -65,8 +67,6 @@
       e.luz.style.opacity = luz.toFixed(3);
       const t = (23 * 60 + Math.round(m / 2) * 2) % 1440, s = String(Math.floor(t / 60)).padStart(2, '0') + String(t % 60).padStart(2, '0');
       if (s !== hora) { hora = s; digitos.forEach(function (d, i) { if (d.textContent !== s[i]) d.textContent = s[i]; }); }
-      const desce = trecho(p, 0.02, 0.11), dq = desce * desce * (3 - 2 * desce); e.dra.style.transform = 'translate3d(0,' + (dq * 9).toFixed(2) + '%,0)'; e.dra.style.opacity = (1 - suave(desce)).toFixed(3); e.dra.style.visibility = desce === 1 ? 'hidden' : 'visible'; e.relogio.style.opacity = suave(trecho(p, 0.09, 0.17)).toFixed(3);
-      const o = trecho(p, 0.05, 0.12); mostra(e.abre, 1 - o, 0, -o * 46);
       frase(e.h1, p, 0.185, 0.235, 0.335, 0.37);
       frase(e.h2, p, 0.395, 0.445, 0.53, 0.565);
       frase(e.h3, p, 0.59, 0.635, 0.70, 0.735);
@@ -82,6 +82,7 @@
       if (!parado) desenha(visto);
       const abaixo = cena.getBoundingClientRect().bottom < window.innerHeight - 40;
       topo.classList.toggle('solto', abaixo);
+      topo.classList.toggle('foto', window.scrollY > 40 && (window.scrollY < peTexto || window.scrollY < pe - H * 0.16));
       if (parado) topo.classList.toggle('dia', abaixo);
       if (visto !== t && !parado) window.requestAnimationFrame(passo); else correndo = false;
     }

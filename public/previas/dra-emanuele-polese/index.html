@@ -57,21 +57,25 @@
   </header>
 
   <main id="conteudo">
+    <!-- ABERTURA: a doutora, na foto dela, antes de a noite começar -->
+    <section class="abertura" id="abertura" aria-label="Apresentação">
+      <img class="abertura__foto" src="./assets/abertura.webp" srcset="./assets/abertura-p.webp 860w, ./assets/abertura.webp 1440w" sizes="(max-width: 819px) 130vw, 58vw" width="1440" height="1340" alt="Dra. Emanuele Polese, de jaleco claro, em frente a um céu estrelado" fetchpriority="high" />
+      <div class="abre" id="abre">
+        <h1>A dentista que cuida da sua noite.</h1>
+        <p>Ronco, dentes apertados e dor na mandíbula. Atendimento em Linhares e São Mateus - ES.</p>
+        <div class="linha"><a class="btn btn--claro" data-wa="linhares" href="https://wa.me/5527997748009?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Dra.%20Emanuele%20e%20gostaria%20de%20marcar%20uma%20avalia%C3%A7%C3%A3o%20em%20Linhares." target="_blank" rel="noopener noreferrer">Agendar em Linhares</a><a class="btn btn--vidro" href="https://wa.me/5527999885888?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Dra.%20Emanuele%20e%20gostaria%20de%20marcar%20uma%20avalia%C3%A7%C3%A3o%20em%20S%C3%A3o%20Mateus." target="_blank" rel="noopener noreferrer">São Mateus</a></div>
+      </div>
+    </section>
+
     <!-- CENA: uma noite inteira passa com a rolagem, das 23:00 às 06:30 -->
-    <section class="noite" id="noite" aria-label="Apresentação">
+    <section class="noite" id="noite" aria-label="Uma noite, das 23h ao amanhecer">
       <div class="palco" id="palco">
         <div class="ceu" aria-hidden="true"><div class="ceu__fundo"></div><div class="ceu__estrelas" id="estrelas"></div><div class="ceu__alva" id="ceu-alva"></div><div class="lua" id="lua"><img src="./assets/lua.webp" alt="" width="640" height="640" /></div><div class="ceu__nuvens" id="nuvens"></div><div class="ceu__dia" id="ceu-dia"></div></div>
         <p class="relogio" id="relogio" aria-hidden="true"><b>2</b><b>3</b><i>:</i><b>0</b><b>0</b></p>
-        <img class="doutora" id="retrato" src="./assets/doutora.webp" srcset="./assets/doutora-p.webp 760w, ./assets/doutora.webp 1240w" sizes="(max-width: 819px) 420px, 1000px" width="1240" height="1302" alt="Dra. Emanuele Polese, de jaleco claro" fetchpriority="high" />
         <div class="cidade" id="cidade" aria-hidden="true">
           <picture><source media="(max-width: 819px)" srcset="./assets/rua-noite-p.webp" /><img src="./assets/rua-noite-g.webp" alt="" width="2000" height="900" fetchpriority="high" /></picture>
           <div class="cidade__luz" id="luz"><span class="halo"></span><picture><source media="(max-width: 819px)" srcset="./assets/rua-luz-p.webp" /><img src="./assets/rua-luz-g.webp" alt="" width="2000" height="900" /></picture></div>
           <picture class="cidade__dia" id="cidade-dia"><source media="(max-width: 819px)" srcset="./assets/rua-dia-p.webp" /><img src="./assets/rua-dia-g.webp" alt="" width="2000" height="900" /></picture>
-        </div>
-        <div class="abre" id="abre">
-          <h1>A dentista que cuida da sua noite.</h1>
-          <p>Ronco, dentes apertados e dor na mandíbula. Atendimento em Linhares e São Mateus - ES.</p>
-          <div class="linha"><a class="btn btn--claro" data-wa="linhares" href="https://wa.me/5527997748009?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Dra.%20Emanuele%20e%20gostaria%20de%20marcar%20uma%20avalia%C3%A7%C3%A3o%20em%20Linhares." target="_blank" rel="noopener noreferrer">Agendar em Linhares</a><a class="btn btn--vidro" href="https://wa.me/5527999885888?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Dra.%20Emanuele%20e%20gostaria%20de%20marcar%20uma%20avalia%C3%A7%C3%A3o%20em%20S%C3%A3o%20Mateus." target="_blank" rel="noopener noreferrer">São Mateus</a></div>
         </div>
         <ol class="horas">
           <li id="h1"><time>01:40</time><p>O ronco começa. <span>Do lado, alguém perde o sono.</span></p></li>
