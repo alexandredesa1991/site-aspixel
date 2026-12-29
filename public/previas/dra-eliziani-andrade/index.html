@@ -11,20 +11,25 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://aspixel.com.br/previas/dra-eliziani-andrade/" />
   <meta property="og:title" content="Dra. Eliziani Andrade · Nutricionista em Nova Venécia - ES e Online" />
-  <meta property="og:description" content="Na sua medida, não na da balança. Nova prévia do site da Dra. Eliziani Andrade." />
+  <meta property="og:description" content="Na sua medida, não na da balança. Estudo visual da AS Pixel." />
   <meta property="og:image" content="https://aspixel.com.br/previas/dra-eliziani-andrade/assets/cartao-link.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preload" as="image" href="assets/hero-port.webp" media="(max-width: 959px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/hero-wide.webp" media="(min-width: 960px)" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalBusiness","name":"Dra. Eliziani de Andrade Ferreira de Sá — Nutricionista","telephone":"+55 27 99775-7163","address":{"@type":"PostalAddress","streetAddress":"R. Guaracy, 135 — Beira Rio (Studio Ariadine Ribeiro)","addressLocality":"Nova Venécia","addressRegion":"ES","postalCode":"29830-000","addressCountry":"BR"},"sameAs":["https://instagram.com/nutrilizi_","https://maps.app.goo.gl/c7UwNzzox8orm9gu9"]}</script>
   <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
   <style>
+    /* Letra reserva com a mesma largura da definitiva: o texto não pula quando ela chega */
+    @font-face { font-family: 'Epilogue reserva'; src: local('Arial'), local('Roboto'); size-adjust: 109%; }
+    @font-face { font-family: 'Serif reserva'; src: local('Georgia'), local('Noto Serif'); size-adjust: 91.5%; }
     :root {
-      --studio: #D7D8DC;
+      --studio: #C5C0CA;
       --paper: #F4F1EC;
       --paper-warm: #EBE5DC;
       --ink: #1B2321;
@@ -41,8 +46,8 @@
       --radius-lg: 24px;
       --radius-md: 16px;
       --radius-sm: 10px;
-      --font-display: 'Source Serif 4', Georgia, serif;
-      --font-body: 'Epilogue', system-ui, -apple-system, sans-serif;
+      --font-display: 'Source Serif 4', 'Serif reserva', Georgia, serif;
+      --font-body: 'Epilogue', 'Epilogue reserva', system-ui, -apple-system, sans-serif;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --nav-h: 68px;
     }
@@ -85,10 +90,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 4px 10px;
       flex-wrap: wrap;
       text-align: center;
     }
+    @media (max-width: 380px) { .study-bar { font-size: 11px; padding-inline: 8px; gap: 6px; } }
     .study-bar strong { color: #F4F1EC; font-weight: 600; }
     .study-bar a { color: #F2B597; text-decoration: underline; text-underline-offset: 3px; }
 
@@ -172,9 +178,10 @@
     .nav-links {
       display: none;
       align-items: center;
-      gap: 24px;
+      gap: clamp(14px, 1.7vw, 24px);
       font-size: 14px;
       font-weight: 500;
+      white-space: nowrap;
     }
     .nav-links a {
       padding: 10px 0;
@@ -230,6 +237,30 @@
     @media (min-width: 640px) {
       .topbar .btn-nav { min-height: 42px; padding: 0 18px; font-size: 13px; }
     }
+    .nav-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .nav-zap { display: none; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px; font-size: 14px; font-weight: 600; }
+    .nav-zap:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .menu-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 4px 0 10px; font-size: 14px; font-weight: 600; }
+    .menu-ico { position: relative; width: 22px; height: 12px; }
+    .menu-ico i { position: absolute; left: 0; right: 0; height: 2px; border-radius: 2px; background: currentColor; transition: transform 0.3s var(--ease); }
+    .menu-ico i:first-child { top: 0; }
+    .menu-ico i:last-child { bottom: 0; }
+    .menu-btn[aria-expanded='true'] .menu-ico i:first-child { transform: translateY(5px) rotate(45deg); }
+    .menu-btn[aria-expanded='true'] .menu-ico i:last-child { transform: translateY(-5px) rotate(-45deg); }
+    .menu-painel { position: absolute; top: 100%; left: 0; right: 0; background: var(--paper); color: var(--ink); border-bottom: 1px solid var(--line); box-shadow: 0 24px 40px rgba(23, 29, 30, 0.16); padding: 6px 20px 14px; }
+    .menu-painel a { display: flex; align-items: center; min-height: 52px; font-family: var(--font-display); font-size: 21px; border-bottom: 1px solid var(--line); }
+    .menu-painel a:last-child { border-bottom: 0; }
+    .no-js .menu-btn, .no-js .builder-controls { display: none; }
+    .no-js .tape-track { height: auto !important; }
+    .topbar .btn-nav { display: none; }
+    :focus-visible { outline: 2px solid var(--terracotta); outline-offset: 3px; }
+
+    /* Barra de contato do celular: ocupa a própria faixa, não cobre texto pela metade */
+    .barra { position: fixed; inset: auto 0 0 0; z-index: 45; display: flex; gap: 10px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line); transform: translateY(105%); visibility: hidden; transition: transform 0.4s var(--ease), visibility 0s 0.4s; }
+    .barra.is-on { transform: none; visibility: visible; transition: transform 0.4s var(--ease); }
+    .barra .btn { flex: 1; padding: 0 12px; min-height: 48px; }
+    @media (min-width: 640px) { .topbar .btn-nav { display: inline-flex; } }
+    @media (min-width: 960px) { .nav-zap { display: inline-flex; } .menu-btn, .menu-painel, .barra { display: none; } }
     section[id] { scroll-margin-top: calc(var(--nav-h) + 12px); }
 
     /* ======================================================
@@ -240,17 +271,17 @@
       background: var(--studio);
       overflow: hidden;
     }
-    .hero-ruler {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      width: 28px;
-      pointer-events: none;
-      opacity: 0.45;
+    /* Fita métrica no pé da abertura: é ela que segue para a cena seguinte */
+    .hero-tape {
+      position: relative;
       z-index: 4;
-      display: none;
+      height: 34px;
+      overflow: hidden;
+      background: #F3E3B8;
+      border-top: 1px solid rgba(27, 35, 33, 0.25);
     }
+    .hero-tape svg, .tape-body svg { position: absolute; left: 0; top: 0; height: 100%; display: block; max-width: none; }
+    .hero-tape svg { width: 2400px; will-change: transform; }
     .hero-shell {
       position: relative;
       display: grid;
@@ -270,21 +301,13 @@
       object-fit: cover;
       object-position: center 12%;
     }
-    .hero-photo-mobile::after {
-      content: '';
-      position: absolute;
-      inset: auto 0 0 0;
-      height: 26%;
-      background: linear-gradient(to top, var(--studio) 0%, rgba(215, 216, 220, 0) 100%);
-      pointer-events: none;
-    }
     .hero-photo-desktop {
       display: none;
     }
     .hero-copy {
       position: relative;
       z-index: 3;
-      padding: 10px 20px 28px;
+      padding: 22px 20px 30px;
     }
     .hero-meta {
       font-size: 12.5px;
@@ -305,14 +328,17 @@
     }
     .hero h1 {
       font-family: var(--font-display);
-      font-size: clamp(33px, 8.6vw, 68px);
+      font-size: clamp(33px, 10.4vw, 72px);
       font-weight: 500;
       line-height: 1.04;
       letter-spacing: -0.025em;
       margin: 0 0 12px;
       color: var(--ink);
-      max-width: 13ch;
+      text-wrap: balance;
     }
+    .hero h1 span { display: block; }
+    .nq { white-space: nowrap; }
+    @media (max-width: 439px) { .hero-meta .sep { display: none; } .hero-meta .nq { display: block; padding-left: 16px; } }
     .hero-lead {
       font-size: clamp(14.5px, 2.2vw, 18px);
       color: #343E3C;
@@ -334,7 +360,7 @@
       flex-wrap: wrap;
       gap: 14px 28px;
       font-size: 13px;
-      color: var(--ink-soft);
+      color: #3D4745;
     }
     .hero-facts strong {
       display: block;
@@ -343,9 +369,19 @@
       font-weight: 600;
     }
 
+    /* No celular a fita separa a foto do texto: nada de véu por cima da pessoa */
+    @media (max-width: 959px) {
+      .hero { display: grid; }
+      .hero-shell { display: contents; }
+      .hero-photo-mobile { order: 1; }
+      .hero-tape { order: 2; }
+      .hero-copy { order: 3; }
+    }
+    @media (min-width: 640px) and (max-width: 959px) { .hero-photo-mobile { max-height: 56svh; } }
+
     @media (min-width: 960px) {
       .nav-links { display: flex; }
-      .hero-ruler { display: block; }
+      .hero-tape { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; }
       .hero {
         min-height: calc(100svh - var(--nav-h) - 34px);
         max-height: 860px;
@@ -364,21 +400,7 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: 62% 16%;
-        transform: translateX(12%);
-      }
-      .hero-photo-desktop::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-          90deg,
-          var(--studio) 0%,
-          var(--studio) 36%,
-          rgba(215, 216, 220, 0.72) 50%,
-          rgba(215, 216, 220, 0) 64%
-        );
-        z-index: 2;
+        object-position: right 14%;
       }
       .hero-shell {
         width: min(1220px, calc(100% - 72px));
@@ -386,10 +408,11 @@
         z-index: 3;
       }
       .hero-copy {
-        padding: 48px 0 48px 18px;
-        max-width: 580px;
+        padding: 40px 0 92px;
+        max-width: min(51%, 670px);
       }
-      .hero h1 { max-width: 12ch; margin-bottom: 16px; }
+      @media (min-width: 1200px) { .hero-copy { max-width: 670px; } }
+      .hero h1 { font-size: clamp(54px, min(6.1vw, 11.4svh), 92px); line-height: 0.98; letter-spacing: -0.035em; margin-bottom: 20px; }
       .hero-lead { margin-bottom: 24px; }
     }
 
@@ -455,27 +478,29 @@
       position: relative;
       height: 44px;
       margin-bottom: 22px;
-      border-radius: 12px;
-      background: rgba(244, 241, 236, 0.06);
-      border: 1px solid var(--slate-line);
+      border-radius: 6px;
+      background: rgba(244, 241, 236, 0.07);
+    }
+    .tape-body {
+      position: absolute;
+      inset: 0;
       overflow: hidden;
-      display: flex;
-      align-items: center;
+      border-radius: 6px 0 0 6px;
+      background: #F3E3B8;
+      clip-path: inset(0 calc(100% - var(--p, 0.25) * 100%) 0 0);
     }
-    .tape-ribbon-svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    .tape-body svg { width: 100%; }
+    .tape-nums span { position: absolute; bottom: 3px; transform: translateX(-130%); font-size: 13px; font-weight: 600; color: #1B2321; font-variant-numeric: tabular-nums; }
     .tape-needle {
       position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 0%;
-      width: 2px;
-      background: #E89672;
-      box-shadow: 0 0 12px rgba(232, 150, 114, 0.8);
-      transition: left 0.12s linear;
+      top: -4px;
+      bottom: -4px;
+      left: calc(var(--p, 0.25) * 100%);
+      width: 12px;
+      margin-left: -12px;
+      border-radius: 2px 4px 4px 2px;
+      background: var(--terracotta);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
     }
 
     /* Grid cena: fotos reais + 4 passos */
@@ -512,35 +537,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 16%;
-    }
-    .tape-slide-caption {
-      position: absolute;
-      inset: auto 0 0 0;
-      padding: 26px 18px 16px;
-      background: linear-gradient(to top, rgba(17, 22, 23, 0.88) 0%, rgba(17, 22, 23, 0) 100%);
-      font-size: 13px;
-      color: rgba(244, 241, 236, 0.92);
-    }
-    .tape-logo-badge {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: rgba(23, 29, 30, 0.72);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(244, 241, 236, 0.22);
-      display: grid;
-      place-items: center;
-      padding: 12px;
-      z-index: 4;
-    }
-    .tape-logo-badge img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
+      object-position: center var(--foco, 16%);
     }
     .tape-steps {
       display: grid;
@@ -588,6 +585,15 @@
       line-height: 1.5;
     }
 
+    @media (max-width: 959px) {
+      .tape-grid { display: block; }
+      .tape-ribbon-wrap { position: sticky; top: calc(var(--nav-h) + 12px); z-index: 3; margin-bottom: 14px; box-shadow: 0 0 0 14px var(--slate); background: #30383A; }
+      .tape-visual { position: sticky; top: calc(var(--nav-h) + 68px); z-index: 2; aspect-ratio: auto; height: 40svh; max-height: 420px; box-shadow: 0 0 0 14px var(--slate); border-radius: 14px; }
+      .tape-steps { padding-top: 28px; gap: 14px; }
+      .tape-step { padding: 20px 18px; }
+      .tape-step p { font-size: 15px; }
+    }
+
     @media (min-width: 960px) {
       .tape-track {
         height: 255svh;
@@ -604,8 +610,8 @@
       .tape-head { margin-bottom: 16px; }
       .tape-ribbon-wrap { height: 40px; margin-bottom: 18px; }
       .tape-grid {
-        grid-template-columns: 0.86fr 1.14fr;
-        gap: 36px;
+        grid-template-columns: minmax(0, 400px) 1fr;
+        gap: 40px;
       }
       .tape-visual {
         max-height: 470px;
@@ -664,8 +670,8 @@
       color: var(--paper);
       border-color: transparent;
     }
-    .bento-card--green p,
-    .bento-card--green li { color: rgba(244, 241, 236, 0.86); }
+    .bento-card.bento-card--green p,
+    .bento-card.bento-card--green li { color: rgba(244, 241, 236, 0.9); }
     .bento-card--wine {
       background: var(--wine-soft);
       border-color: rgba(123, 30, 34, 0.18);
@@ -673,6 +679,7 @@
     .bento-card--sand {
       background: var(--paper-warm);
     }
+    .bento-card--sand .bento-tag { color: #8F4220; }
     .bento-tag {
       font-size: 12px;
       font-weight: 600;
@@ -883,7 +890,7 @@
     }
     .about-copy p {
       color: var(--ink-soft);
-      font-size: 15.5px;
+      font-size: 16px;
       margin: 0 0 14px;
     }
     .creds {
@@ -1040,10 +1047,15 @@
       font-weight: 500;
     }
     .footer-links a:hover { color: #E89672; }
+    .footer-guias { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; padding: 16px 0; border-bottom: 1px solid var(--slate-line); }
+    .footer-guias strong { flex-basis: 100%; font-weight: 600; color: #F4F1EC; }
+    .footer-guias a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-decoration-color: rgba(244, 241, 236, 0.35); text-underline-offset: 4px; }
+    .footer-guias a:hover { color: #E89672; }
+    @media (max-width: 959px) { footer { padding-bottom: 104px; } }
     .footer-ethics {
       margin-top: 22px;
       font-size: 12.5px;
-      color: rgba(244, 241, 236, 0.62);
+      color: rgba(244, 241, 236, 0.72);
       display: grid;
       gap: 6px;
       max-width: 78ch;
@@ -1071,7 +1083,7 @@
 </head>
 <body>
   <div class="study-bar">
-    <span>Prévia visual para <strong>Dra. Eliziani Andrade</strong></span>
+    <span>Estudo visual para <strong>Dra. Eliziani Andrade</strong></span>
     <span>·</span>
     <a href="https://aspixel.com.br" target="_blank" rel="noopener noreferrer">por AS Pixel</a>
   </div>
@@ -1095,34 +1107,41 @@
         <a href="#sobre">Sobre</a>
         <a href="#duvidas">Dúvidas</a>
       </nav>
-      <a href="#medida" class="btn btn-primary btn-nav">Agendar consulta</a>
+      <div class="nav-actions">
+        <a class="nav-zap" href="https://wa.me/5527997757163?text=Ol%C3%A1%2C%20Dra.%20Eliziani!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20consultar%20disponibilidade%20de%20agendamento." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4.1A8 8 0 1 1 20 11.6Z"/><path d="M9.2 8.6c-.4 2.9 3 6.300 6 6.100l.8-1.700-2-1-.9.900a5 5 0 0 1-2-2l.9-.9-1-2z"/></svg><span>WhatsApp</span></a>
+        <a href="#medida" class="btn btn-primary btn-nav">Agendar consulta</a>
+        <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPainel"><span class="menu-rot">Menu</span><span class="menu-ico" aria-hidden="true"><i></i><i></i></span></button>
+      </div>
     </div>
+    <nav class="menu-painel" id="menuPainel" aria-label="Menu" hidden>
+      <a href="#consulta">A consulta</a>
+      <a href="#fases">Fases e protocolos</a>
+      <a href="#medida">Agendar</a>
+      <a href="#sobre">Sobre e atendimento</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
   </header>
 
   <main id="topo">
     <!-- 1. ABERTURA: FOTO REAL E GRANDE DA DRA. ELIZIANI -->
     <section class="hero" aria-label="Apresentação">
-      <svg class="hero-ruler" viewBox="0 0 28 700" preserveAspectRatio="none" aria-hidden="true">
-        <g id="heroRulerTicks" stroke="#1B2321" stroke-width="1"></g>
-      </svg>
-
-      <div class="hero-photo-desktop" aria-hidden="true">
-        <img src="assets/hero-wide.webp" alt="Retrato da nutricionista Dra. Eliziani Andrade sorrindo em estúdio" width="1440" height="810" loading="eager" decoding="async" />
+      <div class="hero-photo-desktop">
+        <picture><source media="(min-width: 960px)" srcset="assets/hero-wide.webp" /><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Dra. Eliziani Andrade, nutricionista, sorrindo sentada no estúdio" width="1482" height="814" fetchpriority="high" decoding="async" /></picture>
       </div>
 
       <div class="hero-shell">
         <div class="hero-photo-mobile">
-          <img src="assets/hero-port.webp" alt="Retrato da nutricionista Dra. Eliziani Andrade sorrindo em estúdio" width="682" height="1024" loading="eager" decoding="async" />
+          <picture><source media="(max-width: 959px)" srcset="assets/hero-port.webp" /><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Dra. Eliziani Andrade, nutricionista, sorrindo em estúdio" width="682" height="1024" fetchpriority="high" decoding="async" /></picture>
         </div>
 
         <div class="hero-copy">
           <p class="hero-meta">
             <span class="hero-dot" aria-hidden="true"></span>
-            Presencial em Nova Venécia - ES e Online · CRN 26103271
+            Presencial em Nova Venécia - ES e Online<span class="sep"> · </span><span class="nq">CRN 26103271</span>
           </p>
-          <h1>Na sua medida, não na da balança.</h1>
+          <h1><span>Na sua medida,</span> <span>não na da balança.</span></h1>
           <p class="hero-lead">
-            Nutrição individualizada e baseada em ciência, desenhada para os seus horários, a sua fase de vida e a sua rotina real — sem dieta pronta nem culpa.
+            Nutrição individualizada e baseada em ciência, desenhada para os seus horários, a sua fase de vida e a sua rotina real — sem restrição extrema.
           </p>
           <div class="hero-actions">
             <a href="#medida" class="btn btn-primary">Montar meu agendamento</a>
@@ -1140,6 +1159,7 @@
           </div>
         </div>
       </div>
+      <div class="hero-tape" aria-hidden="true"><svg id="heroTape" viewBox="0 0 2400 44" preserveAspectRatio="xMinYMid slice"></svg></div>
     </section>
 
     <!-- 2. CENA PRINCIPAL NA ROLAGEM: A FITA MÉTRICA DA CONSULTA -->
@@ -1152,46 +1172,35 @@
                 <p class="section-kicker">Do primeiro encontro ao dia a dia</p>
                 <h2>Cada centímetro da consulta é pensado para caber na sua vida.</h2>
               </div>
-              <div class="tape-meter-readout" aria-live="polite">
+              <div class="tape-meter-readout">
                 <span class="tape-cm" id="tapeCm">25</span>
                 <span class="tape-unit">cm · etapa <span id="tapeStepNum">1</span> de 4</span>
               </div>
             </div>
 
-            <div class="tape-ribbon-wrap" aria-hidden="true">
-              <svg class="tape-ribbon-svg" viewBox="0 0 1000 52" preserveAspectRatio="none">
-                <g id="tapeTicks" stroke="rgba(244,241,236,0.34)" stroke-width="1"></g>
-                <path id="tapeProgressPath" d="M 0 46 L 1000 46" stroke="#E89672" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0.75" />
-              </svg>
-              <div class="tape-needle" id="tapeNeedle" style="left: 25%"></div>
+            <div class="tape-ribbon-wrap" id="fita" aria-hidden="true">
+              <div class="tape-body"><svg id="tapeTicks" viewBox="0 0 1000 44" preserveAspectRatio="none"></svg><div class="tape-nums" id="tapeNums"></div></div>
+              <div class="tape-needle"></div>
             </div>
 
             <div class="tape-grid">
               <div class="tape-visual">
-                <div class="tape-logo-badge" aria-hidden="true">
-                  <img src="assets/logo-mark-light.png" alt="" width="183" height="128" loading="eager" decoding="async" />
-                </div>
-
                 <div class="tape-slide is-active" data-slide="0">
-                  <img src="assets/avaliacao.webp" alt="Dra. Eliziani Andrade segurando fita métrica para avaliação antropométrica" width="682" height="1024" loading="eager" decoding="async" />
-                  <div class="tape-slide-caption">Avaliação antropométrica real e composição corporal — ponto de partida sem achismo.</div>
+                  <img src="assets/avaliacao.webp" style="--foco:10%" alt="Dra. Eliziani Andrade segurando fita métrica para avaliação antropométrica" width="682" height="1024" loading="eager" decoding="async" />
                 </div>
                 <div class="tape-slide" data-slide="1">
-                  <img src="assets/consulta.webp" alt="Dra. Eliziani Andrade estruturando plano nutricional personalizado no tablet" width="682" height="1024" loading="eager" decoding="async" />
-                  <div class="tape-slide-caption">Escuta calma e construção conjunta do plano alimentar.</div>
+                  <img src="assets/consulta.webp" style="--foco:30%" alt="Dra. Eliziani Andrade estruturando plano nutricional personalizado no tablet" width="682" height="1024" loading="lazy" decoding="async" />
                 </div>
                 <div class="tape-slide" data-slide="2">
-                  <img src="assets/webdiet.webp" alt="Dra. Eliziani Andrade mostrando ficha de Antropometria Geral no aplicativo WebDiet" width="682" height="1024" loading="eager" decoding="async" />
-                  <div class="tape-slide-caption">Acesso completo ao WebDiet no celular: cardápio, trocas e lista de compras.</div>
+                  <img src="assets/webdiet.webp" style="--foco:44%" alt="Dra. Eliziani Andrade mostrando ficha de Antropometria Geral no aplicativo WebDiet" width="682" height="1024" loading="lazy" decoding="async" />
                 </div>
                 <div class="tape-slide" data-slide="3">
-                  <img src="assets/esportiva.webp" alt="Dra. Eliziani Andrade em ensaio de nutrição esportiva e estilo de vida ativo" width="682" height="1024" loading="eager" decoding="async" />
-                  <div class="tape-slide-caption">Evolução contínua alinhada ao seu treino, disposição e fase de vida.</div>
+                  <img src="assets/esportiva.webp" style="--foco:50%" alt="Dra. Eliziani Andrade em ensaio de nutrição esportiva e estilo de vida ativo" width="682" height="1024" loading="lazy" decoding="async" />
                 </div>
               </div>
 
-              <div class="tape-steps" role="tablist" aria-label="Etapas da consulta">
-                <button type="button" class="tape-step is-active" data-step="0" role="tab" aria-selected="true">
+              <div class="tape-steps">
+                <button type="button" class="tape-step is-active" data-step="0" aria-current="step">
                   <div class="tape-step-top">
                     <span class="tape-step-title">Medida real e diagnóstico</span>
                     <span class="tape-step-mark">25 cm · Início</span>
@@ -1199,15 +1208,15 @@
                   <p>Avaliação antropométrica com fita métrica, análise de composição corporal, exames e conversa sobre seus horários e preferências.</p>
                 </button>
 
-                <button type="button" class="tape-step" data-step="1" role="tab" aria-selected="false">
+                <button type="button" class="tape-step" data-step="1">
                   <div class="tape-step-top">
-                    <span class="tape-step-title">Plano possível, sem terrorismo</span>
+                    <span class="tape-step-title">Plano possível, sem julgamentos</span>
                     <span class="tape-step-mark">50 cm · Escuta</span>
                   </div>
-                  <p>Comida de verdade que cabe no seu orçamento, no seu paladar e na sua casa — atendimento individual, infantil, 60+, casal ou família.</p>
+                  <p>Um plano que respeita o seu paladar, o seu orçamento e a sua fase de vida. Atendimento individual, infantil, 60+, casal ou família.</p>
                 </button>
 
-                <button type="button" class="tape-step" data-step="2" role="tab" aria-selected="false">
+                <button type="button" class="tape-step" data-step="2">
                   <div class="tape-step-top">
                     <span class="tape-step-title">Tudo organizado no WebDiet</span>
                     <span class="tape-step-mark">75 cm · No celular</span>
@@ -1215,7 +1224,7 @@
                   <p>Nada de folha perdida na bolsa. Você recebe refeições, substituições, lista de compras automática e acompanhamento de medidas no app.</p>
                 </button>
 
-                <button type="button" class="tape-step" data-step="3" role="tab" aria-selected="false">
+                <button type="button" class="tape-step" data-step="3">
                   <div class="tape-step-top">
                     <span class="tape-step-title">Constância que acompanha você</span>
                     <span class="tape-step-mark">100 cm · Evolução</span>
@@ -1241,7 +1250,7 @@
         <div class="bento">
           <article class="bento-card bento-card--green span-7" data-reveal>
             <div>
-              <span class="bento-tag">Mais procurado</span>
+              <span class="bento-tag">Para todas as idades</span>
               <h3>Consulta Nutricional para cada fase</h3>
               <p>Plano alimentar sob medida da infância à longevidade 60+, ou pensado para facilitar a rotina da casa inteira.</p>
               <ul class="bento-list">
@@ -1351,9 +1360,9 @@
             </div>
             <div>
               <div class="wa-meta" style="margin-bottom: 8px;">Mensagem pronta para o WhatsApp da Dra. Eliziani:</div>
-              <div class="wa-bubble" id="waPreview"></div>
+              <div class="wa-bubble" id="waPreview">Olá, Dra. Eliziani! Vim pelo seu site e gostaria de consultar disponibilidade de agendamento.</div>
             </div>
-            <a id="waButton" class="btn btn-warm" href="https://wa.me/5527997757163" target="_blank" rel="noopener noreferrer">
+            <a id="waButton" class="btn btn-warm" href="https://wa.me/5527997757163?text=Ol%C3%A1%2C%20Dra.%20Eliziani!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20consultar%20disponibilidade%20de%20agendamento." target="_blank" rel="noopener noreferrer">
               Abrir no WhatsApp (27) 99775-7163
             </a>
             <div class="wa-meta">
@@ -1369,7 +1378,7 @@
       <div class="container">
         <div class="about-grid">
           <div class="about-photo" data-reveal>
-            <img src="assets/sobre.webp" alt="Dra. Eliziani Andrade segurando livro Nutrição da Gestação ao Envelhecimento" width="682" height="1024" loading="eager" decoding="async" />
+            <img src="assets/sobre.webp" alt="Dra. Eliziani Andrade segurando livro Nutrição da Gestação ao Envelhecimento" width="682" height="1024" loading="lazy" decoding="async" />
           </div>
 
           <div class="about-copy" data-reveal>
@@ -1422,7 +1431,7 @@
 
           <article class="mod-card" data-reveal>
             <div>
-              <div class="mod-sub">Videochamada · Todo o Brasil</div>
+              <div class="mod-sub">Videochamada · De qualquer cidade</div>
               <h3>Atendimento Online</h3>
               <p style="color:var(--ink-soft);margin:0 0 14px;">A mesma atenção clínica do presencial, por teleconsulta regulamentada pelo Conselho Federal de Nutrição.</p>
               <ul class="bento-list">
@@ -1469,19 +1478,32 @@
     </section>
   </main>
 
+  <div class="barra" id="barra">
+    <a class="btn btn-ghost" href="https://wa.me/5527997757163?text=Ol%C3%A1%2C%20Dra.%20Eliziani!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20consultar%20disponibilidade%20de%20agendamento." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4.1A8 8 0 1 1 20 11.6Z"/><path d="M9.2 8.6c-.4 2.9 3 6.300 6 6.100l.8-1.700-2-1-.9.900a5 5 0 0 1-2-2l.9-.9-1-2z"/></svg>WhatsApp</a>
+    <a class="btn btn-primary" href="#medida">Agendar consulta</a>
+  </div>
+
   <footer>
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
-          <img class="footer-logo" src="assets/logo-full-light.png" alt="Logotipo oficial Dra. Eliziani Andrade — Nutricionista" width="741" height="420" loading="eager" decoding="async" />
+          <img class="footer-logo" src="assets/logo-full-light.png" alt="Logotipo oficial Dra. Eliziani Andrade — Nutricionista" width="741" height="420" loading="lazy" decoding="async" />
           <span>CRN 26103271 · R. Guaracy, 135 — Beira Rio, Nova Venécia - ES</span>
         </div>
         <div class="footer-links">
-          <a href="https://wa.me/5527997757163" target="_blank" rel="noopener noreferrer">WhatsApp (27) 99775-7163</a>
+          <a href="https://wa.me/5527997757163?text=Ol%C3%A1%2C%20Dra.%20Eliziani!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20consultar%20disponibilidade%20de%20agendamento." target="_blank" rel="noopener noreferrer">WhatsApp (27) 99775-7163</a>
           <a href="https://instagram.com/nutrilizi_" target="_blank" rel="noopener noreferrer">Instagram @nutrilizi_</a>
           <a href="https://maps.app.goo.gl/c7UwNzzox8orm9gu9" target="_blank" rel="noopener noreferrer">Google Maps</a>
         </div>
       </div>
+      <nav class="footer-guias" aria-label="Para ler com calma">
+        <strong>Para ler com calma</strong>
+        <a href="https://nutrilizi.com.br/nutricionista-nova-venecia/">Nutricionista em Nova Venécia</a>
+        <a href="https://nutrilizi.com.br/suporte-nutricional-tirzepatida-semaglutida/">Tirzepatida e semaglutida</a>
+        <a href="https://nutrilizi.com.br/nutricao-menopausa-saude-da-mulher/">Menopausa e saúde da mulher</a>
+        <a href="https://nutrilizi.com.br/acompanhamento-gestacional/">Acompanhamento gestacional</a>
+        <a href="https://nutrilizi.com.br/nutricionista-online-es/">Consulta online</a>
+      </nav>
       <div class="footer-ethics">
         <span>Conteúdo informativo e educativo. Não substitui consulta nutricional individualizada. Atendimento em conformidade com o Código de Ética do Nutricionista (CFN).</span>
         <span>Privacidade: os dados preenchidos acima não ficam salvos no site; servem apenas para montar sua mensagem no WhatsApp.</span>
@@ -1491,29 +1513,18 @@
 
   <script>
     (() => {
-      // 1. Marcas sutis das réguas de fita métrica
-      const heroTicks = document.getElementById('heroRulerTicks');
-      if (heroTicks) {
-        let out = '';
-        for (let y = 12; y < 700; y += 14) {
-          const major = ((y - 12) / 14) % 5 === 0;
-          out += `<line x1="0" y1="${y}" x2="${major ? 18 : 9}" y2="${y}" opacity="${major ? 0.55 : 0.28}" />`;
-        }
-        heroTicks.innerHTML = out;
+      // 1. A mesma fita métrica na abertura e na cena
+      const marcas = (cm, passo, h) => { let o = ''; for (let i = 0; i <= cm; i++) { const L = i % 10 === 0 ? h * 0.52 : i % 5 === 0 ? h * 0.36 : h * 0.2; o += `<path d="M${i * passo} 0V${L}" stroke="#1B2321" stroke-width="${i % 10 ? 1 : 1.6}" opacity="${i % 10 ? 0.55 : 0.9}" vector-effect="non-scaling-stroke"/>`; } return o; };
+      const heroTape = document.getElementById('heroTape');
+      if (heroTape) {
+        let o = marcas(150, 16, 44);
+        for (let i = 10; i <= 150; i += 10) o += `<text x="${i * 16 - 7}" y="38" text-anchor="end" font-family="Epilogue, sans-serif" font-size="16" font-weight="600" fill="#1B2321">${i}</text>`;
+        heroTape.innerHTML = o;
       }
-
       const tapeTicks = document.getElementById('tapeTicks');
-      if (tapeTicks) {
-        let out = '';
-        for (let i = 0; i <= 100; i++) {
-          const x = i * 10;
-          const major = i % 10 === 0;
-          const mid = i % 5 === 0;
-          const h = major ? 26 : (mid ? 17 : 10);
-          out += `<line x1="${x}" y1="0" x2="${x}" y2="${h}" opacity="${major ? 0.72 : 0.32}" />`;
-        }
-        tapeTicks.innerHTML = out;
-      }
+      if (tapeTicks) tapeTicks.innerHTML = marcas(100, 10, 44);
+      const tapeNums = document.getElementById('tapeNums');
+      if (tapeNums) for (let i = 10; i <= 100; i += 10) tapeNums.insertAdjacentHTML('beforeend', `<span style="left:${i}%">${i}</span>`);
 
       // 2. Cena da Fita Métrica na rolagem (macia + clicável no celular e desktop)
       const track = document.getElementById('tapeTrack');
@@ -1522,11 +1533,14 @@
       const steps = [...document.querySelectorAll('.tape-step')];
       const cmEl = document.getElementById('tapeCm');
       const stepNumEl = document.getElementById('tapeStepNum');
-      const needleEl = document.getElementById('tapeNeedle');
-      const progressPath = document.getElementById('tapeProgressPath');
+      const fita = document.getElementById('fita');
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       let activeStep = 0;
+      // A fita desliza até o ponto, em vez de pular
+      let alvo = 0.25, atual = 0.25, quadro = 0;
+      const pinta = () => { fita?.style.setProperty('--p', atual.toFixed(4)); if (cmEl) cmEl.textContent = String(Math.round(atual * 100)); };
+      const anda = () => { atual += (alvo - atual) * 0.14; if (Math.abs(alvo - atual) < 0.0008) atual = alvo; pinta(); quadro = atual === alvo ? 0 : requestAnimationFrame(anda); };
       const setStepVisual = (idx, pct) => {
         const clamped = Math.max(0, Math.min(3, idx));
         const p = pct != null ? Math.max(0.08, Math.min(1, pct)) : (clamped + 1) / 4;
@@ -1535,31 +1549,42 @@
           slides.forEach((s, i) => s.classList.toggle('is-active', i === clamped));
           steps.forEach((b, i) => {
             b.classList.toggle('is-active', i === clamped);
-            b.setAttribute('aria-selected', i === clamped ? 'true' : 'false');
+            i === clamped ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current');
           });
           if (stepNumEl) stepNumEl.textContent = String(clamped + 1);
         }
-        const cm = Math.round(p * 100);
-        if (cmEl) cmEl.textContent = String(cm);
-        if (needleEl) needleEl.style.left = `${(p * 100).toFixed(1)}%`;
-        if (progressPath) progressPath.style.strokeDashoffset = (1 - p).toFixed(3);
+        alvo = p;
+        if (reduced) { atual = p; pinta(); } else if (!quadro) quadro = requestAnimationFrame(anda);
       };
 
       steps.forEach((btn, idx) => {
         btn.addEventListener('click', () => {
-          setStepVisual(idx, (idx + 1) / 4);
+          if (reduced) return setStepVisual(idx, (idx + 1) / 4);
+          // Leva a rolagem até a etapa, para a foto e a fita não discordarem do clique
+          if (window.innerWidth < 960) { const r = btn.getBoundingClientRect(); return window.scrollBy({ top: r.top + r.height / 2 - linha(), behavior: 'smooth' }); }
+          const max = track.offsetHeight - (window.innerHeight - 68);
+          window.scrollTo({ top: track.getBoundingClientRect().top + window.scrollY - 68 + max * ((idx + 0.5) / 4), behavior: 'smooth' });
         });
       });
 
+      const barra = document.getElementById('barra'), medida = document.getElementById('medida');
+      const linha = () => window.innerHeight * 0.8;
       const onScroll = () => {
         if (!track) return;
         const rect = track.getBoundingClientRect();
         const inDark = rect.top <= 72 && rect.bottom >= 72;
         if (topbar) topbar.classList.toggle('is-dark', inDark);
 
-        if (reduced || window.innerWidth < 960) return;
-        const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
-        const passed = Math.max(0, Math.min(maxScroll, -rect.top));
+        if (heroTape && !reduced) heroTape.style.transform = `translate3d(${-Math.min(500, window.scrollY * 0.45)}px,0,0)`;
+        if (barra) { const m = medida.getBoundingClientRect(), v = window.innerHeight; barra.classList.toggle('is-on', window.scrollY > v * 0.75 && !(m.top < v * 0.6 && m.bottom > v * 0.3)); }
+        if (window.innerWidth < 960) {
+          // No celular a etapa ativa é a que cruza a linha de leitura, abaixo da foto
+          const y = linha(); let i = 0; steps.forEach((b, n) => { if (b.getBoundingClientRect().top < y) i = n; });
+          return setStepVisual(i, (i + 1) / 4);
+        }
+        if (reduced) return;
+        const maxScroll = Math.max(1, track.offsetHeight - (window.innerHeight - 68));
+        const passed = Math.max(0, Math.min(maxScroll, 68 - rect.top));
         const progress = passed / maxScroll;
         const idx = Math.min(3, Math.floor(progress * 3.999));
         setStepVisual(idx, 0.25 + progress * 0.75);
@@ -1567,6 +1592,14 @@
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onScroll, { passive: true });
       onScroll();
+
+      // Menu do celular
+      const menuBtn = document.getElementById('menuBtn'), painel = document.getElementById('menuPainel');
+      const abreMenu = (sim) => { painel.hidden = !sim; menuBtn.setAttribute('aria-expanded', String(sim)); };
+      menuBtn.addEventListener('click', () => abreMenu(painel.hidden));
+      painel.addEventListener('click', (e) => { if (e.target.closest('a')) abreMenu(false); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !painel.hidden) { abreMenu(false); menuBtn.focus(); } });
+      document.addEventListener('click', (e) => { if (!painel.hidden && !topbar.contains(e.target)) abreMenu(false); });
 
       // 3. Construtor interativo "Monte seu primeiro passo" (WhatsApp ao vivo)
       const NOTES = {
